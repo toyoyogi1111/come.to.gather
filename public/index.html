@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come.to.Gather · A home for your offerings and your people</title>
+<meta name="description" content="Come.to.Gather is a home on the web for healers, coaches, readers, bodyworkers and makers. A beautiful page, booking, and the tools to get booked. Start free. Pay when you're booked.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Come. To. Gather.">
+<meta property="og:description" content="A home for your offerings and your people. Start free. Pay when you're booked.">
+<meta name="theme-color" content="#4A2340">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Come.to.Gather","description":"A home on the web for healers, coaches, readers, bodyworkers and makers. Start free. Pay when you're booked.","parentOrganization":{"@type":"Organization","name":"Toyoyogi LLC"},"address":{"@type":"PostalAddress","addressLocality":"Kalamazoo","addressRegion":"MI","addressCountry":"US"}}
+</script>
+<style>
+:root{--plum:#4A2340;--plum2:#2A1424;--blush:#F7E6DF;--card:#FFF8F5;--ink:#4A2340;--soft:#6A3E5E;--line:#F0D3D3;--rose:#B8336A;--pink:#F0B8C4;--sky:#9CC3DC;--gold:#D9A441}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--ink);font:17px/1.6 Karla,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:'Libre Caslon Display',serif;font-weight:400;margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.btn{display:inline-block;background:var(--plum);color:var(--blush);text-decoration:none;font-weight:700;border-radius:999px;padding:14px 26px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.btn.light{background:var(--blush);color:var(--plum)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px}
+.brand b{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:22px}
+nav .links{display:flex;gap:22px;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none}
+@media(max-width:640px){nav .links{display:none}}
+
+.hero{display:grid;gap:40px;align-items:center;padding:40px 0 70px}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(46px,9vw,84px);line-height:.98;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--rose)}
+.hero .sub{font-size:clamp(20px,3vw,25px);font-family:'Libre Caslon Display',serif;margin:18px 0 6px}
+.hero p{color:var(--soft);max-width:520px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;margin-bottom:20px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.phone{height:560px;overflow:hidden;width:290px;max-width:100%;margin:0 auto;border-radius:38px;background:var(--plum2);padding:12px;box-shadow:0 30px 60px rgba(42,20,36,.3);transform:rotate(2deg)}
+.phone img{display:block;width:100%;border-radius:28px 28px 0 0}
+.phone-cap{text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
+
+section{padding:64px 0}
+section.tint{background:var(--card)}
+section h2{font-size:clamp(32px,5vw,46px);line-height:1.08;margin:8px 0 14px}
+section .lede{color:var(--soft);max-width:620px;margin:0 0 34px}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.who span{background:var(--blush);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+
+.steps{display:grid;gap:18px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--plum);color:var(--blush);display:flex;align-items:center;justify-content:center;font-family:'Libre Caslon Display',serif;font-size:20px;margin-bottom:14px}
+.step h3{font-size:25px;margin-bottom:6px}
+.step p{margin:0;color:var(--soft)}
+.step .tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--rose)}
+
+.tools{display:grid;gap:14px}
+@media(min-width:640px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.tools{grid-template-columns:repeat(3,1fr)}}
+.tool{background:var(--blush);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.tool .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--plum);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:19px}
+.tool b{display:block;font-size:17px}
+.tool span{color:var(--soft);font-size:15px}
+
+.founder{display:grid;gap:36px;align-items:center}
+@media(max-width:859px){.founder .phone{display:none}}
+@media(min-width:860px){.founder{grid-template-columns:.8fr 1.2fr}}
+.founder blockquote{margin:0;font-family:'Libre Caslon Display',serif;font-size:clamp(24px,3.4vw,32px);line-height:1.25}
+.founder .who2{margin-top:14px;color:var(--soft);font-weight:600}
+
+.tiers{display:grid;gap:16px}
+@media(min-width:700px){.tiers{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.tiers{grid-template-columns:repeat(4,1fr)}}
+.tier{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.tier.hi{background:var(--plum);color:var(--blush);border-color:var(--plum)}
+.tier.hi .soft,.tier.hi li{color:#E0C3CC}
+.tier h3{font-size:26px}
+.tier .price{font-family:'Libre Caslon Display',serif;font-size:30px;line-height:1.1}
+.tier .soft{color:var(--soft);font-size:15px}
+.tier ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:var(--soft)}
+.tier li{margin-bottom:4px}
+.badge{align-self:flex-start;background:var(--gold);color:var(--plum2);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+
+.join{background:var(--plum);color:var(--blush);border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;gap:30px}
+@media(min-width:860px){.join{grid-template-columns:1fr 1fr;align-items:center}}
+.join h2{color:var(--blush)}
+.join p{color:#E0C3CC;margin:0}
+.join ul{color:#E0C3CC;padding-left:18px;margin:16px 0 0}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px;color:var(--pink)}
+input,textarea{font:inherit;font-size:16px;border-radius:14px;border:1.5px solid #6A3E5E;background:#38202F;color:var(--blush);padding:12px 14px}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:90px;resize:vertical}
+.thanks{display:none;background:#38202F;border-radius:18px;padding:20px}
+footer{padding:44px 0 56px;text-align:center;color:var(--soft);font-size:15px}
+footer .tag{font-family:'Libre Caslon Display',serif;font-size:22px;color:var(--ink);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="brand" href="#top"><img src="img/shell.svg" alt=""><b>Come.to.Gather</b></a>
+<div class="links"><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#pricing">Pricing</a><a href="#join">Founding list</a></div>
+</nav>
+
+<header class="hero" id="top">
+<div>
+<div class="pill"><i></i>Opening to Founding practitioners</div>
+<h1>Come. To.<span>Gather.</span></h1>
+<p class="sub">A home for your offerings and your people.</p>
+<p>A beautiful page in your colors, booking that runs itself, and simple tools to help you get booked. Made for healers, coaches, readers, bodyworkers and makers.</p>
+<p style="font-weight:700;color:var(--ink);margin-top:-10px">Start free. Pay when you're booked.</p>
+<div class="cta"><a class="btn" href="#join">Join the Founding list</a><a class="btn ghost" href="#how">See how it works</a></div>
+</div>
+<div>
+<div style="text-align:center"><img src="img/shell.svg" alt="Come.to.Gather shell emblem" width="360" height="360" style="width:min(360px,80%);height:auto"></div>
+</div>
+</header>
+</div>
+
+<section class="tint">
+<div class="wrap">
+<div class="eyebrow">Who it's for</div>
+<h2>For the people who hold space</h2>
+<p class="lede">If you offer sessions, readings, circles or handmade goods, and you'd love one lovely place for all of it, this is for you.</p>
+<div class="who"><span>Massage and bodywork</span><span>Reiki and energy healing</span><span>Tarot and intuitive readings</span><span>Astrology and Human Design</span><span>Coaching</span><span>Herbalists</span><span>Yoga and breathwork</span><span>Doulas</span><span>Makers and artists</span></div>
+</div>
+</section>
+
+<section id="how">
+<div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2>Three steps to your first booking</h2>
+<p class="lede">Everyone starts free with one offering. Your plan begins only when someone books you.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Make your Space</h3><p>Add your story, your photo and one offering. Pick a palette that feels like you.</p><span class="tag">Free</span></div>
+<div class="step"><div class="n">2</div><h3>Share your link</h3><p>Your share kit is ready made: a QR sign for markets, a story card, and a text to send friends.</p><span class="tag">Still free</span></div>
+<div class="step"><div class="n">3</div><h3>Get booked</h3><p>Clients pick a time, answer a few gentle questions and hold their spot. Reminders go out for you.</p><span class="tag">$19 a month from here</span></div>
+</div>
+</div>
+</section>
+
+<section class="tint" id="tools">
+<div class="wrap">
+<div class="eyebrow">Tools to get booked</div>
+<h2>Everything a practice needs, in one place</h2>
+<p class="lede">No stitching five apps together. Your page, your calendar and your people all live here.</p>
+<div class="tools">
+<div class="tool"><div class="ic">◷</div><div><b>Booking and calendar</b><span>Syncs with Google, Apple or Outlook, so you're never double booked.</span></div></div>
+<div class="tool"><div class="ic">✉</div><div><b>Gentle reminders</b><span>The day before, an hour before, and a thank you after.</span></div></div>
+<div class="tool"><div class="ic">✦</div><div><b>Share kit</b><span>QR table sign, story card and a ready text for friends.</span></div></div>
+<div class="tool"><div class="ic">⌕</div><div><b>Found on Google</b><span>Pages Google can read, with your town, services and prices.</span></div></div>
+<div class="tool"><div class="ic">●</div><div><b>Open by appointment</b><span>You'll never look closed, even with no set hours.</span></div></div>
+<div class="tool"><div class="ic">♡</div><div><b>Notes of gratitude</b><span>Kind words from clients, gathered softly with no logins.</span></div></div>
+<div class="tool"><div class="ic">❋</div><div><b>Card draws</b><span>Add a tarot, moon or oracle draw to your page for visitors.</span></div></div>
+<div class="tool"><div class="ic">❀</div><div><b>Gift cards</b><span>Let people give your offerings to someone they love.</span></div></div>
+<div class="tool"><div class="ic">⌂</div><div><b>Your own address</b><span>Connect a web address in your name, always yours.</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="tint" id="pricing">
+<div class="wrap">
+<div class="eyebrow">Pricing</div>
+<h2>Start free. Pay when you're booked.</h2>
+<p class="lede">Grow at your own pace. Every Space includes booking, reminders and your share kit.</p>
+<div class="tiers">
+<div class="tier"><h3>Space</h3><div class="price">Free</div><div class="soft">then $19 a month once you're booked</div><ul><li>Your page and offerings</li><li>Booking and reminders</li><li>Share kit and QR sign</li><li>Found on Google</li></ul></div>
+<div class="tier hi"><span class="badge">Made for you</span><h3>Custom Window</h3><div class="price">$333 to $555</div><div class="soft">one time setup, plus $19 a month once booked</div><ul><li>Designed in your colors</li><li>Custom art and emblem</li><li>Your story written with you</li><li>Card draw for visitors</li></ul></div>
+<div class="tier"><h3>Named app</h3><div class="price">$555</div><div class="soft">setup, plus $49 a month</div><ul><li>Your own installable app</li><li>Members and circles</li><li>Everything in Space</li></ul></div>
+<div class="tier"><h3>Signature</h3><div class="price">From $2,000</div><div class="soft">a fully custom brand</div><ul><li>Several pages</li><li>Full visual identity</li><li>Your app, your way</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="join">
+<div class="wrap">
+<div class="join">
+<div>
+<div class="eyebrow" style="color:var(--pink)">Founding list</div>
+<h2>Gather with us early</h2>
+<p>We're opening Come.to.Gather to a small circle of Founding practitioners first. Founding members get:</p>
+<ul><li>A free Space, with a Founding price held for you</li><li>Personal help setting up your page</li><li>A say in what we build next</li></ul>
+</div>
+<div>
+<form id="joinForm">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>What do you offer?<input name="craft" placeholder="Massage, readings, coaching, candles..."></label>
+<label>Your town<input name="town" placeholder="Kalamazoo, MI"></label>
+<label>Anything you'd love help with?<textarea name="note"></textarea></label>
+<button class="btn light" type="submit">Join the Founding list</button>
+</form>
+<div class="thanks" id="thanks"><b style="font-family:'Libre Caslon Display',serif;font-size:24px;font-weight:400">Thank you ♡</b><p style="margin-top:6px">Your email app should open with your details. Press send, and you're on the list.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="tag">Come. To. Gather.</div>
+A home for your offerings and your people.<br>
+Made in Kalamazoo, Michigan by toyo.yogi · Toyoyogi LLC
+</div>
+</footer>
+
+<script>
+const FOUNDING_EMAIL = 'toyo.yogi.1@gmail.com';
+document.getElementById('joinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = ['Name: ' + f.get('name'), 'Email: ' + f.get('email'), 'Offers: ' + f.get('craft'), 'Town: ' + f.get('town'), '', f.get('note')].join('\n');
+  window.location.href = 'mailto:' + FOUNDING_EMAIL + '?subject=' + encodeURIComponent('Founding list: ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+  e.target.style.display = 'none';
+  document.getElementById('thanks').style.display = 'block';
+});
+</script>
+</body>
+</html>
