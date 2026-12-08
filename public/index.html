@@ -100,6 +100,14 @@ label{display:grid;gap:5px;font-weight:600;font-size:14px;color:var(--pink)}
 input,textarea{font:inherit;font-size:16px;border-radius:14px;border:1.5px solid #6A3E5E;background:#38202F;color:var(--blush);padding:12px 14px}
 input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 textarea{min-height:90px;resize:vertical}
+.ask{margin-top:34px;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px}
+.ask h3{font-size:26px;margin-bottom:6px}
+.ask p{color:var(--soft);margin:0 0 16px}
+.ask form{display:grid;gap:12px}
+@media(min-width:760px){.ask form{grid-template-columns:1.4fr 1fr auto;align-items:center}}
+.ask input{background:var(--blush);color:var(--ink);border-color:var(--line)}
+.ask input::placeholder{color:#9A7A8E}
+.ask-thanks{display:none}
 .thanks{display:none;background:#38202F;border-radius:18px;padding:20px}
 footer{padding:44px 0 56px;text-align:center;color:var(--soft);font-size:15px}
 footer .tag{font-family:'Libre Caslon Display',serif;font-size:22px;color:var(--ink);margin-bottom:8px}
@@ -176,6 +184,16 @@ footer .tag{font-family:'Libre Caslon Display',serif;font-size:22px;color:var(--
 <h2>Keep more of what you earn</h2>
 <p class="lede">Your booking, courses, members, session recordings and voice notes all live under one roof, with one simple monthly price. No nickel and diming. The money you save goes back into your practice and your life.</p>
 <div class="who"><span>Booking and reminders</span><span>Courses with progress tracking</span><span>Members and circles</span><span>Session recordings</span><span>Voice notes</span><span>Gift cards</span><span>Easy Substack sharing</span></div>
+<div class="ask">
+<h3>Name something you're paying for</h3>
+<p>Tell us an app or tool you pay for each month, and we'll try to build it into Come.to.Gather.</p>
+<form id="askForm">
+<input name="tool" required placeholder="Scheduling, courses, email..." aria-label="Something you're paying for">
+<input name="cost" placeholder="About how much a month? (optional)" aria-label="About how much a month">
+<button class="btn" type="submit">Send it our way</button>
+</form>
+<p class="ask-thanks" id="askThanks">Thank you ♡ Your email app should open with your note. Press send and it comes straight to us.</p>
+</div>
 </div>
 </section>
 
@@ -234,6 +252,14 @@ document.getElementById('joinForm').addEventListener('submit', e => {
   window.location.href = 'mailto:' + FOUNDING_EMAIL + '?subject=' + encodeURIComponent('Founding list: ' + f.get('name')) + '&body=' + encodeURIComponent(body);
   e.target.style.display = 'none';
   document.getElementById('thanks').style.display = 'block';
+});
+document.getElementById('askForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = ['I pay for: ' + f.get('tool'), 'About: ' + (f.get('cost') || 'not sure')].join('\n');
+  window.location.href = 'mailto:' + FOUNDING_EMAIL + '?subject=' + encodeURIComponent('Build this in: ' + f.get('tool')) + '&body=' + encodeURIComponent(body);
+  e.target.style.display = 'none';
+  document.getElementById('askThanks').style.display = 'block';
 });
 </script>
 </body>
