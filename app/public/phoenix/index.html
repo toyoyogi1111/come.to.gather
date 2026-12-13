@@ -115,6 +115,25 @@ button.go:active{transform:scale(.98)}
 .banner{font-size:.9rem;background:var(--era-soft);color:var(--ink);border-radius:999px;padding:8px 16px;text-align:center}
 .chartname{font-family:var(--display);font-size:1.3rem;text-align:center}
 
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 58px;position:relative;font-size:.95rem;color:var(--muted)}
+.steps li b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--era);color:#fff;font-family:var(--display);display:grid;place-items:center;font-size:1.05rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+details.guide{width:100%;border-top:1px solid var(--line);padding-top:12px}
+details.guide summary{font-weight:600;color:var(--ink)}
+details.guide ul{margin-top:8px;font-size:.93rem}
+.nutshell{border-color:color-mix(in srgb,var(--era) 45%,var(--line))}
+.nutshell ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.nutshell li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.nutshell li span{font-family:var(--display);color:var(--era-ink);font-size:1.1rem;min-width:7.5em}
+@media (max-width:480px){.nutshell li{grid-template-columns:1fr;gap:2px}}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scale div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.82rem;color:var(--muted);background:var(--bg)}
+.scale div b{display:block;color:var(--ink);font-size:.92rem}
+.scale div.on{border-color:var(--era);background:var(--era-soft)}
+.pro h4{font-family:var(--display);font-weight:400;font-size:1.1rem;margin:18px 0 8px}
+.pro .kv{margin-bottom:4px}
 /* Reading */
 #cityNote{margin-top:-8px}
 #cityNote:empty{display:none}
@@ -373,6 +392,12 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px s
 </svg>
   </header>
 
+  <ol class="steps" aria-label="How it works">
+    <li><b>Enter your birth moment.</b> Date, time and town. Everything stays on your device.</li>
+    <li><b>See your chart glow.</b> Your Human Design chart appears, with the four Phoenix gates lit in red.</li>
+    <li><b>Read your reflection.</b> Find out how the new era meets you, in plain words, plus a practice to try.</li>
+  </ol>
+
   <section class="top" aria-label="Your chart">
     <div class="panel">
       <h2>Your birth moment</h2>
@@ -415,8 +440,9 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px s
 
       <div class="layers">
         <h3>Layers on the chart</h3>
-        <label class="layer" for="L2"><input id="L2" type="checkbox" checked><span class="sw" style="background:var(--era)"></span>The four Phoenix gates</label>
-        <label class="layer" for="L3"><input id="L3" type="checkbox"><span class="sw" style="background:var(--sky)"></span>The sky on</label>
+        <p class="hint">Turn these on and off to see what the new era adds to your chart.</p>
+        <label class="layer" for="L2"><input id="L2" type="checkbox" checked><span class="sw" style="background:var(--era)"></span>Show the four Phoenix gates</label>
+        <label class="layer" for="L3"><input id="L3" type="checkbox"><span class="sw" style="background:var(--sky)"></span>Show the planets on a date</label>
         <input id="sd" type="date" value="2027-02-15" aria-label="Sky date" style="width:auto;min-height:40px;padding:6px 10px;margin-left:30px">
       </div>
     </div>
@@ -431,6 +457,16 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px s
         <span><i class="sw" style="background:var(--era)"></i>Phoenix era</span>
         <span><i class="sw" style="background:var(--sky)"></i>Sky on date</span>
       </div>
+      <details class="guide">
+        <summary>New to this? How to read your chart</summary>
+        <ul class="list">
+          <li><b>The nine shapes are energy centers.</b> Filled in means steady energy you always have. White means open, where you take in and learn from the energy around you.</li>
+          <li><b>The lines between them are channels.</b> A fully colored channel links two centers and becomes a reliable part of who you are.</li>
+          <li><b>The small numbers are gates.</b> A filled circle is a gate you were born with. Black is your conscious side, the part you know about yourself. Wine red is your unconscious side, the part others often see first.</li>
+          <li><b>Vermilion is the Phoenix era.</b> These four gates, 34, 20, 55 and 59, carry the energy of the years ahead. Where they touch your chart is where the era meets you.</li>
+          <li><b>Blue shows the planets on any date you pick,</b> so you can watch how the sky lights up your chart over time.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -623,7 +659,14 @@ function render(){
   const prof=p.Sun.line+'/'+d.Sun.line;
   const from=personalYear(bm,bd,2026),to=personalYear(bm,bd,2027);
   let html='';
-  html+=`<article class="card feature"><div class="side"><p class="label">Your Phoenix relationship</p><div class="role">${role}</div><p><strong>${who}${ROLE[role][0]}</strong> ${ROLE[role][1]}</p>`;
+  const bestQ=PH_INFO[(phNatal[0]||20)][2];
+  html+=`<article class="card nutshell"><h2>${name?esc(name)+', here':'Here'} it is in a nutshell</h2><ul>
+    <li><span>Your role</span><div><strong>${role}.</strong> ${ROLE[role][0]}</div></li>
+    <li><span>Your way</span><div>You're a <strong>${nat.type}</strong>. ${STRATEGY[nat.type]}</div></li>
+    <li><span>Your year</span><div>2027 is a <strong>${to}, ${PY[to][0]}</strong> year for you: ${PY[to][1]}.</div></li>
+    <li><span>Try this</span><div>Ask yourself once a day this week: <em>${bestQ}</em></div></li>
+  </ul></article>`;
+  html+=`<article class="card feature"><div class="side"><p class="label">Your Phoenix relationship</p><div class="role">${role}</div><p><strong>${who}${ROLE[role][0]}</strong> ${ROLE[role][1]}</p><div class="scale" aria-label="The three Phoenix relationships">${['Carrier','Bridge','Witness'].map(r=>`<div class="${r===role?'on':''}"><b>${r}${r===role?' · you':''}</b>${{Carrier:'A full Phoenix channel',Bridge:'One or more Phoenix gates',Witness:'Phoenix gates all open'}[r]}</div>`).join('')}</div>`;
   html+=phNatal.length?`<div class="pills">${phNatal.map(g=>`<span class="pill era">Gate ${g} · ${PH_INFO[g][0]}</span>`).join('')}</div>`:'<p class="hint">All four Phoenix gates are open in your chart.</p>';
   html+=`</div><div class="side"><p class="label">A Phoenix Essence to try on</p><p class="essence">“${ROLE[role][2]}”</p><p class="hint">Reword it until it feels like yours, then say it out loud.</p>`;
   html+=`<p class="label">Your Phoenix Number</p><div class="years"><div class="year"><small>Going from 2026</small><span class="n">${from}</span><span class="w">${PY[from][0]}</span><small>${PY[from][1]}</small></div><span class="arrow" aria-hidden="true">→</span><div class="year to"><small>Moving towards 2027</small><span class="n">${to}</span><span class="w">${PY[to][0]}</span><small>${PY[to][1]}</small></div></div></div></article>`;
@@ -659,7 +702,19 @@ function render(){
   }
   html+='</div>';
 
-  html+=`<details class="more"><summary>All your birth chart gates</summary><div class="tablewrap"><table><thead><tr><th>Planet</th><th>Conscious</th><th>Unconscious</th></tr></thead><tbody>${BODIES.map(n=>`<tr><td>${n}</td><td class="g p">${p[n].gate}.${p[n].line}</td><td class="g d">${d[n].gate}.${d[n].line}</td></tr>`).join('')}</tbody></table></div></details>`;
+  {
+    const adj={};for(const c of nat.chans){const a=CENTER_OF[c[0]],b=CENTER_OF[c[1]];(adj[a]=adj[a]||new Set()).add(b);(adj[b]=adj[b]||new Set()).add(a);}
+    const seen=new Set();let parts=0;for(const c of nat.defined){if(seen.has(c))continue;parts++;const st=[c];while(st.length){const x=st.pop();if(seen.has(x))continue;seen.add(x);for(const y of (adj[x]||[]))st.push(y);}}
+    const defn=['No definition','Single definition','Split definition','Triple split','Quadruple split'][Math.min(parts,4)];
+    const where=g=>{const out=[];for(const n of BODIES){if(p[n].gate===g)out.push(`${n} ${g}.${p[n].line} (conscious)`);if(d[n].gate===g)out.push(`${n} ${g}.${d[n].line} (unconscious)`);}return out.join(', ')||'open';};
+    html+=`<details class="more pro"><summary>For practitioners: the full technical view</summary>
+      <h4>Design at a glance</h4><dl class="kv"><dt>Type</dt><dd>${nat.type}</dd><dt>Authority</dt><dd>${nat.authority}</dd><dt>Profile</dt><dd>${prof}</dd><dt>Definition</dt><dd>${defn}</dd><dt>Cross gates</dt><dd>${p.Sun.gate}/${p.Earth.gate} | ${d.Sun.gate}/${d.Earth.gate}</dd><dt>Defined centers</dt><dd>${[...nat.defined].join(', ')||'none'}</dd></dl>
+      <h4>Channels</h4><p>${nat.chans.length?nat.chans.map(c=>`${c[0]}-${c[1]} ${c[2]}`).join(' · '):'No complete channels'}</p>
+      <h4>Where the Phoenix gates sit in this chart</h4><dl class="kv">${PHOENIX.map(g=>`<dt>Gate ${g} · ${PH_INFO[g][0]}</dt><dd>${where(g)}</dd>`).join('')}</dl>
+      <h4>All activations</h4><div class="tablewrap"><table><thead><tr><th>Planet</th><th>Conscious</th><th>Unconscious</th></tr></thead><tbody>${BODIES.map(n=>`<tr><td>${n}</td><td class="g p">${p[n].gate}.${p[n].line}</td><td class="g d">${d[n].gate}.${d[n].line}</td></tr>`).join('')}</tbody></table></div>
+      <p class="hint">Calculated with the Astronomy Engine using tropical positions and the 88° solar arc for the design date. Profile comes from the Sun lines.</p>
+    </details>`;
+  }
 
   html+=`<aside class="next"><h2>Keep the fire going</h2><p>Get your free Clarity Mirror guide for your full Human Design, Gene Keys and astrology reflection, and join Party OM for stories, practices and the 2027 journey together.</p><div class="links"><a class="btn2 solid" href="https://claritymirror.netlify.app" target="_blank" rel="noopener">Get my free guide</a><a class="btn2" href="https://open.substack.com/pub/partyom" target="_blank" rel="noopener">Join Party OM</a><a class="btn2" href="/">Open the Toyogi app</a></div></aside>`;
   $('reading').innerHTML=html;
