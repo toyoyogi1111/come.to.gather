@@ -8,6 +8,7 @@ Lives in the **toyoyogi** Cloudflare account (Toyoyogi LLC), separate from Juicy
 | Path | What it is |
 | --- | --- |
 | `/` | The Toyogi app (daily card, charts, offerings) |
+| `/phoenix/` | The Phoenix Mirror: the 2027 Sleeping Phoenix era layered over a seeker's chart (free, runs in the browser) |
 | `/book/` | Booking for 1:1 readings (`/book/?s=unity`, `/book/?s=unity2`) |
 | `/manage/?t=…` | A client's private link to view, add to calendar, move to another time, or cancel |
 | `/forms/?f=reading-intake,reading-agreement` | Intake and agreement on their own (in-person clients) |

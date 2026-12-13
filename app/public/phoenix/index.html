@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Phoenix Mirror · toyo.yogi</title>
+<meta name="claude:search" content="A free reflection tool that lays the 2027 Sleeping Phoenix era from Human Design and the Gene Keys over your own birth chart. Enter a birth date, time and town to see a layered bodygraph, your Phoenix relationship, a personal year number and journaling prompts. Warm cream and ember styling with a rising sun mark.">
+<meta name="description" content="Lay the 2027 Sleeping Phoenix era over your own birth chart. A free reflection tool by toyo.yogi for Party OM.">
+<meta property="og:title" content="The Phoenix Mirror">
+<meta property="og:description" content="See where the 2027 Sleeping Phoenix era meets your own chart. Free, private, and made with love by toyo.yogi.">
+<meta name="theme-color" content="#FBF5EE">
+<link rel="canonical" href="https://toyo.cometogather.us/phoenix/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF5EE'/%3E%3Cpath d='M12 44a20 20 0 0 1 40 0' fill='%23F3C8A0'/%3E%3Cpath d='M20 44a12 12 0 0 1 24 0' fill='%23E07A26'/%3E%3Cpath d='M27 44a5 5 0 0 1 10 0' fill='%23B8432F'/%3E%3Cpath d='M8 44h48' stroke='%232E2230' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* The Phoenix Mirror. A dawn reading table in the Phoenix fire palette: cream, ember, rose ash, ash plum. */
+:root{
+  --bg:#FBF5EE; --surface:#FFFDF9; --ink:#2E2230; --muted:#6B5764; --line:#EADDD0;
+  --personality:#2E2230; --design:#B8432F; --era:#E07A26; --era-ink:#9A4A10; --era-soft:#FCE7D2;
+  --sky:#5A7DA3; --sky-ink:#3E6287; --sky-soft:#E2EBF4; --rose:#C98B8B; --rose-soft:#F6E6E3;
+  --center-def:#7A4A63; --center-def-ink:#FFFFFF; --base:#EFE5DA;
+  --display:"Marcellus", Georgia, serif;
+  --body:"Karla", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){
+  --bg:#1B1418; --surface:#251C22; --ink:#F5ECE6; --muted:#C2AEB8; --line:#3D2F37;
+  --personality:#F5ECE6; --design:#FF7D60; --era:#F2994A; --era-ink:#F7B072; --era-soft:#43291A;
+  --sky:#8FB4DA; --sky-ink:#A9C7E6; --sky-soft:#1F2E3D; --rose:#D9A0A0; --rose-soft:#3A2730;
+  --center-def:#B87C9A; --center-def-ink:#1B1418; --base:#33272E; color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#1B1418; --surface:#251C22; --ink:#F5ECE6; --muted:#C2AEB8; --line:#3D2F37;
+  --personality:#F5ECE6; --design:#FF7D60; --era:#F2994A; --era-ink:#F7B072; --era-soft:#43291A;
+  --sky:#8FB4DA; --sky-ink:#A9C7E6; --sky-soft:#1F2E3D; --rose:#D9A0A0; --rose-soft:#3A2730;
+  --center-def:#B87C9A; --center-def-ink:#1B1418; --base:#33272E; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+::selection{background:var(--era-soft);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:32px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.45rem}
+h3{font-size:1.25rem}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--era)}
+a:hover{color:var(--era-ink)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:clamp(28px,5vw,56px);
+  background:radial-gradient(120% 90% at 85% 115%,var(--era-soft) 0%,transparent 60%),radial-gradient(80% 70% at 10% -10%,var(--rose-soft) 0%,transparent 65%),var(--surface);
+  border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(2.4rem,6.4vw,4.4rem);line-height:1;letter-spacing:-.01em}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:52ch;color:var(--ink);margin-top:16px}
+.hero .sub{color:var(--muted);margin-top:10px;max-width:56ch}
+.hero .by{font-size:.9rem;color:var(--muted);margin-top:20px}
+.dawn{width:100%;max-width:260px;justify-self:end;height:auto}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.dawn{max-width:170px;justify-self:start;order:-1}}
+@media (prefers-reduced-motion:no-preference){
+  .dawn .arc{transform-origin:50% 100%;transform-box:fill-box;animation:rise 1.6s var(--ease) both}
+  .dawn .arc:nth-child(2){animation-delay:.15s}.dawn .arc:nth-child(3){animation-delay:.3s}
+  @keyframes rise{from{transform:scale(.6) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+}
+
+/* Tool */
+.top{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:24px;align-items:start}
+@media (max-width:860px){.top{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);display:grid;gap:18px;min-width:0}
+.panel>h2+p{color:var(--muted);margin-top:-10px}
+form{display:grid;gap:16px}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:6px}
+legend,label{font-size:.88rem;font-weight:600;color:var(--muted)}
+legend{padding:0;margin-bottom:6px}
+label{display:grid;gap:6px}
+.drow{display:grid;grid-template-columns:1.5fr .9fr 1.1fr;gap:8px}
+.trow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0;min-height:46px;accent-color:var(--era)}
+select:disabled,option:disabled{color:var(--muted);opacity:.7}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--era);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--ink);font-size:.95rem;min-height:32px}
+.check input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:.85rem;color:var(--muted);font-weight:400}
+.cityWrap{position:relative;display:block}
+#sugg{list-style:none;margin:6px 0 0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;position:absolute;left:0;right:0;z-index:5;max-height:18rem;overflow-y:auto;font-weight:400;color:var(--ink);box-shadow:0 12px 28px -12px rgba(46,34,48,.28)}
+#sugg li{padding:10px 12px;border-radius:8px;cursor:pointer;line-height:1.3;min-height:44px}
+#sugg li small{display:block;color:var(--muted);font-size:.82rem}
+#sugg li[aria-selected="true"],#sugg li:hover{background:var(--era-soft)}
+.picked{font-size:.9rem;color:var(--center-def);font-weight:600;min-height:1.2em;margin-top:-8px}
+details{font-size:.95rem;display:grid;gap:12px}
+summary{cursor:pointer;color:var(--muted);min-height:32px;display:flex;align-items:center}
+button.go{font:inherit;font-weight:700;font-size:1.02rem;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 24px;min-height:50px;cursor:pointer;justify-self:start;transition:background .3s var(--ease),transform .3s var(--ease)}
+button.go:hover{background:var(--center-def)}
+button.go:active{transform:scale(.98)}
+.err{color:var(--design);font-size:.92rem;font-weight:600}
+.err:empty{display:none}
+.layers{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.layers h3{font-size:1.1rem}
+.layer{display:flex;gap:10px;align-items:center;font-size:.95rem;font-weight:400;color:var(--ink);flex-wrap:wrap}
+.layer input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0}
+.layer input[type=date]{width:auto;min-height:38px;padding:6px 8px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px;flex:none}
+.chartbox{justify-items:center;position:sticky;top:16px}
+@media (max-width:860px){.chartbox{position:static}}
+.chartbox svg{width:100%;max-width:430px;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--muted);justify-content:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.banner{font-size:.9rem;background:var(--era-soft);color:var(--ink);border-radius:999px;padding:8px 16px;text-align:center}
+.chartname{font-family:var(--display);font-size:1.3rem;text-align:center}
+
+/* Reading */
+#reading{display:grid;gap:20px;scroll-margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+@media (min-width:861px){.cards>.card:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);display:grid;gap:12px;align-content:start;min-width:0}
+.card>p,.card li{max-width:68ch}
+.feature{border-color:color-mix(in srgb,var(--era) 45%,var(--line));
+  background:radial-gradient(90% 120% at 100% 0%,var(--era-soft) 0%,transparent 70%),var(--surface);
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+@media (max-width:860px){.feature{grid-template-columns:1fr}}
+.feature .label{font-size:.95rem;color:var(--muted)}
+.role{font-family:var(--display);font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;color:var(--ink)}
+.essence{font-family:var(--display);font-size:1.25rem;line-height:1.45;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.side{display:grid;gap:14px;align-content:start}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;font-size:.88rem;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.pill.era{border-color:var(--era);background:var(--era-soft);color:var(--era-ink)}
+.pill.sky{border-color:var(--sky);background:var(--sky-soft);color:var(--sky-ink)}
+.years{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.year{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.year .n{font-family:var(--display);font-size:2.2rem;line-height:1}
+.year .w{font-weight:700}
+.year.to{background:var(--era-soft);border-color:color-mix(in srgb,var(--era) 45%,var(--line))}
+.year small{color:var(--muted);font-size:.82rem}
+.arrow{color:var(--era-ink);font-size:1.4rem}
+@media (max-width:480px){.years{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+ul.list{margin:0;padding-left:20px;display:grid;gap:8px}
+ul.list li::marker{color:var(--era)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:700}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:.82rem}
+td.g{font-family:var(--mono);font-size:.88rem}
+td.p{color:var(--personality)} td.d{color:var(--design)}
+.hit{color:var(--era-ink);font-weight:700}
+details.more{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:6px clamp(18px,3vw,26px)}
+details.more[open]{padding-bottom:22px}
+details.more summary{font-family:var(--display);font-size:1.2rem;color:var(--ink);min-height:54px}
+.next{display:grid;gap:12px;text-align:center;justify-items:center;padding:clamp(24px,4vw,40px);border-radius:22px;background:radial-gradient(80% 120% at 50% 120%,var(--era-soft),transparent 70%),var(--surface);border:1px solid var(--line)}
+.next p{max-width:56ch;color:var(--muted)}
+.next .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn2{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:700}
+.btn2.solid{background:var(--ink);color:var(--bg)}
+.btn2:hover{background:var(--center-def);border-color:var(--center-def);color:var(--center-def-ink)}
+footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:20px}
+@media (prefers-reduced-motion:no-preference){
+  svg .lit{transition:opacity .4s var(--ease)}
+  #reading.show .card,#reading.show .next,#reading.show .more{animation:up .7s var(--ease) both}
+  #reading.show>*:nth-child(2){animation-delay:.08s}#reading.show>*:nth-child(3){animation-delay:.16s}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>The Phoenix Mirror</h1>
+      <p class="lede">In February 2027 the world moves into a new era that Human Design and the Gene Keys call the Sleeping Phoenix. This mirror lays that era over your own birth chart, so you can see where it meets you.</p>
+      <p class="sub">Four gates carry the new frequency: 34, 20, 55 and 59. Enter your birth moment and find out whether you carry them, hold a spark of them, or meet them with fresh eyes.</p>
+      <p class="by">A free companion to The Phoenix Wakes, by toyo.yogi for Party OM · <a href="/">Open the Toyogi app</a></p>
+    </div>
+    <svg class="dawn" viewBox="0 0 240 150" aria-hidden="true">
+      <g>
+        <path class="arc" d="M20 130a100 100 0 0 1 200 0z" fill="var(--rose-soft)"/>
+        <path class="arc" d="M50 130a70 70 0 0 1 140 0z" fill="var(--era-soft)"/>
+        <path class="arc" d="M82 130a38 38 0 0 1 76 0z" fill="var(--era)"/>
+      </g>
+      <path d="M8 130h224" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M60 142h120" stroke="var(--rose)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </header>
+
+  <section class="top" aria-label="Your chart">
+    <div class="panel">
+      <h2>Your birth moment</h2>
+      <p>Your details stay on your device. Nothing is saved or sent anywhere.</p>
+      <form id="f" novalidate>
+        <label for="nm">First name (optional)
+          <input id="nm" type="text" autocomplete="given-name" placeholder="Your name">
+        </label>
+        <fieldset><legend>Birth date</legend>
+          <div class="drow">
+            <select id="bm" aria-label="Birth month"><option value="">Month</option></select>
+            <select id="bd" aria-label="Birth day"><option value="">Day</option></select>
+            <select id="by" aria-label="Birth year"><option value="">Year</option></select>
+          </div>
+        </fieldset>
+        <fieldset><legend>Birth time</legend>
+          <div class="trow">
+            <select id="bh" aria-label="Birth hour"><option value="">Hour</option></select>
+            <select id="bmi" aria-label="Birth minute"><option value="">Minute</option></select>
+          </div>
+          <label class="check" for="nt"><input id="nt" type="checkbox"> I don't know my birth time</label>
+        </fieldset>
+        <label for="city">Birth city
+          <span class="cityWrap"><input id="city" placeholder="Start typing, then tap your town" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg"><ul id="sugg" role="listbox" hidden></ul></span>
+        </label>
+        <p class="picked" id="picked" aria-live="polite"></p>
+        <details id="manual">
+          <summary>My town isn't on the list</summary>
+          <p class="hint">Pick the nearest larger city above, or enter your birthplace details here.</p>
+          <div class="trow">
+            <label for="lat">Latitude<input id="lat" inputmode="decimal" placeholder="42.29"></label>
+            <label for="lon">Longitude<input id="lon" inputmode="decimal" placeholder="-85.59"></label>
+          </div>
+          <label for="tz">Time zone<select id="tz"></select></label>
+        </details>
+        <p class="err" id="err" role="alert"></p>
+        <button class="go" type="submit">Show me my Phoenix</button>
+      </form>
+
+      <div class="layers">
+        <h3>Layers on the chart</h3>
+        <label class="layer" for="L2"><input id="L2" type="checkbox" checked><span class="sw" style="background:var(--era)"></span>The four Phoenix gates</label>
+        <label class="layer" for="L3"><input id="L3" type="checkbox"><span class="sw" style="background:var(--sky)"></span>The sky on</label>
+        <input id="sd" type="date" value="2027-02-15" aria-label="Sky date" style="width:auto;min-height:40px;padding:6px 10px;margin-left:30px">
+      </div>
+    </div>
+
+    <div class="panel chartbox">
+      <div class="banner" id="banner">This is an example chart. Enter your birth moment to see your own.</div>
+      <div class="chartname" id="chartname" hidden></div>
+      <svg id="bg" viewBox="0 0 400 620" role="img" aria-label="Your bodygraph with the Phoenix era layered on top"></svg>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--personality)"></i>Conscious</span>
+        <span><i class="sw" style="background:var(--design)"></i>Unconscious</span>
+        <span><i class="sw" style="background:var(--era)"></i>Phoenix era</span>
+        <span><i class="sw" style="background:var(--sky)"></i>Sky on date</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="reading" aria-live="polite"></section>
+
+  <footer>
+    <p>Made with love by toyo.yogi for Party OM. Human Design, astrology, numerology and the Gene Keys are tools for reflection. Take what lights you up and leave the rest.</p>
+    <p>The Sleeping Phoenix comes from Human Design, founded by Ra Uru Hu, and the Gene Keys, created by Richard Rudd. Charts are calculated in your browser with the open source Astronomy Engine. Town names you type are looked up with the free Open-Meteo place search.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+(function(){
+const A=window.Astronomy;
+const $=id=>document.getElementById(id);
+const WHEEL=[41,19,13,49,30,55,37,63,22,36,25,17,21,51,42,3,27,24,2,23,8,20,16,35,45,12,15,52,39,53,62,56,31,33,7,4,29,59,40,64,47,6,46,18,48,57,32,50,28,44,1,43,14,34,9,5,26,11,10,58,38,54,61,60];
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const norm=x=>((x%360)+360)%360;
+function gateOf(lon){const p=norm(lon-302);const i=Math.floor(p/5.625);const w=p-i*5.625;return {gate:WHEEL[i],line:Math.min(6,Math.floor(w/0.9375)+1),lon:norm(lon)};}
+function moonNode(d){
+  const a=A.Ecliptic(A.GeoMoon(d)).vec;const b=A.Ecliptic(A.GeoMoon(new Date(d.getTime()+3600e3))).vec;
+  const v={x:b.x-a.x,y:b.y-a.y,z:b.z-a.z};
+  const h={x:a.y*v.z-a.z*v.y,y:a.z*v.x-a.x*v.z};
+  return norm(Math.atan2(h.x,-h.y)*180/Math.PI);
+}
+const BODIES=['Sun','Earth','North Node','South Node','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
+function positions(d){
+  const sun=A.SunPosition(d).elon;const nn=moonNode(d);const out={};
+  for(const n of BODIES){
+    let lon;
+    if(n==='Sun')lon=sun;else if(n==='Earth')lon=sun+180;else if(n==='North Node')lon=nn;else if(n==='South Node')lon=nn+180;
+    else if(n==='Moon')lon=A.EclipticGeoMoon(d).lon;else lon=A.Ecliptic(A.GeoVector(A.Body[n],d,true)).elon;
+    out[n]=gateOf(lon);
+  }
+  return out;
+}
+function designDate(d){const s=A.SunPosition(d).elon;return A.SearchSunLongitude(norm(s-88),new Date(d.getTime()-100*864e5),20).date;}
+
+const CENTERS={Head:[64,61,63],Ajna:[47,24,4,17,43,11],Throat:[62,23,56,35,12,45,33,8,31,20,16],G:[7,1,13,25,46,2,15,10],Heart:[21,40,26,51],Spleen:[48,57,44,50,32,28,18],Sacral:[5,14,29,59,9,3,42,27,34],'Solar Plexus':[36,22,37,6,49,55,30],Root:[53,60,52,19,39,41,58,38,54]};
+const CHANNELS=[[1,8,'Inspiration'],[2,14,'the Beat'],[3,60,'Mutation'],[4,63,'Logic'],[5,15,'Rhythm'],[6,59,'Intimacy'],[7,31,'the Alpha'],[9,52,'Concentration'],[10,20,'Awakening'],[10,34,'Exploration'],[10,57,'Perfected Form'],[11,56,'Curiosity'],[12,22,'Openness'],[13,33,'the Prodigal'],[16,48,'the Wavelength'],[17,62,'Acceptance'],[18,58,'Judgment'],[19,49,'Synthesis'],[20,34,'Charisma'],[20,57,'the Brainwave'],[21,45,'Money'],[23,43,'Structuring'],[24,61,'Awareness'],[25,51,'Initiation'],[26,44,'Surrender'],[27,50,'Preservation'],[28,38,'Struggle'],[29,46,'Discovery'],[30,41,'Recognition'],[32,54,'Transformation'],[35,36,'Transitoriness'],[37,40,'Community'],[39,55,'Emoting'],[42,53,'Maturation'],[47,64,'Abstraction'],[34,57,'Power']];
+const CENTER_OF={};for(const c in CENTERS)for(const g of CENTERS[c])CENTER_OF[g]=c;
+const key=c=>c[0]+'-'+c[1];
+function analyze(gates){
+  const chans=CHANNELS.filter(([a,b])=>gates.has(a)&&gates.has(b));
+  const defined=new Set();const adj={};for(const c in CENTERS)adj[c]=new Set();
+  for(const [a,b] of chans){const x=CENTER_OF[a],y=CENTER_OF[b];defined.add(x);defined.add(y);adj[x].add(y);adj[y].add(x);}
+  const seen=new Set(['Throat']);const st=['Throat'];while(st.length){const n=st.pop();for(const m of adj[n])if(!seen.has(m)){seen.add(m);st.push(m);}}
+  const m2t=defined.has('Throat')&&['Sacral','Solar Plexus','Heart','Root'].some(m=>defined.has(m)&&seen.has(m));
+  let type;
+  if(defined.size===0)type='Reflector';else if(defined.has('Sacral'))type=m2t?'Manifesting Generator':'Generator';else type=m2t?'Manifestor':'Projector';
+  let authority;
+  if(type==='Reflector')authority='Lunar';else if(defined.has('Solar Plexus'))authority='Emotional';else if(defined.has('Sacral'))authority='Sacral';
+  else if(defined.has('Spleen'))authority='Splenic';else if(defined.has('Heart'))authority='Ego';else if(defined.has('G'))authority='Self-Projected';else authority='Mental (sounding board)';
+  return {chans,defined,type,authority};
+}
+
+const PHOENIX=[34,20,55,59];
+const PH_INFO={34:['Power','Strength','What do I have real energy for right now?'],20:['the Now','Self-Assurance',"What's true for me in this moment?"],55:['Spirit','Freedom','Can I let my feelings move through me like weather?'],59:['Intimacy','Transparency','Where am I ready to let someone closer?']};
+const CH_TEXT={'20-34':'Power moving in the now. Busy in a way that truly matters to you.','10-20':'Living your truth out loud, right in the moment.','10-34':'Following your own convictions with steady energy.','20-57':'Intuition that speaks the moment it knows.','34-57':'Instinct and life force moving together.','39-55':'Feelings as a creative, spirited wave.','6-59':'Closeness that creates something new.'};
+const STRATEGY={'Generator':'Let your gut response lead. Wait for something to respond to, then follow the yes.','Manifesting Generator':'Let your gut response lead, then let people know as you move. Skipping steps is part of your magic.','Projector':'Let your gifts be recognized and invited. Rest is part of your rise.','Manifestor':'Follow your urges and let people know what you are up to. You are a natural spark starter.','Reflector':'Take your time. Let a full moon cycle help you feel your way into big choices.'};
+const ROOMS=['your body, your presence, how you show up','your values, money and sense of worth','your voice, learning, siblings and neighborhood','home, family and roots','joy, creativity, play, children and romance','daily rhythms, health habits and work you do with your hands','partnership and close one-on-one bonds','intimacy, shared resources and deep trust','big ideas, travel, teaching and faith','your work in the world, calling and visibility','friends, community, hopes and dreams','rest, the unseen, spirit and dreaming'];
+const ROLE={
+  Carrier:['You carry the new era in your own design.','You have a full channel running through a Phoenix gate. This frequency is a steady, reliable part of you, so you may model it for the people around you.','I carry the new era in my body. When I move with what is alive, others remember they can too.'],
+  Bridge:['You hold a piece of the new frequency.','You have one or more Phoenix gates without a full Phoenix channel. You get to learn this era as you go and translate it for others.','I hold a spark of the new era. I help it land, one honest moment at a time.'],
+  Witness:['You meet the new era with fresh eyes.','None of the four Phoenix gates are in your birth chart. Open gates are where we gather wisdom by tasting other people\'s energy, so you may become a wise witness to how this cycle moves through the world.','I meet the new era with fresh eyes, and my wisdom grows as I watch it move through the people I love.']
+};
+const ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
+const signDeg=lon=>{const s=Math.floor(lon/30);const d=lon-s*30;return Math.floor(d)+'° '+SIGNS[s];};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// time zone helpers
+function tzOffsetMs(ms,tz){
+  const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p={};for(const x of f.formatToParts(new Date(ms)))p[x.type]=x.value;
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-ms;
+}
+function localToUTC(y,mo,d,h,mi,tz){
+  const guess=Date.UTC(y,mo-1,d,h,mi);let ms=guess-tzOffsetMs(guess,tz);ms=guess-tzOffsetMs(ms,tz);return new Date(ms);
+}
+function ascendant(date,lat,lon){const t=A.MakeTime(date);const st=A.SiderealTime(t)*15+lon;const th=st*Math.PI/180;const e=A.e_tilt(t).tobl*Math.PI/180;const f=lat*Math.PI/180;
+  return norm(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(f)*Math.sin(e)))*180/Math.PI);}
+function validTZ(tz){try{new Intl.DateTimeFormat('en-US',{timeZone:tz});return true;}catch(e){return false;}}
+
+// bodygraph geometry: each gate sits on the edge of its center, and channels run gate to gate
+const SHAPES={
+  Head:{pts:[[200,22],[240,82],[160,82]]},
+  Ajna:{pts:[[160,108],[240,108],[200,170]]},
+  Throat:{rect:[168,200,64,64]},
+  G:{pts:[[200,288],[244,332],[200,376],[156,332]]},
+  Heart:{pts:[[278,352],[304,398],[252,398]]},
+  Spleen:{pts:[[36,384],[112,436],[36,488]]},
+  'Solar Plexus':{pts:[[364,384],[288,436],[364,488]]},
+  Sacral:{rect:[164,432,72,72]},
+  Root:{rect:[164,540,72,64]}
+};
+const CENTROID={};
+for(const c in SHAPES){const s=SHAPES[c];if(s.rect){const [x,y,w,h]=s.rect;CENTROID[c]=[x+w/2,y+h/2];}else{const n=s.pts.length;CENTROID[c]=[s.pts.reduce((a,p)=>a+p[0],0)/n,s.pts.reduce((a,p)=>a+p[1],0)/n];}}
+const ANCH={64:[176,82],61:[200,82],63:[224,82],
+  47:[176,108],24:[200,108],4:[224,108],17:[184.8,146.4],11:[215.2,146.4],43:[200,168],
+  62:[180,200],23:[200,200],56:[220,200],16:[168,214],20:[168,248],35:[232,212],12:[232,232],45:[232,252],31:[182,264],8:[200,264],33:[218,264],
+  1:[200,290],7:[178,310],13:[222,310],10:[158,332],25:[242,332],15:[178,354],2:[200,374],46:[222,354],
+  21:[285.8,365.8],51:[270.2,365.8],26:[258.5,386.5],40:[292,398],
+  48:[51.2,394.4],57:[67.9,405.8],44:[84.6,417.3],50:[101.4,428.7],32:[96.8,446.4],28:[74,462],18:[51.2,477.6],
+  36:[348.8,394.4],22:[329.8,407.4],37:[310.8,420.4],6:[290,436],49:[303.2,446.4],55:[326,462],30:[348.8,477.6],
+  5:[178,432],14:[200,432],29:[222,432],34:[164,446],27:[164,484],59:[236,476],42:[178,504],3:[200,504],9:[222,504],
+  53:[178,540],60:[200,540],52:[222,540],54:[164,552],38:[164,572],58:[164,592],19:[236,552],39:[236,572],41:[236,592]};
+const VIA={'20-34':[[146,330]]};
+const SVGNS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function centerShape(name,g,fill,stroke){
+  const s=SHAPES[name];
+  if(s.rect){const [x,y,w,h]=s.rect;return el('rect',{x,y,width:w,height:h,rx:7,fill,stroke,'stroke-width':1.5},g);}
+  return el('polygon',{points:s.pts.map(p=>p.join(',')).join(' '),fill,stroke,'stroke-width':1.5,'stroke-linejoin':'round'},g);
+}
+function labelPos(g){const a=ANCH[g],c=CENTROID[CENTER_OF[g]];const dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy)||1;const k=Math.min(11,l*.45);return [a[0]+dx/l*k,a[1]+dy/l*k];}
+function halves(pts){
+  const seg=[];let tot=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);tot+=l;}
+  let need=tot/2;const first=[pts[0]];let i=0;
+  for(;i<seg.length;i++){if(need<=seg[i]){const t=need/seg[i];const m=[pts[i][0]+(pts[i+1][0]-pts[i][0])*t,pts[i][1]+(pts[i+1][1]-pts[i][1])*t];first.push(m);return [first,[m,...pts.slice(i+1)]];}need-=seg[i];first.push(pts[i+1]);}
+  return [first,[pts[pts.length-1]]];
+}
+const ptsAttr=p=>p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+
+let state=null;
+function compute(utc){
+  const p=positions(utc);const dd=designDate(utc);const d=positions(dd);
+  const natal=new Set([...Object.values(p),...Object.values(d)].map(x=>x.gate));
+  return {utc,p,d,natal,nat:analyze(natal)};
+}
+function skyGates(){
+  const v=$('sd').value;if(!v)return null;const [y,m,dd]=v.split('-').map(Number);
+  const pos=positions(new Date(Date.UTC(y,m-1,dd,12,0)));return {date:v,pos,gates:new Set(Object.values(pos).map(x=>x.gate))};
+}
+
+function draw(){
+  const svg=$('bg');svg.innerHTML='';
+  const {p,d,natal,nat}=state;const showE=$('L2').checked;const sky=$('L3').checked?skyGates():null;
+  const P=new Set(Object.values(p).map(x=>x.gate)),D=new Set(Object.values(d).map(x=>x.gate));
+  const E=showE?new Set(PHOENIX):new Set();const S=sky?sky.gates:new Set();
+  const all=new Set([...natal,...E,...S]);const comb=analyze(all);
+  const tracks=el('g',{},svg),lit=el('g',{},svg);
+  for(const c of CHANNELS){
+    const [a,b]=c;const pts=[ANCH[a],...(VIA[a+'-'+b]||VIA[b+'-'+a]||[]),ANCH[b]];
+    el('polyline',{points:ptsAttr(pts),fill:'none',stroke:'var(--base)','stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round'},tracks);
+    const [h1,h2]=halves(pts);
+    for(const [g,h] of [[a,h1],[b,h2]]){
+      const line=(stroke,w)=>el('polyline',{points:ptsAttr(h),fill:'none',stroke,'stroke-width':w,'stroke-linecap':'butt','stroke-linejoin':'round',class:'lit'},lit);
+      if(P.has(g)&&D.has(g)){line('var(--design)',5);line('var(--personality)',2);}
+      else if(P.has(g))line('var(--personality)',5);
+      else if(D.has(g))line('var(--design)',5);
+      else if(E.has(g))line('var(--era)',5);
+      else if(S.has(g))line('var(--sky)',5);
+    }
+  }
+  const cg=el('g',{},svg);
+  const withE=analyze(new Set([...natal,...E]));
+  for(const c in SHAPES){
+    let fill='var(--surface)',stroke='var(--muted)';
+    if(nat.defined.has(c)){fill='var(--center-def)';stroke='var(--center-def)';}
+    else if(comb.defined.has(c)){const viaE=withE.defined.has(c);fill=viaE?'var(--era-soft)':'var(--sky-soft)';stroke=viaE?'var(--era)':'var(--sky)';}
+    centerShape(c,cg,fill,stroke);
+  }
+  const lg=el('g',{'font-family':'IBM Plex Mono, ui-monospace, monospace','font-size':7.4,'text-anchor':'middle','font-weight':500},svg);
+  for(const g in ANCH){
+    const n=+g;const [x,y]=labelPos(n);const on=natal.has(n)||E.has(n)||S.has(n);
+    const col=P.has(n)?'var(--personality)':D.has(n)?'var(--design)':E.has(n)?'var(--era)':S.has(n)?'var(--sky)':null;
+    const defd=nat.defined.has(CENTER_OF[n]);
+    if(on)el('circle',{cx:x,cy:y,r:6.6,fill:col,stroke:defd?'var(--center-def-ink)':'none','stroke-width':defd?1:0},lg);
+    const t=el('text',{x,y:y+2.6,fill:on?(col==='var(--personality)'?'var(--bg)':'#fff'):(defd?'var(--center-def-ink)':'var(--muted)'),'fill-opacity':on?1:.75},lg);t.textContent=n;
+  }
+  return {comb,sky,E,S};
+}
+
+const PY={1:['Begin','a fresh start, new seeds and leading yourself'],2:['Partner','patience, closeness and letting things grow together'],3:['Express','joy, play, your voice and creativity'],4:['Build','foundations, steady steps and sturdy roots'],5:['Move','freedom, change and new adventures'],6:['Nurture','home, care, love and the people you tend'],7:['Reflect','rest, study and trusting your inner knowing'],8:['Rise','power, abundance and owning your worth'],9:['Complete','closing chapters, releasing and clearing space']};
+function reduce9(n){while(n>9)n=String(n).split('').reduce((a,b)=>a+ +b,0);return n;}
+function personalYear(m,d,y){return reduce9([...String(m),...String(d),...String(y)].reduce((a,b)=>a+ +b,0));}
+
+function render(){
+  const {p,d,natal,nat,name,risingIdx,timeKnown,bm,bd}=state;
+  const {sky}=draw();
+  $('chartname').hidden=!name;$('chartname').textContent=name?name+"'s chart":'';
+  const phNatal=PHOENIX.filter(g=>natal.has(g));
+  const phChans=nat.chans.filter(c=>PHOENIX.includes(c[0])||PHOENIX.includes(c[1]));
+  const role=phChans.length?'Carrier':phNatal.length?'Bridge':'Witness';
+  const withE=analyze(new Set([...natal,...PHOENIX]));
+  const natKeys=new Set(nat.chans.map(key));
+  const opened=withE.chans.filter(c=>!natKeys.has(key(c)));
+  const who=name?esc(name)+', ':'';
+  const prof=p.Sun.line+'/'+d.Sun.line;
+  const from=personalYear(bm,bd,2026),to=personalYear(bm,bd,2027);
+  let html='';
+  html+=`<article class="card feature"><div class="side"><p class="label">Your Phoenix relationship</p><div class="role">${role}</div><p><strong>${who}${ROLE[role][0]}</strong> ${ROLE[role][1]}</p>`;
+  html+=phNatal.length?`<div class="pills">${phNatal.map(g=>`<span class="pill era">Gate ${g} · ${PH_INFO[g][0]}</span>`).join('')}</div>`:'<p class="hint">All four Phoenix gates are open in your chart.</p>';
+  html+=`</div><div class="side"><p class="label">A Phoenix Essence to try on</p><p class="essence">“${ROLE[role][2]}”</p><p class="hint">Reword it until it feels like yours, then say it out loud.</p>`;
+  html+=`<p class="label">Your Phoenix Number</p><div class="years"><div class="year"><small>Going from 2026</small><span class="n">${from}</span><span class="w">${PY[from][0]}</span><small>${PY[from][1]}</small></div><span class="arrow" aria-hidden="true">→</span><div class="year to"><small>Moving towards 2027</small><span class="n">${to}</span><span class="w">${PY[to][0]}</span><small>${PY[to][1]}</small></div></div></div></article>`;
+
+  html+='<div class="cards">';
+  html+=`<article class="card"><h3>What the era lights up in you</h3>`;
+  html+=opened.length?'<ul class="list">'+opened.map(c=>`<li><strong>${c[0]}-${c[1]}, the Channel of ${c[2].replace(/^the /,'')}.</strong> ${CH_TEXT[key(c)]||''}</li>`).join('')+'</ul>':'<p>Every Phoenix channel is already part of your own design.</p>';
+  html+=`<p class="hint">The era carries both gates of Charisma (20-34), so that channel glows in everyone's overlay. Any others here are personal to you.</p></article>`;
+
+  html+=`<article class="card"><h3>Move through it your way</h3><dl class="kv"><dt>Type</dt><dd>${nat.type}</dd><dt>Authority</dt><dd>${nat.authority}</dd><dt>Profile</dt><dd>${prof}</dd></dl><p>${STRATEGY[nat.type]}</p>`;
+  if(nat.authority==='Emotional')html+='<p>With Emotional Authority, Gate 55 is good news. Waiting through your wave before big choices is exactly the wisdom this era is teaching all of us.</p>';
+  if(!timeKnown)html+='<p class="hint">Without a birth time, your Moon and a few lines may shift. Your Type is usually still right.</p>';
+  html+='</article>';
+
+  html+=`<article class="card"><h3>Where you begin again</h3>`;
+  if(risingIdx>=0){const h=((0-risingIdx+12)%12)+1;html+=`<p>With ${SIGNS[risingIdx]} rising, Aries lives in your <strong>${ord(h)} house</strong>: ${ROOMS[h-1]}. Saturn and Neptune are both in Aries all through 2027, so this is the room of your life where fresh beginnings want to happen.</p><p class="hint">Houses here use whole signs, a simple way to find them from your Rising sign.</p>`;}
+  else html+='<p>This part needs your birth time. Add it above to find the room of your life where Saturn and Neptune are visiting all through 2027.</p>';
+  html+='</article>';
+
+  html+=`<article class="card"><h3>Reflect</h3><ul class="list"><li>When I picture my most radiant self in 2027, what am I doing on an ordinary Tuesday?</li>${(phNatal.length?phNatal:PHOENIX).slice(0,2).map(g=>`<li>${PH_INFO[g][2]} <span class="hint">(Gate ${g}, the gift of ${PH_INFO[g][1]})</span></li>`).join('')}<li>Where do I already feel free? How can I add a little more of that?</li></ul><p class="hint">Try drawing a slow spiral as you breathe, and write one word from your reflection at its center.</p></article>`;
+
+  if(sky){
+    const SL=['Jupiter','Saturn','Uranus','Neptune','Pluto','North Node'];
+    const skyChans=analyze(new Set([...natal,...sky.gates])).chans.filter(c=>!natKeys.has(key(c)));
+    const nice=new Date(sky.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+    html+=`<article class="card"><h3>The sky on ${esc(nice)}</h3><p class="hint">Where the slow-moving planets sit, and which of your gates they touch.</p><div class="tablewrap"><table><thead><tr><th>Planet</th><th>Sign</th><th>Gate</th><th></th></tr></thead><tbody>`;
+    html+=SL.map(n=>{const x=sky.pos[n];const hit=natal.has(x.gate);return `<tr><td>${n}</td><td>${signDeg(x.lon)}</td><td class="g">${x.gate}.${x.line}</td><td>${hit?'<span class="hit">meets your gate</span>':''}</td></tr>`;}).join('');
+    html+='</tbody></table></div>';
+    html+=skyChans.length?'<p>That day the sky also completes <span class="pills">'+skyChans.map(c=>`<span class="pill sky">${c[0]}-${c[1]} ${c[2]}</span>`).join('')+'</span></p>':'';
+    html+='</article>';
+  } else {
+    html+=`<article class="card"><h3>Watch the 2027 sky</h3><p>Turn on “The sky on” beside your chart to see where Jupiter, Saturn, Uranus, Neptune, Pluto and the North Node land on any date, and which of your gates they touch. It starts on February 15, 2027, close to the moment many teachers give for the shift.</p></article>`;
+  }
+  html+='</div>';
+
+  html+=`<details class="more"><summary>All your birth chart gates</summary><div class="tablewrap"><table><thead><tr><th>Planet</th><th>Conscious</th><th>Unconscious</th></tr></thead><tbody>${BODIES.map(n=>`<tr><td>${n}</td><td class="g p">${p[n].gate}.${p[n].line}</td><td class="g d">${d[n].gate}.${d[n].line}</td></tr>`).join('')}</tbody></table></div></details>`;
+
+  html+=`<aside class="next"><h2>Keep the fire going</h2><p>Get your free Clarity Mirror guide for your full Human Design, Gene Keys and astrology reflection, and join Party OM for stories, practices and the 2027 journey together.</p><div class="links"><a class="btn2 solid" href="https://claritymirror.netlify.app" target="_blank" rel="noopener">Get my free guide</a><a class="btn2" href="https://open.substack.com/pub/partyom" target="_blank" rel="noopener">Join Party OM</a><a class="btn2" href="/">Open the Toyogi app</a></div></aside>`;
+  $('reading').innerHTML=html;
+}
+
+function run(ex){
+  $('err').textContent='';
+  const y=+$('by').value,m=+$('bm').value,d=+$('bd').value,hv=$('bh').value,mv=$('bmi').value,unk=$('nt').checked;
+  if(!y||!m||!d){$('err').textContent='Choose your birth month, day, and year to continue.';return;}
+  if(!unk&&(hv===''||mv==='')){$('err').textContent='Enter your birth time, or check "I don\'t know my birth time."';return;}
+  let lat,lon,tz;const cv=$('city').value.trim();const city=PLACE||CITY_DATA.find(c=>c.n.toLowerCase()===cv.toLowerCase());
+  const mlat=parseFloat($('lat').value),mlon=parseFloat($('lon').value);
+  if(city){lat=city.lat;lon=city.lon;tz=city.tz;}
+  else if(!isNaN(mlat)&&!isNaN(mlon)&&Math.abs(mlat)<=66&&Math.abs(mlon)<=180){lat=mlat;lon=mlon;tz=$('tz').value;if(!validTZ(tz)){$('err').textContent='Choose the time zone of your birthplace to continue.';$('manual').open=true;return;}}
+  else{$('err').textContent=cv?'Tap your town in the list that appears, or open "My town isn\'t on the list" to enter it yourself.':'Enter your birth city to continue.';if(cv)$('manual').open=true;return;}
+  const h=unk?12:+hv,mi=unk?0:+mv;
+  try{
+    const utc=localToUTC(y,m,d,h,mi,tz);
+    state=Object.assign(compute(utc),{name:ex?'':$('nm').value.trim(),risingIdx:unk?-1:Math.floor(ascendant(utc,lat,lon)/30),timeKnown:!unk,bm:m,bd:d});
+    $('banner').hidden=!ex;render();
+    if(!ex){const r=$('reading');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');(window.matchMedia('(max-width:860px)').matches?$('bg'):r).scrollIntoView({behavior:'smooth',block:'start'});}
+  }catch(e){$('err').textContent='Something went wrong reading that moment. Check the date and try again.';console.error(e);}
+}
+
+// setup
+const CITY_DATA=`Kalamazoo, Michigan, USA|42.29|-85.59|America/Detroit
+Portage, Michigan, USA|42.20|-85.58|America/Detroit
+Battle Creek, Michigan, USA|42.32|-85.18|America/Detroit
+Grand Rapids, Michigan, USA|42.96|-85.67|America/Detroit
+Detroit, Michigan, USA|42.33|-83.05|America/Detroit
+Lansing, Michigan, USA|42.73|-84.56|America/Detroit
+Ann Arbor, Michigan, USA|42.28|-83.74|America/Detroit
+Flint, Michigan, USA|43.01|-83.69|America/Detroit
+Saginaw, Michigan, USA|43.42|-83.95|America/Detroit
+Traverse City, Michigan, USA|44.76|-85.62|America/Detroit
+Holland, Michigan, USA|42.79|-86.11|America/Detroit
+Muskegon, Michigan, USA|43.23|-86.25|America/Detroit
+Marquette, Michigan, USA|46.54|-87.40|America/Detroit
+Chicago, Illinois, USA|41.88|-87.63|America/Chicago
+Springfield, Illinois, USA|39.80|-89.64|America/Chicago
+Indianapolis, Indiana, USA|39.77|-86.16|America/Indiana/Indianapolis
+South Bend, Indiana, USA|41.68|-86.25|America/Indiana/Indianapolis
+Fort Wayne, Indiana, USA|41.08|-85.14|America/Indiana/Indianapolis
+Toledo, Ohio, USA|41.65|-83.54|America/New_York
+Cleveland, Ohio, USA|41.50|-81.69|America/New_York
+Columbus, Ohio, USA|39.96|-83.00|America/New_York
+Cincinnati, Ohio, USA|39.10|-84.51|America/New_York
+Milwaukee, Wisconsin, USA|43.04|-87.91|America/Chicago
+Madison, Wisconsin, USA|43.07|-89.40|America/Chicago
+Minneapolis, Minnesota, USA|44.98|-93.27|America/Chicago
+St. Louis, Missouri, USA|38.63|-90.20|America/Chicago
+Kansas City, Missouri, USA|39.10|-94.58|America/Chicago
+Louisville, Kentucky, USA|38.25|-85.76|America/Kentucky/Louisville
+Nashville, Tennessee, USA|36.16|-86.78|America/Chicago
+Memphis, Tennessee, USA|35.15|-90.05|America/Chicago
+Atlanta, Georgia, USA|33.75|-84.39|America/New_York
+Birmingham, Alabama, USA|33.52|-86.80|America/Chicago
+New Orleans, Louisiana, USA|29.95|-90.07|America/Chicago
+Jackson, Mississippi, USA|32.30|-90.18|America/Chicago
+Little Rock, Arkansas, USA|34.75|-92.29|America/Chicago
+Houston, Texas, USA|29.76|-95.37|America/Chicago
+Dallas, Texas, USA|32.78|-96.80|America/Chicago
+Austin, Texas, USA|30.27|-97.74|America/Chicago
+San Antonio, Texas, USA|29.42|-98.49|America/Chicago
+El Paso, Texas, USA|31.76|-106.49|America/Denver
+Oklahoma City, Oklahoma, USA|35.47|-97.52|America/Chicago
+Omaha, Nebraska, USA|41.26|-95.93|America/Chicago
+Des Moines, Iowa, USA|41.59|-93.62|America/Chicago
+Sioux Falls, South Dakota, USA|43.55|-96.73|America/Chicago
+Fargo, North Dakota, USA|46.88|-96.79|America/Chicago
+Denver, Colorado, USA|39.74|-104.99|America/Denver
+Phoenix, Arizona, USA|33.45|-112.07|America/Phoenix
+Tucson, Arizona, USA|32.22|-110.97|America/Phoenix
+Albuquerque, New Mexico, USA|35.08|-106.65|America/Denver
+Salt Lake City, Utah, USA|40.76|-111.89|America/Denver
+Billings, Montana, USA|45.78|-108.50|America/Denver
+Boise, Idaho, USA|43.62|-116.20|America/Boise
+Las Vegas, Nevada, USA|36.17|-115.14|America/Los_Angeles
+Los Angeles, California, USA|34.05|-118.24|America/Los_Angeles
+San Diego, California, USA|32.72|-117.16|America/Los_Angeles
+San Francisco, California, USA|37.77|-122.42|America/Los_Angeles
+Oakland, California, USA|37.80|-122.27|America/Los_Angeles
+Sacramento, California, USA|38.58|-121.49|America/Los_Angeles
+Fresno, California, USA|36.74|-119.79|America/Los_Angeles
+Portland, Oregon, USA|45.52|-122.68|America/Los_Angeles
+Seattle, Washington, USA|47.61|-122.33|America/Los_Angeles
+Spokane, Washington, USA|47.66|-117.43|America/Los_Angeles
+Anchorage, Alaska, USA|61.22|-149.90|America/Anchorage
+Honolulu, Hawaii, USA|21.31|-157.86|Pacific/Honolulu
+New York City, New York, USA|40.71|-74.01|America/New_York
+Buffalo, New York, USA|42.89|-78.88|America/New_York
+Rochester, New York, USA|43.16|-77.61|America/New_York
+Albany, New York, USA|42.65|-73.75|America/New_York
+Newark, New Jersey, USA|40.74|-74.17|America/New_York
+Philadelphia, Pennsylvania, USA|39.95|-75.17|America/New_York
+Pittsburgh, Pennsylvania, USA|40.44|-80.00|America/New_York
+Boston, Massachusetts, USA|42.36|-71.06|America/New_York
+Hartford, Connecticut, USA|41.76|-72.67|America/New_York
+Providence, Rhode Island, USA|41.82|-71.41|America/New_York
+Portland, Maine, USA|43.66|-70.26|America/New_York
+Burlington, Vermont, USA|44.48|-73.21|America/New_York
+Baltimore, Maryland, USA|39.29|-76.61|America/New_York
+Washington, DC, USA|38.91|-77.04|America/New_York
+Richmond, Virginia, USA|37.54|-77.44|America/New_York
+Charlotte, North Carolina, USA|35.23|-80.84|America/New_York
+Raleigh, North Carolina, USA|35.78|-78.64|America/New_York
+Charleston, South Carolina, USA|32.78|-79.93|America/New_York
+Jacksonville, Florida, USA|30.33|-81.66|America/New_York
+Orlando, Florida, USA|28.54|-81.38|America/New_York
+Tampa, Florida, USA|27.95|-82.46|America/New_York
+Miami, Florida, USA|25.76|-80.19|America/New_York
+San Juan, Puerto Rico|18.47|-66.11|America/Puerto_Rico
+Toronto, Ontario, Canada|43.65|-79.38|America/Toronto
+Windsor, Ontario, Canada|42.31|-83.04|America/Toronto
+Ottawa, Ontario, Canada|45.42|-75.70|America/Toronto
+Montreal, Quebec, Canada|45.50|-73.57|America/Toronto
+Halifax, Nova Scotia, Canada|44.65|-63.58|America/Halifax
+Winnipeg, Manitoba, Canada|49.90|-97.14|America/Winnipeg
+Calgary, Alberta, Canada|51.05|-114.07|America/Edmonton
+Edmonton, Alberta, Canada|53.55|-113.49|America/Edmonton
+Vancouver, British Columbia, Canada|49.28|-123.12|America/Vancouver
+Mexico City, Mexico|19.43|-99.13|America/Mexico_City
+Guadalajara, Mexico|20.66|-103.35|America/Mexico_City
+Monterrey, Mexico|25.69|-100.32|America/Monterrey
+Tijuana, Mexico|32.51|-117.04|America/Tijuana
+Cancún, Mexico|21.16|-86.85|America/Cancun
+Guatemala City, Guatemala|14.63|-90.51|America/Guatemala
+Havana, Cuba|23.11|-82.37|America/Havana
+Kingston, Jamaica|17.97|-76.79|America/Jamaica
+Santo Domingo, Dominican Republic|18.49|-69.93|America/Santo_Domingo
+Port-au-Prince, Haiti|18.54|-72.34|America/Port-au-Prince
+Bogotá, Colombia|4.71|-74.07|America/Bogota
+Caracas, Venezuela|10.48|-66.90|America/Caracas
+Lima, Peru|-12.05|-77.04|America/Lima
+Santiago, Chile|-33.45|-70.67|America/Santiago
+Buenos Aires, Argentina|-34.60|-58.38|America/Argentina/Buenos_Aires
+São Paulo, Brazil|-23.55|-46.63|America/Sao_Paulo
+Rio de Janeiro, Brazil|-22.91|-43.17|America/Sao_Paulo
+London, England, UK|51.51|-0.13|Europe/London
+Manchester, England, UK|53.48|-2.24|Europe/London
+Edinburgh, Scotland, UK|55.95|-3.19|Europe/London
+Dublin, Ireland|53.35|-6.26|Europe/Dublin
+Paris, France|48.86|2.35|Europe/Paris
+Brussels, Belgium|50.85|4.35|Europe/Brussels
+Amsterdam, Netherlands|52.37|4.90|Europe/Amsterdam
+Berlin, Germany|52.52|13.40|Europe/Berlin
+Munich, Germany|48.14|11.58|Europe/Berlin
+Frankfurt, Germany|50.11|8.68|Europe/Berlin
+Zurich, Switzerland|47.38|8.54|Europe/Zurich
+Vienna, Austria|48.21|16.37|Europe/Vienna
+Madrid, Spain|40.42|-3.70|Europe/Madrid
+Barcelona, Spain|41.39|2.17|Europe/Madrid
+Lisbon, Portugal|38.72|-9.14|Europe/Lisbon
+Rome, Italy|41.90|12.50|Europe/Rome
+Milan, Italy|45.46|9.19|Europe/Rome
+Athens, Greece|37.98|23.73|Europe/Athens
+Stockholm, Sweden|59.33|18.07|Europe/Stockholm
+Oslo, Norway|59.91|10.75|Europe/Oslo
+Copenhagen, Denmark|55.68|12.57|Europe/Copenhagen
+Helsinki, Finland|60.17|24.94|Europe/Helsinki
+Warsaw, Poland|52.23|21.01|Europe/Warsaw
+Prague, Czechia|50.08|14.44|Europe/Prague
+Budapest, Hungary|47.50|19.04|Europe/Budapest
+Kyiv, Ukraine|50.45|30.52|Europe/Kiev
+Moscow, Russia|55.76|37.62|Europe/Moscow
+Istanbul, Turkey|41.01|28.98|Europe/Istanbul
+Tokyo, Japan|35.68|139.69|Asia/Tokyo
+Yokohama, Japan|35.44|139.64|Asia/Tokyo
+Yokosuka, Japan|35.28|139.67|Asia/Tokyo
+Osaka, Japan|34.69|135.50|Asia/Tokyo
+Kyoto, Japan|35.01|135.77|Asia/Tokyo
+Kobe, Japan|34.69|135.20|Asia/Tokyo
+Nagoya, Japan|35.18|136.91|Asia/Tokyo
+Hiroshima, Japan|34.39|132.46|Asia/Tokyo
+Fukuoka, Japan|33.59|130.40|Asia/Tokyo
+Sendai, Japan|38.27|140.87|Asia/Tokyo
+Sapporo, Japan|43.06|141.35|Asia/Tokyo
+Misawa, Japan|40.68|141.37|Asia/Tokyo
+Naha, Okinawa, Japan|26.21|127.68|Asia/Tokyo
+Seoul, South Korea|37.57|126.98|Asia/Seoul
+Busan, South Korea|35.18|129.08|Asia/Seoul
+Beijing, China|39.90|116.41|Asia/Shanghai
+Shanghai, China|31.23|121.47|Asia/Shanghai
+Hong Kong|22.32|114.17|Asia/Hong_Kong
+Taipei, Taiwan|25.03|121.57|Asia/Taipei
+Manila, Philippines|14.60|120.98|Asia/Manila
+Bangkok, Thailand|13.76|100.50|Asia/Bangkok
+Ho Chi Minh City, Vietnam|10.82|106.63|Asia/Ho_Chi_Minh
+Singapore|1.35|103.82|Asia/Singapore
+Kuala Lumpur, Malaysia|3.14|101.69|Asia/Kuala_Lumpur
+Jakarta, Indonesia|-6.21|106.85|Asia/Jakarta
+Denpasar, Bali, Indonesia|-8.65|115.22|Asia/Makassar
+Mumbai, India|19.08|72.88|Asia/Kolkata
+Delhi, India|28.61|77.21|Asia/Kolkata
+Bengaluru, India|12.97|77.59|Asia/Kolkata
+Kolkata, India|22.57|88.36|Asia/Kolkata
+Karachi, Pakistan|24.86|67.01|Asia/Karachi
+Dhaka, Bangladesh|23.81|90.41|Asia/Dhaka
+Kathmandu, Nepal|27.72|85.32|Asia/Kathmandu
+Dubai, UAE|25.20|55.27|Asia/Dubai
+Tehran, Iran|35.69|51.39|Asia/Tehran
+Tel Aviv, Israel|32.09|34.78|Asia/Jerusalem
+Cairo, Egypt|30.04|31.24|Africa/Cairo
+Casablanca, Morocco|33.57|-7.59|Africa/Casablanca
+Dakar, Senegal|14.72|-17.47|Africa/Dakar
+Accra, Ghana|5.60|-0.19|Africa/Accra
+Lagos, Nigeria|6.52|3.38|Africa/Lagos
+Kinshasa, DR Congo|-4.44|15.27|Africa/Kinshasa
+Addis Ababa, Ethiopia|9.03|38.74|Africa/Addis_Ababa
+Nairobi, Kenya|-1.29|36.82|Africa/Nairobi
+Johannesburg, South Africa|-26.20|28.05|Africa/Johannesburg
+Cape Town, South Africa|-33.92|18.42|Africa/Johannesburg
+Sydney, Australia|-33.87|151.21|Australia/Sydney
+Melbourne, Australia|-37.81|144.96|Australia/Melbourne
+Brisbane, Australia|-27.47|153.03|Australia/Brisbane
+Perth, Australia|-31.95|115.86|Australia/Perth
+Auckland, New Zealand|-36.85|174.76|Pacific/Auckland
+Hagåtña, Guam|13.44|144.79|Pacific/Guam`.trim().split('\n').map(l=>{const [n,la,lo,tz]=l.split('|');return{n,lat:+la,lon:+lo,tz};});
+let zones=[];try{zones=Intl.supportedValuesOf('timeZone');}catch(e){zones=[...new Set(CITY_DATA.map(c=>c.tz))].sort();}
+$('tz').innerHTML='<option value="">Choose the time zone where you were born</option>'+zones.map(z=>`<option>${esc(z)}</option>`).join('');
+// city search
+let PLACE=null,suggItems=[],active=-1,timer=null,reqId=0;
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function localMatches(q){const f=fold(q);return CITY_DATA.filter(c=>fold(c.n).includes(f)).slice(0,6);}
+function showSugg(items){suggItems=items;active=-1;const ul=$('sugg');
+  if(!items.length){ul.hidden=true;$('city').setAttribute('aria-expanded','false');return;}
+  ul.innerHTML=items.map((c,i)=>{const parts=c.n.split(', ');return `<li role="option" id="opt${i}" data-i="${i}">${esc(parts[0])}<small>${esc(parts.slice(1).join(', '))}</small></li>`;}).join('');
+  ul.hidden=false;$('city').setAttribute('aria-expanded','true');}
+function pick(i){const c=suggItems[i];if(!c)return;PLACE=c;$('city').value=c.n;$('picked').textContent='✓ '+c.n;showSugg([]);}
+async function remote(q,id){
+  try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name='+encodeURIComponent(q));
+    if(!r.ok)return null;const j=await r.json();if(id!==reqId)return null;
+    return (j.results||[]).filter(x=>x.timezone).map(x=>({n:[x.name,x.admin1,x.country].filter((v,k,a)=>v&&a.indexOf(v)===k).join(', '),lat:x.latitude,lon:x.longitude,tz:x.timezone}));
+  }catch(e){return null;}}
+$('city').addEventListener('input',e=>{PLACE=null;$('picked').textContent='';const q=e.target.value.split(',')[0].trim();clearTimeout(timer);
+  if(q.length<2){showSugg([]);return;}
+  showSugg(localMatches(q));const id=++reqId;
+  timer=setTimeout(async()=>{const rm=await remote(q,id);if(rm&&rm.length&&id===reqId){const seen=new Set(rm.map(x=>fold(x.n)));showSugg([...rm,...localMatches(q).filter(x=>!seen.has(fold(x.n)))].slice(0,8));}},300);});
+$('city').addEventListener('keydown',e=>{const n=suggItems.length;if(!n)return;
+  if(e.key==='ArrowDown'){e.preventDefault();active=(active+1)%n;}else if(e.key==='ArrowUp'){e.preventDefault();active=(active-1+n)%n;}
+  else if(e.key==='Enter'){e.preventDefault();pick(active<0?0:active);return;}else if(e.key==='Escape'){showSugg([]);return;}else return;
+  [...$('sugg').children].forEach((li,i)=>li.setAttribute('aria-selected',i===active));});
+$('sugg').addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(+li.dataset.i);}});
+$('city').addEventListener('blur',()=>setTimeout(()=>showSugg([]),150));
+(function(){
+  const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  $('bm').innerHTML+=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+  let d='';for(let i=1;i<=31;i++)d+=`<option value="${i}">${i}</option>`;$('bd').innerHTML+=d;
+  const now=new Date().getFullYear();let y='';for(let i=now;i>=1920;i--)y+=`<option value="${i}">${i}</option>`;$('by').innerHTML+=y;
+  let hrs='';for(let h=0;h<24;h++)hrs+=`<option value="${h}">${((h+11)%12+1)} ${h<12?'AM':'PM'}</option>`;$('bh').innerHTML+=hrs;
+  let mins='';for(let m=0;m<60;m++)mins+=`<option value="${m}">:${String(m).padStart(2,'0')}</option>`;$('bmi').innerHTML+=mins;
+  const fix=()=>{const m=+$('bm').value,yr=+$('by').value||2000;const max=m?new Date(Date.UTC(yr,m,0)).getUTCDate():31;
+    [...$('bd').options].forEach(o=>{if(o.value)o.disabled=+o.value>max;});if(+$('bd').value>max)$('bd').value='';};
+  $('bm').addEventListener('change',fix);$('by').addEventListener('change',fix);
+  $('nt').addEventListener('change',e=>{$('bh').disabled=$('bmi').disabled=e.target.checked;});
+})();
+$('f').addEventListener('submit',e=>{e.preventDefault();run(false);});
+for(const id of ['L2','L3'])$(id).addEventListener('change',()=>{if(state)render();});
+$('sd').addEventListener('change',()=>{$('L3').checked=true;if(state)render();});
+// example
+$('nm').value='';$('bm').value='8';$('bd').value='22';$('by').value='1987';$('bh').value='9';$('bmi').value='15';PLACE=CITY_DATA[0];$('city').value=PLACE.n;
+if(A){run(true);for(const id of ['bm','bd','by','bh','bmi'])$(id).value='';PLACE=null;$('city').value='';$('picked').textContent='';}
+else $('err').textContent='The chart calculator could not load. Check your connection and refresh.';
+})();
+</script>
+
+</body></html>
