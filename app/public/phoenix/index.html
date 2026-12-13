@@ -116,6 +116,7 @@ button.go:active{transform:scale(.98)}
 /* Reading */
 #cityNote{margin-top:-8px}
 #cityNote:empty{display:none}
+.art .bird [fill="#2A2226"]{fill:url(#flame)}
 #reading{display:grid;gap:20px;scroll-margin-top:16px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 @media (min-width:861px){.cards>.card:last-child:nth-child(odd){grid-column:1/-1}}
@@ -186,6 +187,7 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px s
     <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .33  0 0 0 0 .24  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     <filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
     <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14"/><feGaussianBlur stdDeviation="1.2"/></filter>
+    <linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="150"><stop offset="0" stop-color="#F6B64A"/><stop offset=".5" stop-color="#E07A26"/><stop offset=".85" stop-color="#2A2226"/></linearGradient>
     <radialGradient id="sun" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#D8573A"/><stop offset="1" stop-color="#B83A26"/></radialGradient>
     <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE4D2" stop-opacity="0"/><stop offset="1" stop-color="#EFE4D2" stop-opacity=".9"/></linearGradient>
   </defs>
