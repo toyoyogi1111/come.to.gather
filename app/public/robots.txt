@@ -1,2 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /studio/
+Disallow: /manage/
+Disallow: /forms/
+Disallow: /api/
+
+Sitemap: https://toyo.cometogather.us/sitemap.xml
