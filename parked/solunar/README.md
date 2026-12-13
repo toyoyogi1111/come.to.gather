@@ -13,3 +13,4 @@ This folder sits outside `public/` and `app/`, so it is not served on cometogath
 - Decide where cycle data is stored and how it's kept private
 - Re-verify ephemeris and Human Design calculations against official charts
 - Choose its home: a page in the Toyo app or its own site
+- Birth city: use the worldwide town search from the Phoenix Mirror (`app/public/phoenix/`): built-in list plus Open-Meteo place search, a note when the search can't connect, and a manual latitude, longitude and time zone fallback
