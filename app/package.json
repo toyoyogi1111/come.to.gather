@@ -1,0 +1,12 @@
+{
+  "name": "come-to-gather-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "seed": "node scripts/build-seed.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.171.1" }
+}

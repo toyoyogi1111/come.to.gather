@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Forms · Come.to.Gather Toyogi</title>
+<meta name="theme-color" content="#4A2340">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ctg/ui.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="/"><img src="/img/shell.svg" alt=""><span><small>COME.TO.GATHER</small><b>Toyogi</b></span></a>
+  <!-- /forms/?f=reading-intake,reading-agreement  (optional &t=<booking link token>) -->
+  <div id="host"></div>
+  <div class="hp" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn solid" id="send" style="width:100%" hidden>Send</button>
+  <div id="thanks" hidden><div class="eyebrow">Received</div><h1 style="font-size:36px;margin:6px 0 10px">Thank you</h1><p class="muted">Your forms are saved. See you soon.</p></div>
+</main>
+<script type="module">
+import { renderForm, esc, api } from '/ctg/forms.js';
+const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const slugs = (q.get('f') || '').split(',').filter(Boolean);
+let R = [];
+(async () => {
+  if (!slugs.length) { $('err').textContent = 'This link is missing its form.'; return; }
+  try {
+    const { forms } = await api('/api/public/forms?slugs=' + encodeURIComponent(slugs.join(',')));
+    if (!forms.length) { $('err').textContent = 'This form isn\'t available right now.'; return; }
+    const people = Number(q.get('people')) || 1;
+    R = forms.map(f => { const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<h1 style="font-size:30px;margin:0 0 6px">${esc(f.title)}</h1><div></div>`; $('host').append(c); return renderForm(c.lastElementChild, f, { people }); });
+    $('send').hidden = false;
+  } catch (e) { $('err').textContent = e.message; }
+})();
+$('send').addEventListener('click', async () => {
+  const miss = R.flatMap(r => r.validate());
+  if (miss.length) { $('err').textContent = 'Please add ' + [...new Set(miss)].join(', ') + '.'; return; }
+  const answers = {}, signatures = {};
+  R.forEach(r => { answers[r.form.slug] = r.values(); const s = r.signature(); if (s) signatures[r.form.slug] = s; });
+  $('send').disabled = true; $('err').textContent = '';
+  try {
+    await api('/api/public/forms/submit', { method: 'POST', body: JSON.stringify({ forms: R.map(r => r.form.slug), answers, signatures, t: q.get('t') || '', website: $('website').value }) });
+    $('host').hidden = $('send').hidden = true; $('thanks').hidden = false; scrollTo(0, 0);
+  } catch (e) { $('err').textContent = e.message; $('send').disabled = false; }
+});
+</script>
+</body>
+</html>

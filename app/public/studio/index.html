@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio · Come.to.Gather</title>
+<meta name="theme-color" content="#4A2340">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ctg/ui.css">
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 18px;padding-bottom:4px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700;white-space:nowrap;cursor:pointer;min-height:42px}
+.tabs button[aria-selected=true]{background:var(--plum);border-color:var(--plum);color:#F7E6DF}
+.list .item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 8px}
+.list .item.click{cursor:pointer}.list .item.click:hover{border-color:var(--rose)}
+.when{min-width:92px;font-weight:700;line-height:1.25}
+.when small{display:block;font-weight:500;color:var(--soft)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;font-size:15px}
+.kv dt{color:var(--soft);font-weight:600}.kv dd{margin:0;word-break:break-word}
+.hrow{display:grid;grid-template-columns:110px 1fr 1fr 40px;gap:8px;align-items:center;margin:0 0 8px}
+.x{border:0;background:none;color:var(--rose);font-size:20px;cursor:pointer}
+.sigimg{max-width:280px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+details.resp{border-top:1.5px solid var(--line);padding:10px 0}
+details.resp summary{cursor:pointer;font-weight:700}
+.two{display:grid;gap:14px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.field-row{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:0 0 8px;background:var(--bg)}
+.field-row .row input,.field-row .row select{min-height:40px;padding:8px 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--plum);color:#F7E6DF;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main class="wrap wide">
+  <div class="row" style="justify-content:space-between">
+    <a class="top" href="/"><img src="/img/shell.svg" alt=""><span><small>COME.TO.GATHER · STUDIO</small><b id="pname">Your studio</b></span></a>
+    <button class="btn small" id="logout" hidden>Sign out</button>
+  </div>
+
+  <section id="loginBox" hidden class="card" style="max-width:420px;margin:30px auto">
+    <h1 style="font-size:30px;margin:0 0 6px">Welcome back</h1>
+    <p class="muted small">Your private studio for bookings, clients and forms.</p>
+    <form id="loginForm"><label class="f" for="pw">Studio password</label><input type="password" id="pw" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p><button class="btn solid" style="width:100%">Sign in</button></form>
+  </section>
+
+  <section id="app" hidden>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-t="bookings" aria-selected="true">Bookings</button>
+      <button role="tab" data-t="clients">Clients</button>
+      <button role="tab" data-t="hours">Hours</button>
+      <button role="tab" data-t="offerings">Offerings</button>
+      <button role="tab" data-t="forms">Forms</button>
+      <button role="tab" data-t="waitlists">Waitlists</button>
+      <button role="tab" data-t="settings">Settings</button>
+    </nav>
+    <div id="view"></div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+
+<script type="module">
+import { esc, api, renderForm, agreementHTML } from '/ctg/forms.js';
+const $ = id => document.getElementById(id), view = $('view');
+let ME = null;
+const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 1800); };
+const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const mins = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const fmtT = (iso, o) => new Intl.DateTimeFormat('en-US', { timeZone: ME.timezone, ...o }).format(new Date(iso));
+const statusPill = b => b.status !== 'booked' ? `<span class="pill cancelled">${esc(b.status.replace('_', ' '))}</span>` : `<span class="pill ${b.paid ? 'paid' : 'unpaid'}">${b.paid ? 'Paid' : 'Unpaid'}</span>`;
+const LABELS = { name: 'Name', pronouns: 'Pronouns', email: 'Email', phone: 'Phone', birth_date: 'Birth date', birth_time: 'Birth time', birth_place: 'Birth city' };
+
+async function boot() {
+  try { ME = await api('/api/studio/me'); } catch (e) { if (e.status === 401) { $('loginBox').hidden = false; return; } throw e; }
+  $('pname').textContent = ME.name === 'toyogi' ? 'Toyogi' : ME.name;
+  $('app').hidden = false; $('logout').hidden = false; $('loginBox').hidden = true;
+  go(location.hash.slice(1) || 'bookings');
+}
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('loginErr').textContent = '';
+  try { await api('/api/studio/login', { method: 'POST', body: JSON.stringify({ password: $('pw').value }) }); $('pw').value = ''; boot(); }
+  catch (x) { $('loginErr').textContent = x.message; }
+});
+$('logout').addEventListener('click', async () => { await api('/api/studio/logout', { method: 'POST' }); location.reload(); });
+document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => go(b.dataset.t)));
+
+function go(t) {
+  const [tab, arg] = t.split(':');
+  document.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  history.replaceState(null, '', '#' + t);
+  ({ bookings, clients, client, hours, offerings, forms, waitlists, settings }[tab] || bookings)(arg).catch(e => { view.innerHTML = `<p class="err">${esc(e.message)}</p>`; if (e.status === 401) location.reload(); });
+}
+
+// ── Bookings
+async function bookings(scope = 'upcoming') {
+  const { bookings: B } = await api('/api/studio/bookings?scope=' + scope);
+  view.innerHTML = `
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div class="chips">${['upcoming', 'past'].map(s => `<button class="chip" data-s="${s}" aria-pressed="${s === scope}">${s === 'upcoming' ? 'Coming up' : 'Past'}</button>`).join('')}</div>
+      <div class="row"><a class="btn small" href="/book/" target="_blank">Open booking page</a><button class="btn small" id="addB">Book someone in</button></div>
+    </div>
+    <div id="addBox" hidden class="card"></div>
+    <div class="list">${B.length ? B.map(b => `
+      <div class="item">
+        <div class="when">${esc(fmtT(b.start_utc, { weekday: 'short', month: 'short', day: 'numeric' }))}<small>${esc(fmtT(b.start_utc, { hour: 'numeric', minute: '2-digit' }))}</small></div>
+        <div class="grow">
+          <div><a href="#client:${b.client_id}" data-go="client:${b.client_id}"><b>${esc(b.client_name)}</b></a> · ${esc(b.service_name)} ${statusPill(b)}</div>
+          <div class="muted small">${esc(b.mode || '')}${b.guest?.guest_name ? ' · with ' + esc(b.guest.guest_name) : ''} · ${esc(b.client_email)}</div>
+          ${b.client_note ? `<div class="small" style="margin-top:4px">“${esc(b.client_note)}”</div>` : ''}
+          <div class="row" style="margin-top:8px">
+            ${b.status === 'booked' ? `<button class="btn small" data-act="paid" data-id="${b.id}" data-v="${b.paid ? 0 : 1}">${b.paid ? 'Mark unpaid' : 'Mark paid'}</button>
+              <button class="btn small" data-act="completed" data-id="${b.id}">Done</button>
+              <button class="btn small" data-act="cancelled" data-id="${b.id}">Cancel</button>` :
+              `<button class="btn small" data-act="booked" data-id="${b.id}">Restore</button>`}
+          </div>
+        </div>
+      </div>`).join('') : `<div class="card muted">${scope === 'upcoming' ? 'No readings booked yet. Share your booking page and they\'ll appear here.' : 'Nothing here yet.'}</div>`}</div>`;
+  view.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => bookings(b.dataset.s)));
+  view.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.go); }));
+  view.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => {
+    const act = b.dataset.act;
+    if (act === 'cancelled' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap to confirm'; return; }
+    await api('/api/studio/bookings/' + b.dataset.id, { method: 'PATCH', body: JSON.stringify(act === 'paid' ? { paid: b.dataset.v === '1' } : { status: act }) });
+    toast('Saved'); bookings(scope);
+  }));
+  $('addB').addEventListener('click', async () => {
+    const { services } = await api('/api/studio/services');
+    const box = $('addBox'); box.hidden = !box.hidden;
+    box.innerHTML = `<h3 style="font-size:22px">Book someone in</h3><p class="muted small">For bookings made by phone or in person. This skips your open hours.</p>
+      <div class="two"><div><label class="f">Name</label><input type="text" id="nb_name"></div><div><label class="f">Email</label><input type="email" id="nb_email"></div></div>
+      <div class="two"><div><label class="f">Offering</label><select id="nb_svc">${services.map(s => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('')}</select></div>
+      <div><label class="f">Date and time (your time)</label><input type="datetime-local" id="nb_when"></div></div>
+      <div class="two"><div><label class="f">How you'll meet</label><input type="text" id="nb_mode" value="Online"></div><div><label class="check" style="margin-top:44px"><input type="checkbox" id="nb_paid"> Already paid</label></div></div>
+      <p class="err" id="nb_err"></p><button class="btn solid" id="nb_go">Add booking</button>`;
+    $('nb_go').addEventListener('click', async () => {
+      const v = $('nb_when').value; if (!v) { $('nb_err').textContent = 'Choose a date and time'; return; }
+      // datetime-local is the practitioner's wall time; convert using their timezone
+      const iso = wallToUtc(v, ME.timezone);
+      try { await api('/api/studio/bookings', { method: 'POST', body: JSON.stringify({ name: $('nb_name').value, email: $('nb_email').value, service: $('nb_svc').value, start: iso, mode: $('nb_mode').value, paid: $('nb_paid').checked }) }); toast('Booked'); bookings(scope); }
+      catch (e) { $('nb_err').textContent = e.message; }
+    });
+  });
+}
+function wallToUtc(local, tz) {
+  const [d, t] = local.split('T'); const [y, m, day] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number);
+  const guess = Date.UTC(y, m - 1, day, h, mi);
+  const off = at => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(at)).map(x => [x.type, x.value])); return (Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute) - at) / 60000; };
+  let u = guess - off(guess) * 60000; u = guess - off(u) * 60000; return new Date(u).toISOString();
+}
+
+// ── Clients
+async function clients() {
+  view.innerHTML = `<div class="row" style="margin-bottom:12px"><input type="text" id="cq" placeholder="Search by name or email" class="grow" style="max-width:420px"><button class="btn small" id="addC">Add a client</button><a class="btn small" href="/api/studio/clients.csv">Download as a spreadsheet</a></div><div id="addCBox" hidden class="card"></div><div class="list" id="clist"></div>`;
+  const draw = async () => {
+    const { clients: C } = await api('/api/studio/clients?q=' + encodeURIComponent($('cq').value));
+    $('clist').innerHTML = C.length ? C.map(c => `<div class="item click" data-id="${c.id}"><div class="grow"><b>${esc(c.name)}</b><div class="muted small">${esc(c.email)}${c.birth_date ? ' · born ' + esc(c.birth_date) : ''}</div></div>
+      <div class="small muted" style="text-align:right">${c.last_booking ? esc(fmtT(c.last_booking, { month: 'short', day: 'numeric', year: 'numeric' })) : ''}<br>${c.forms} form${c.forms === 1 ? '' : 's'}</div></div>`).join('') : '<div class="card muted">No clients yet.</div>';
+    $('clist').querySelectorAll('[data-id]').forEach(el => el.addEventListener('click', () => go('client:' + el.dataset.id)));
+  };
+  let tm; $('cq').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(draw, 250); });
+  $('addC').addEventListener('click', () => {
+    const b = $('addCBox'); b.hidden = !b.hidden;
+    b.innerHTML = `<div class="two">${['name', 'email', 'phone', 'birth_date', 'birth_time', 'birth_place'].map(k => `<div><label class="f">${LABELS[k]}</label><input type="${k === 'email' ? 'email' : k === 'birth_date' ? 'date' : k === 'birth_time' ? 'time' : 'text'}" data-k="${k}"></div>`).join('')}</div><p class="err" id="ac_err"></p><button class="btn solid" id="ac_go">Save client</button>`;
+    $('ac_go').addEventListener('click', async () => {
+      const o = {}; b.querySelectorAll('[data-k]').forEach(i => o[i.dataset.k] = i.value);
+      try { const r = await api('/api/studio/clients', { method: 'POST', body: JSON.stringify(o) }); go('client:' + r.id); } catch (e) { $('ac_err').textContent = e.message; }
+    });
+  });
+  draw();
+}
+
+async function client(id) {
+  document.querySelector('[data-t="clients"]').setAttribute('aria-selected', 'true');
+  const d = await api('/api/studio/clients/' + id), c = d.client;
+  const formLink = `${ME.origin}/forms/?f=reading-intake,reading-agreement`;
+  view.innerHTML = `
+    <button class="btn link" id="backC">← All clients</button>
+    <h1 style="font-size:36px;margin:4px 0 14px">${esc(c.name)}</h1>
+    <div class="two">
+      <div>
+        <div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px">Details</h3><button class="btn small" id="editC">Edit</button></div>
+          <dl class="kv" id="cdl">${Object.keys(LABELS).map(k => `<dt>${LABELS[k]}</dt><dd>${esc(c[k] || (k === 'birth_time' && c.birth_date ? 'Unknown' : '')) || '<span class="muted">·</span>'}</dd>`).join('')}</dl>
+        </div>
+        <div class="card"><h3 style="font-size:22px;margin-bottom:6px">Chart notes</h3>
+          <p class="muted small" style="margin:0 0 8px">Type, profile, authority, Sun, Moon, Rising, Gene Keys… whatever you keep for this person.</p>
+          <textarea id="profile" style="min-height:120px">${esc(c.profile?.chart || '')}</textarea>
+          <button class="btn small" id="saveProfile" style="margin-top:8px">Save chart notes</button></div>
+        <div class="card"><h3 style="font-size:22px">Session notes</h3>
+          <textarea id="noteBody" placeholder="What came through today…" style="margin-top:8px"></textarea><button class="btn small" id="addNote" style="margin-top:8px">Add note</button>
+          <div id="notes">${d.notes.map(n => `<div style="border-top:1.5px solid var(--line);padding:10px 0;margin-top:10px"><div class="muted small">${esc(fmtT(n.created_at.replace(' ', 'T') + 'Z', { month: 'short', day: 'numeric', year: 'numeric' }))} <button class="x" style="font-size:14px" data-del="${n.id}">Delete</button></div><div style="white-space:pre-wrap">${esc(n.body)}</div></div>`).join('')}</div></div>
+      </div>
+      <div>
+        <div class="card"><h3 style="font-size:22px">Bookings</h3>${d.bookings.length ? d.bookings.map(b => `<div style="border-top:1.5px solid var(--line);padding:8px 0;margin-top:8px"><b>${esc(b.service_name)}</b> ${statusPill(b)}<div class="small muted">${esc(b.when)}${b.mode ? ' · ' + esc(b.mode) : ''}</div>${b.guest?.guest_name ? `<div class="small">With ${esc(b.guest.guest_name)}, born ${esc(b.guest.guest_birth_date || '?')} ${esc(b.guest.guest_birth_time || '')} in ${esc(b.guest.guest_birth_place || '?')}</div>` : ''}</div>`).join('') : '<p class="muted small">None yet.</p>'}</div>
+        <div class="card"><h3 style="font-size:22px">Forms and agreements</h3>${d.responses.length ? d.responses.map(r => `
+          <details class="resp"><summary>${esc(r.form_title)} <span class="muted small">· ${esc(r.signed_local)}</span></summary>
+            <dl class="kv" style="margin-top:8px">${Object.entries(r.answers).map(([k, v]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(Array.isArray(v) ? v.join(', ') : v === true ? 'Yes' : v === false ? 'No' : v) || '<span class="muted">·</span>'}</dd>`).join('')}</dl>
+            ${r.signature_key ? `<p class="small muted" style="margin:10px 0 4px">Signed by ${esc(r.signed_name)} · version ${r.form_version}</p><img class="sigimg" src="/api/studio/signature/${r.id}" alt="Signature of ${esc(r.signed_name)}">` : ''}
+            ${r.agreement_text ? `<details style="margin-top:8px"><summary class="small">The agreement as they signed it</summary><div class="agreement" style="margin-top:6px">${agreementHTML(r.agreement_text)}</div></details>` : ''}
+          </details>`).join('') : '<p class="muted small">No forms yet.</p>'}
+          <p class="small" style="margin-top:10px">Send forms on their own: <a href="${esc(formLink)}" target="_blank">${esc(formLink)}</a></p></div>
+        <div class="card"><h3 style="font-size:22px">Files</h3><p class="muted small" style="margin:4px 0 8px">Charts, recordings, PDFs. Private to you.</p>
+          <input type="file" id="fileIn"><div id="files">${d.files.map(f => `<div class="row" style="border-top:1.5px solid var(--line);padding:8px 0;margin-top:8px"><a class="grow" href="/api/studio/files/${f.id}" target="_blank">${esc(f.name)}</a><span class="small muted">${(f.size / 1024 / 1024).toFixed(1)} MB</span><button class="x" style="font-size:14px" data-delf="${f.id}">Delete</button></div>`).join('')}</div></div>
+      </div>
+    </div>`;
+  $('backC').addEventListener('click', () => go('clients'));
+  $('saveProfile').addEventListener('click', async () => { await api('/api/studio/clients/' + id, { method: 'PATCH', body: JSON.stringify({ profile: { ...c.profile, chart: $('profile').value } }) }); toast('Saved'); });
+  $('addNote').addEventListener('click', async () => { if (!$('noteBody').value.trim()) return; await api('/api/studio/notes', { method: 'POST', body: JSON.stringify({ client_id: id, body: $('noteBody').value }) }); client(id); });
+  view.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure?'; return; } await api('/api/studio/notes/' + b.dataset.del, { method: 'DELETE' }); client(id); }));
+  view.querySelectorAll('[data-delf]').forEach(b => b.addEventListener('click', async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure?'; return; } await api('/api/studio/files/' + b.dataset.delf, { method: 'DELETE' }); client(id); }));
+  $('fileIn').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const fd = new FormData(); fd.append('file', f); fd.append('client_id', id);
+    toast('Uploading…');
+    const r = await fetch('/api/studio/files', { method: 'POST', body: fd, headers: { 'x-ctg': '1' }, credentials: 'same-origin' });
+    if (!r.ok) toast((await r.json().catch(() => ({}))).error || 'Upload failed'); else client(id);
+  });
+  $('editC').addEventListener('click', () => {
+    $('cdl').outerHTML = `<div id="cedit">${Object.keys(LABELS).map(k => `<label class="f">${LABELS[k]}</label><input type="${k === 'birth_date' ? 'date' : k === 'birth_time' ? 'time' : k === 'email' ? 'email' : 'text'}" data-k="${k}" value="${esc(c[k])}">`).join('')}<button class="btn solid small" id="saveC" style="margin-top:12px">Save</button></div>`;
+    $('editC').hidden = true;
+    $('saveC').addEventListener('click', async () => { const o = {}; document.querySelectorAll('#cedit [data-k]').forEach(i => o[i.dataset.k] = i.value); await api('/api/studio/clients/' + id, { method: 'PATCH', body: JSON.stringify(o) }); toast('Saved'); client(id); });
+  });
+}
+
+// ── Hours
+async function hours() {
+  const d = await api('/api/studio/hours');
+  let H = d.hours.map(h => ({ ...h })), O = d.time_off.map(o => ({ ...o }));
+  const draw = () => {
+    view.innerHTML = `<div class="two"><div class="card">
+      <h3 style="font-size:24px">Open hours</h3><p class="muted small">When clients can book you, in ${esc(d.timezone.replace('_', ' '))} time. Add more than one window on a day if you like.</p>
+      <div id="hl">${H.map((h, i) => `<div class="hrow"><select data-i="${i}" data-f="weekday">${DOW.map((n, j) => `<option value="${j}"${j === h.weekday ? ' selected' : ''}>${n}</option>`).join('')}</select>
+        <input type="time" data-i="${i}" data-f="start_min" value="${hm(h.start_min)}" aria-label="From"><input type="time" data-i="${i}" data-f="end_min" value="${hm(h.end_min)}" aria-label="Until"><button class="x" data-rm="${i}" aria-label="Remove">×</button></div>`).join('') || '<p class="muted small">No open hours yet, so nobody can book.</p>'}</div>
+      <button class="btn small" id="addH">Add hours</button></div>
+      <div class="card"><h3 style="font-size:24px">Days away</h3><p class="muted small">Holidays, retreats, sick days. Nothing can be booked on these days.</p>
+      <div id="ol">${O.map((o, i) => `<div class="hrow" style="grid-template-columns:1fr 1fr 1fr 40px"><input type="date" data-o="${i}" data-f="date_from" value="${o.date_from}" aria-label="From"><input type="date" data-o="${i}" data-f="date_to" value="${o.date_to}" aria-label="Until"><input type="text" data-o="${i}" data-f="note" value="${esc(o.note)}" placeholder="Note"><button class="x" data-ro="${i}" aria-label="Remove">×</button></div>`).join('')}</div>
+      <button class="btn small" id="addO">Add days away</button></div></div>
+      <button class="btn solid" id="saveH">Save hours</button>`;
+    view.querySelectorAll('[data-i]').forEach(el => el.addEventListener('change', () => { const h = H[el.dataset.i]; h[el.dataset.f] = el.dataset.f === 'weekday' ? +el.value : mins(el.value); }));
+    view.querySelectorAll('[data-o]').forEach(el => el.addEventListener('change', () => { O[el.dataset.o][el.dataset.f] = el.value; }));
+    view.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { H.splice(+b.dataset.rm, 1); draw(); }));
+    view.querySelectorAll('[data-ro]').forEach(b => b.addEventListener('click', () => { O.splice(+b.dataset.ro, 1); draw(); }));
+    $('addH').addEventListener('click', () => { H.push({ weekday: 4, start_min: 600, end_min: 900 }); draw(); });
+    $('addO').addEventListener('click', () => { const t = new Date().toISOString().slice(0, 10); O.push({ date_from: t, date_to: t, note: '' }); draw(); });
+    $('saveH').addEventListener('click', async () => { await api('/api/studio/hours', { method: 'PUT', body: JSON.stringify({ hours: H, time_off: O }) }); toast('Hours saved'); });
+  };
+  draw();
+}
+
+// ── Offerings
+async function offerings() {
+  const [{ services }, { forms: F }] = await Promise.all([api('/api/studio/services'), api('/api/studio/forms')]);
+  const card = s => `<div class="card" data-svc="${s.id || ''}">
+    <div class="row" style="justify-content:space-between"><h3 style="font-size:24px">${esc(s.name || 'New offering')}</h3><label class="check"><input type="checkbox" data-f="active"${s.active ? ' checked' : ''}> Open for booking</label></div>
+    <div class="two"><div><label class="f">Name</label><input type="text" data-f="name" value="${esc(s.name)}"></div><div><label class="f">Small label above the name</label><input type="text" data-f="kicker" value="${esc(s.kicker)}"></div></div>
+    <label class="f">Short description</label><textarea data-f="blurb" style="min-height:70px">${esc(s.blurb)}</textarea>
+    <div class="two"><div><label class="f">Price shown</label><input type="text" data-f="price_label" value="${esc(s.price_label)}"></div><div><label class="f">Length (minutes)</label><input type="number" data-f="minutes" value="${s.minutes || 60}"></div></div>
+    <div class="two"><div><label class="f">Rest between sessions (minutes)</label><input type="number" data-f="buffer_min" value="${s.buffer_min ?? 15}"></div><div><label class="f">Ways to meet (one per line)</label><textarea data-f="modes" style="min-height:70px">${esc((s.modes || []).join('\n'))}</textarea></div></div>
+    <label class="f">Stripe payment link</label><div class="help">After booking, clients are sent here to pay. Leave empty to collect payment another way.</div><input type="url" data-f="pay_link" value="${esc(s.pay_link)}">
+    <label class="f">Forms clients fill when booking</label><div class="chips">${F.map(f => `<label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-form="${esc(f.slug)}"${(s.forms || []).includes(f.slug) ? ' checked' : ''}> ${esc(f.title)}</label>`).join('')}</div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" data-f="people"${s.people > 1 ? ' checked' : ''}> This reading is for two people (asks for the second person's birth details)</label>
+    <div class="row" style="margin-top:12px"><button class="btn solid small" data-save>Save</button>${s.slug ? `<a class="small" href="/book/?s=${esc(s.slug)}" target="_blank">Booking link for this offering</a>` : ''}</div></div>`;
+  view.innerHTML = services.map(card).join('') + `<button class="btn" id="addS">Add an offering</button>`;
+  const wire = () => view.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
+    const c = b.closest('[data-svc]'), g = f => c.querySelector(`[data-f="${f}"]`);
+    const o = { name: g('name').value, kicker: g('kicker').value, blurb: g('blurb').value, price_label: g('price_label').value, minutes: +g('minutes').value, buffer_min: +g('buffer_min').value,
+      modes: g('modes').value.split('\n').map(x => x.trim()).filter(Boolean), pay_link: g('pay_link').value.trim(), active: g('active').checked, people: g('people').checked ? 2 : 1,
+      forms: [...c.querySelectorAll('[data-form]:checked')].map(x => x.dataset.form), slug: services.find(s => s.id === c.dataset.svc)?.slug, sort: services.find(s => s.id === c.dataset.svc)?.sort ?? services.length + 1 };
+    try { await api('/api/studio/services' + (c.dataset.svc ? '/' + c.dataset.svc : ''), { method: c.dataset.svc ? 'PUT' : 'POST', body: JSON.stringify(o) }); toast('Saved'); offerings(); } catch (e) { toast(e.message); }
+  });
+  $('addS').addEventListener('click', () => { $('addS').insertAdjacentHTML('beforebegin', card({ name: '', kicker: '', blurb: '', price_label: '', minutes: 60, buffer_min: 15, modes: ['Online'], forms: ['reading-intake', 'reading-agreement'], active: 0, people: 1 })); wire(); });
+  wire();
+}
+
+// ── Forms
+const TYPES = ['text', 'textarea', 'email', 'tel', 'date', 'time', 'select', 'radio', 'checks', 'checkbox', 'signature'];
+async function forms(openId) {
+  const { forms: F } = await api('/api/studio/forms');
+  view.innerHTML = `<p class="muted small" style="margin-top:0">Intake forms gather details before a session. Agreements are signed. Changing an agreement's wording starts a new version, and everyone who already signed keeps the version they signed.</p>
+    <div class="list">${F.map(f => `<div class="item click" data-f="${f.id}"><div class="grow"><b>${esc(f.title)}</b> <span class="pill">${f.kind === 'consent' ? 'Agreement' : 'Intake'}</span> ${f.active ? '' : '<span class="pill">Template, off</span>'}
+      <div class="muted small">${f.fields.length} questions · version ${f.version} · ${f.responses} filled</div></div></div>`).join('')}</div>
+    <button class="btn" id="newF">New form</button><div id="fedit"></div>`;
+  view.querySelectorAll('[data-f]').forEach(el => el.addEventListener('click', () => editForm(F.find(f => f.id === el.dataset.f))));
+  $('newF').addEventListener('click', () => editForm({ title: '', kind: 'intake', intro: '', agreement: '', fields: [{ k: 'name', label: 'Your name', type: 'text', req: true }, { k: 'email', label: 'Email', type: 'email', req: true }], active: 1 }));
+  if (openId) { const f = F.find(x => x.id === openId); if (f) editForm(f); }
+}
+function editForm(f) {
+  let fields = f.fields.map(x => ({ ...x }));
+  const box = $('fedit');
+  const draw = () => {
+    box.innerHTML = `<div class="card" style="margin-top:14px">
+      <div class="row" style="justify-content:space-between"><h3 style="font-size:24px">${esc(f.title || 'New form')}</h3><label class="check"><input type="checkbox" id="fe_active"${f.active ? ' checked' : ''}> In use</label></div>
+      <div class="two"><div><label class="f">Title</label><input type="text" id="fe_title" value="${esc(f.title)}"></div><div><label class="f">Kind</label><select id="fe_kind"><option value="intake"${f.kind === 'intake' ? ' selected' : ''}>Intake</option><option value="consent"${f.kind === 'consent' ? ' selected' : ''}>Agreement to sign</option></select></div></div>
+      <label class="f">Short intro</label><input type="text" id="fe_intro" value="${esc(f.intro)}">
+      <label class="f">Agreement text</label><div class="help">For agreements. Start a line with "## " for a heading. Leave a blank line between paragraphs.</div><textarea id="fe_agree" style="min-height:220px">${esc(f.agreement)}</textarea>
+      <label class="f">Questions</label>
+      ${fields.map((q, i) => `<div class="field-row"><div class="row"><input class="grow" type="text" data-q="${i}" data-p="label" value="${esc(q.label)}" placeholder="Question">
+        <select data-q="${i}" data-p="type" style="width:auto">${TYPES.map(t => `<option${t === q.type ? ' selected' : ''}>${t}</option>`).join('')}</select>
+        <label class="check" style="margin:0"><input type="checkbox" data-q="${i}" data-p="req"${q.req ? ' checked' : ''}> Required</label>
+        <button class="x" data-up="${i}" aria-label="Move up">↑</button><button class="x" data-qrm="${i}" aria-label="Remove">×</button></div>
+        ${['select', 'radio', 'checks'].includes(q.type) ? `<input type="text" data-q="${i}" data-p="opts" value="${esc((q.opts || []).join(' | '))}" placeholder="Choices, separated by |" style="margin-top:8px">` : ''}
+        <input type="text" data-q="${i}" data-p="help" value="${esc(q.help || '')}" placeholder="Helper text (optional)" style="margin-top:8px">
+        ${q.for2 ? '<div class="small muted" style="margin-top:6px">Shown only for readings for two</div>' : ''}</div>`).join('')}
+      <div class="row"><button class="btn small" id="fe_addq">Add a question</button><button class="btn small" id="fe_prev">Preview</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn solid" id="fe_save">Save form</button>${f.slug ? `<a class="small" target="_blank" href="/forms/?f=${esc(f.slug)}">Link to send clients</a>` : ''}</div>
+      <div id="fe_preview"></div></div>`;
+    box.querySelectorAll('[data-q]').forEach(el => el.addEventListener('change', () => {
+      const q = fields[el.dataset.q], p = el.dataset.p;
+      q[p] = p === 'req' ? el.checked : p === 'opts' ? el.value.split('|').map(x => x.trim()).filter(Boolean) : el.value;
+      if (p === 'type') { if (['select', 'radio', 'checks'].includes(q.type) && !q.opts) q.opts = ['Option one', 'Option two']; draw(); }
+    }));
+    box.querySelectorAll('[data-qrm]').forEach(b => b.addEventListener('click', () => { fields.splice(+b.dataset.qrm, 1); draw(); }));
+    box.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.up; if (i) { [fields[i - 1], fields[i]] = [fields[i], fields[i - 1]]; draw(); } }));
+    $('fe_addq').addEventListener('click', () => { fields.push({ k: 'q' + Math.random().toString(36).slice(2, 7), label: '', type: 'text' }); draw(); });
+    const collect = () => ({ title: $('fe_title').value, kind: $('fe_kind').value, intro: $('fe_intro').value, agreement: $('fe_agree').value, active: $('fe_active').checked, slug: f.slug, fields });
+    $('fe_prev').addEventListener('click', () => { const host = $('fe_preview'); host.innerHTML = '<div class="card" style="margin-top:14px;background:var(--bg)"><div class="eyebrow">Preview</div><div></div></div>'; renderForm(host.querySelector('.card div:last-child'), { slug: 'preview', ...collect() }, { people: 2 }); });
+    $('fe_save').addEventListener('click', async () => { try { const r = await api('/api/studio/forms' + (f.id ? '/' + f.id : ''), { method: f.id ? 'PUT' : 'POST', body: JSON.stringify(collect()) }); toast('Form saved'); forms(f.id || r.id); } catch (e) { toast(e.message); } });
+    box.scrollIntoView({ behavior: 'smooth' });
+  };
+  draw();
+}
+
+// ── Waitlists
+async function waitlists() {
+  const { interest: I } = await api('/api/studio/interest');
+  const groups = {};
+  I.forEach(x => (groups[x.topic] ||= { name: x.topic_name || x.topic, rows: [] }).rows.push(x));
+  const keys = Object.keys(groups);
+  view.innerHTML = `<p class="muted small" style="margin-top:0">People who tapped "Count me in" or "Join the waitlist" in your app.</p>` + (keys.length ? keys.map(k => `
+    <div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:24px">${esc(groups[k].name)} <span class="muted small">· ${groups[k].rows.length}</span></h3>
+      <button class="btn small" data-copy="${esc(k)}">Copy emails</button></div>
+      ${groups[k].rows.map(x => `<div class="row" style="border-top:1.5px solid var(--line);padding:8px 0;margin-top:8px"><div class="grow"><b>${esc(x.name || x.email)}</b> <span class="muted small">${esc(x.email)} · ${esc(fmtT(x.created_at.replace(' ', 'T') + 'Z', { month: 'short', day: 'numeric' }))}</span>${x.note ? `<div class="small">“${esc(x.note)}”</div>` : ''}</div><button class="x" style="font-size:14px" data-rmi="${x.id}">Remove</button></div>`).join('')}</div>`).join('')
+    : '<div class="card muted">No sign-ups yet. They\'ll gather here.</div>');
+  view.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => { await navigator.clipboard.writeText(groups[b.dataset.copy].rows.map(x => x.email).join(', ')); toast('Emails copied'); }));
+  view.querySelectorAll('[data-rmi]').forEach(b => b.addEventListener('click', async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure?'; return; } await api('/api/studio/interest/' + b.dataset.rmi, { method: 'DELETE' }); waitlists(); }));
+}
+
+// ── Settings
+async function settings() {
+  const me = await api('/api/studio/me'), s = me.settings;
+  const feed = await api('/api/studio/feed').catch(() => ({ url: '' }));
+  view.innerHTML = `<div class="two"><div class="card">
+    <h3 style="font-size:24px">Booking rules</h3>
+    <label class="f">Name clients see</label><input type="text" id="st_name" value="${esc(me.name)}">
+    <label class="f">Your email</label><input type="email" id="st_email" value="${esc(me.email || '')}">
+    <label class="f">Timezone</label><input type="text" id="st_tz" value="${esc(me.timezone)}">
+    <div class="two"><div><label class="f">Earliest booking (hours ahead)</label><input type="number" id="st_notice" value="${s.notice_hours}"></div><div><label class="f">Calendar opens (days ahead)</label><input type="number" id="st_horizon" value="${s.horizon_days}"></div></div>
+    <div class="two"><div><label class="f">Start times every (minutes)</label><input type="number" id="st_step" value="${s.slot_step}"></div><div><label class="f">Clients can cancel online until (hours before)</label><input type="number" id="st_cancel" value="${s.cancel_hours}"></div></div>
+    <label class="f">In-person location (shown to clients)</label><input type="text" id="st_loc" value="${esc(s.location || '')}">
+    <label class="f">Note for online sessions</label><input type="text" id="st_online" value="${esc(s.online_note || '')}">
+    <button class="btn solid" id="st_save" style="margin-top:14px">Save settings</button></div>
+    <div class="card"><h3 style="font-size:24px">Bookings on your calendar</h3>
+    <p class="muted small">Add this private link to Google Calendar (Other calendars › From URL) and every booking shows up there. Keep it private: anyone with it can see your bookings.</p>
+    <input type="text" readonly value="${esc(feed.url)}" onclick="this.select()"><button class="btn small" id="copyFeed" style="margin-top:8px">Copy link</button>
+    <h3 style="font-size:24px;margin-top:22px">Payments</h3>
+    <p class="muted small">Readings are marked paid on their own once Stripe tells the app checkout finished. Until that's connected, tap "Mark paid" on the booking.</p>
+    <h3 style="font-size:24px;margin-top:22px">Your links</h3>
+    <p class="small"><a href="/book/" target="_blank">${esc(me.origin)}/book/</a><br><span class="muted">Booking page to share</span></p>
+    <p class="small"><a href="/forms/?f=reading-intake,reading-agreement" target="_blank">${esc(me.origin)}/forms/?f=reading-intake,reading-agreement</a><br><span class="muted">Intake and agreement on their own, for in-person clients</span></p>
+    </div></div>`;
+  $('copyFeed').addEventListener('click', async () => { await navigator.clipboard.writeText(feed.url); toast('Copied'); });
+  $('st_save').addEventListener('click', async () => {
+    try { await api('/api/studio/settings', { method: 'PUT', body: JSON.stringify({ name: $('st_name').value, email: $('st_email').value, timezone: $('st_tz').value, notice_hours: +$('st_notice').value, horizon_days: +$('st_horizon').value, slot_step: +$('st_step').value, cancel_hours: +$('st_cancel').value, location: $('st_loc').value, online_note: $('st_online').value }) }); toast('Saved'); }
+    catch (e) { toast(e.message); }
+  });
+}
+boot();
+</script>
+</body>
+</html>

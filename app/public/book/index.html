@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a reading · Come.to.Gather Toyogi</title>
+<meta name="description" content="Choose a time for your chart reading with toyogi.">
+<meta name="theme-color" content="#4A2340">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book a reading with toyogi">
+<meta property="og:description" content="Choose a time for The Unity Mirror, a reading of your chart woven with personalized insight.">
+<meta property="og:image" content="https://toyo.cometogather.us/img/unity.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ctg/ui.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="/"><img src="/img/shell.svg" alt=""><span><small>COME.TO.GATHER</small><b id="pname">Toyogi</b></span></a>
+  <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <!-- 1. Choose a reading -->
+  <section id="s-service" hidden>
+    <div class="eyebrow">Book a reading</div>
+    <h1 style="font-size:38px;margin:6px 0 16px">Which reading is calling you?</h1>
+    <div id="services"></div>
+  </section>
+
+  <!-- 2. Choose a time -->
+  <section id="s-time" hidden>
+    <button class="btn link" data-back="service">← Readings</button>
+    <div class="eyebrow" id="t-kicker"></div>
+    <h1 style="font-size:34px;margin:4px 0 4px" id="t-name"></h1>
+    <p class="muted small" id="t-meta" style="margin:0 0 16px"></p>
+    <div id="modeBox" hidden>
+      <div style="font-weight:700;margin:0 0 8px">How would you like to meet?</div>
+      <div class="chips" id="modes" style="margin-bottom:18px"></div>
+    </div>
+    <div class="card">
+      <div class="calhead"><button class="navbtn" id="prev" aria-label="Previous month">‹</button><b id="month"></b><button class="navbtn" id="next" aria-label="Next month">›</button></div>
+      <div class="cal" id="cal" role="grid"></div>
+      <p class="muted small" id="calNote" style="margin:10px 0 0"></p>
+    </div>
+    <div id="timesBox" hidden>
+      <div style="font-weight:700" id="dayLabel"></div>
+      <div class="times" id="times"></div>
+      <p class="muted small" style="margin:10px 0 0">Times are shown in <span id="tzName"></span>.</p>
+    </div>
+    <div class="row" style="margin-top:20px"><button class="btn solid grow" id="toDetails" disabled>Continue</button></div>
+  </section>
+
+  <!-- 3. Intake + agreement -->
+  <section id="s-forms" hidden>
+    <button class="btn link" data-back="time">← Change time</button>
+    <div class="card" style="padding:14px 18px"><div class="small muted">Your reading</div><b id="chosen"></b></div>
+    <div id="formsHost"></div>
+    <div class="hp" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="err" id="formErr" role="alert"></p>
+    <div class="row" style="margin-top:10px"><button class="btn solid grow" id="submit">Book my reading</button></div>
+  </section>
+
+  <!-- 4. Done -->
+  <section id="s-done" hidden>
+    <div class="eyebrow">You're booked</div>
+    <h1 style="font-size:38px;margin:6px 0 10px">See you soon<span id="doneName"></span></h1>
+    <div class="card summary" id="doneSummary"></div>
+    <div class="card" id="payCard" hidden>
+      <b>One more step: payment</b>
+      <p class="muted small" style="margin:6px 0 12px">Your time is held. Finish checkout to complete your booking.</p>
+      <a class="btn solid" id="payBtn" style="width:100%">Pay and finish</a>
+    </div>
+    <div class="row">
+      <a class="btn small" id="icsBtn">Add to my calendar</a>
+      <a class="btn small" id="manageBtn">View or change</a>
+    </div>
+    <p class="muted small" style="margin-top:16px">Save this page or the "View or change" link. It's your private link to this booking.</p>
+  </section>
+
+  <p class="err" id="topErr" role="alert"></p>
+</main>
+
+<script type="module">
+import { renderForm, esc, api } from '/ctg/forms.js';
+const $ = id => document.getElementById(id);
+const RES = new URLSearchParams(location.search).get('r') || ''; // rescheduling an existing booking
+const S = { services: [], svc: null, mode: '', month: '', day: '', slot: '', days: {}, tz: 'America/Detroit', forms: [], rendered: [] };
+const steps = ['service', 'time', 'forms', 'done'];
+const show = name => {
+  steps.forEach(s => $('s-' + s).hidden = s !== name);
+  document.querySelectorAll('.steps i').forEach((el, i) => el.classList.toggle('on', i <= steps.indexOf(name)));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
+
+const fmt = (iso, o) => new Intl.DateTimeFormat('en-US', { timeZone: S.tz, ...o }).format(new Date(iso));
+const timeOf = iso => fmt(iso, { hour: 'numeric', minute: '2-digit' });
+const dayOf = d => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
+const thisMonth = () => fmt(new Date().toISOString(), { year: 'numeric', month: '2-digit' }).replace(/(\d+)\/(\d+)/, '$2-$1');
+
+async function start() {
+  try {
+    const d = await api('/api/public/services');
+    S.services = d.services; S.tz = d.practitioner.timezone; S.p = d.practitioner;
+    $('pname').textContent = d.practitioner.name === 'toyogi' ? 'Toyogi' : d.practitioner.name;
+    $('tzName').textContent = fmt(new Date().toISOString(), { timeZoneName: 'long' }).split(', ').pop();
+    $('services').innerHTML = S.services.map(s => `
+      <button class="choice" data-s="${esc(s.slug)}" aria-pressed="false">
+        <div class="eyebrow">${esc(s.kicker)}</div><h3>${esc(s.name)}</h3>
+        <div class="muted small">${esc(s.blurb)}</div>
+        <div class="meta" style="margin-top:8px">${esc(s.price_label)} · about ${s.minutes} minutes</div>
+      </button>`).join('') || '<p class="muted">Bookings are closed for the moment. Please check back soon.</p>';
+    $('services').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => pick(b.dataset.s)));
+    if (RES) {
+      const b = await api('/api/public/booking?t=' + encodeURIComponent(RES));
+      S.resBooking = b;
+      await pick(b.service_slug, b.mode);
+      document.querySelector('[data-back="service"]').hidden = true;
+      $('t-kicker').textContent = 'Move your reading';
+      $('t-meta').textContent = 'Now booked for ' + b.when + '. Choose a new time.';
+      $('toDetails').textContent = 'Move to this time';
+      return;
+    }
+    const want = new URLSearchParams(location.search).get('s');
+    if (want && S.services.some(s => s.slug === want)) pick(want); else show('service');
+  } catch (e) { $('topErr').textContent = e.message; }
+}
+
+async function pick(slug, keepMode) {
+  S.svc = S.services.find(s => s.slug === slug);
+  if (!S.svc) { $('topErr').textContent = 'That reading isn\'t open for booking right now. Please email me to move it.'; return; }
+  S.day = S.slot = ''; S.mode = S.svc.modes.includes(keepMode) ? keepMode : S.svc.modes[0] || '';
+  $('t-kicker').textContent = S.svc.kicker; $('t-name').textContent = S.svc.name;
+  $('t-meta').textContent = `${S.svc.price_label} · about ${S.svc.minutes} minutes`;
+  $('modeBox').hidden = S.svc.modes.length < 2;
+  $('modes').innerHTML = S.svc.modes.map(m => `<button class="chip" data-m="${esc(m)}" aria-pressed="${m === S.mode}">${esc(m)}</button>`).join('');
+  $('modes').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+    S.mode = b.dataset.m; $('modes').querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  $('timesBox').hidden = true; $('toDetails').disabled = true;
+  show('time');
+  await loadMonth(thisMonth(), true);
+}
+
+async function loadMonth(month, hunt) {
+  S.month = month;
+  const [y, m] = month.split('-').map(Number);
+  $('month').textContent = new Date(Date.UTC(y, m - 1, 15)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('cal').innerHTML = '<p class="muted small" style="grid-column:1/-1">Finding open times…</p>';
+  $('prev').disabled = month <= thisMonth();
+  try {
+    S.days = (await api(`/api/public/slots?service=${encodeURIComponent(S.svc.slug)}&month=${month}${RES ? '&t=' + encodeURIComponent(RES) : ''}`)).days;
+  } catch (e) { $('cal').innerHTML = `<p class="err" style="grid-column:1/-1">${esc(e.message)}</p>`; return; }
+  // Jump ahead to the first month with openings
+  if (hunt && !Object.keys(S.days).length) {
+    for (let i = 1; i <= 2; i++) {
+      const nm = shift(month, i);
+      const d = (await api(`/api/public/slots?service=${encodeURIComponent(S.svc.slug)}&month=${nm}`)).days;
+      if (Object.keys(d).length) return loadMonth(nm, false);
+    }
+  }
+  drawCal(y, m);
+}
+const shift = (month, n) => { const [y, m] = month.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+$('prev').addEventListener('click', () => loadMonth(shift(S.month, -1)));
+$('next').addEventListener('click', () => loadMonth(shift(S.month, 1)));
+
+function drawCal(y, m) {
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let h = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="dow">${d}</div>`).join('');
+  h += '<div></div>'.repeat(first);
+  for (let d = 1; d <= n; d++) {
+    const iso = `${S.month}-${String(d).padStart(2, '0')}`, open = !!S.days[iso];
+    h += `<button ${open ? `class="open" data-d="${iso}" aria-label="${dayOf(iso)}, open"` : 'disabled aria-label="' + dayOf(iso) + ', closed"'} aria-pressed="${iso === S.day}">${d}</button>`;
+  }
+  $('cal').innerHTML = h;
+  $('cal').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => pickDay(b.dataset.d)));
+  $('calNote').textContent = Object.keys(S.days).length ? 'Open days are outlined.' : 'No open times this month. Try the next one.';
+}
+
+function pickDay(d) {
+  S.day = d; S.slot = ''; $('toDetails').disabled = true;
+  $('cal').querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d));
+  $('dayLabel').textContent = dayOf(d);
+  $('times').innerHTML = S.days[d].map(t => `<button class="chip" data-t="${t}" aria-pressed="false">${timeOf(t)}</button>`).join('');
+  $('times').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
+    S.slot = b.dataset.t; $('toDetails').disabled = false;
+    $('times').querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  $('timesBox').hidden = false;
+  $('timesBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+$('toDetails').addEventListener('click', async () => {
+  if (RES) {
+    $('toDetails').disabled = true; $('topErr').textContent = '';
+    try {
+      await api('/api/public/reschedule', { method: 'POST', body: JSON.stringify({ t: RES, start: S.slot, mode: S.mode }) });
+      location.href = '/manage/?t=' + encodeURIComponent(RES) + '&moved=1';
+    } catch (e) { $('topErr').textContent = e.message; $('toDetails').disabled = false; if (e.status === 409) loadMonth(S.month); }
+    return;
+  }
+  $('chosen').textContent = `${S.svc.name} · ${fmt(S.slot, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${S.mode ? ' · ' + S.mode : ''}`;
+  if (!S.rendered.length || S.renderedFor !== S.svc.slug) {
+    const { forms } = await api('/api/public/forms?slugs=' + encodeURIComponent(S.svc.forms.join(',')));
+    const host = $('formsHost'); host.innerHTML = '';
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem('ctg-me') || '{}'); } catch {}
+    const prefill = { name: saved.name || '', email: saved.email || '', birth_date: saved.date || '', birth_time: saved.time || '', birth_place: saved.city || '' };
+    S.rendered = forms.map(f => {
+      const card = document.createElement('div'); card.className = 'card';
+      card.innerHTML = `<h2 style="font-size:26px;margin:0 0 6px">${esc(f.title)}</h2><div></div>`;
+      host.append(card);
+      return renderForm(card.lastElementChild, f, { people: S.svc.people, prefill });
+    });
+    S.renderedFor = S.svc.slug;
+  }
+  show('forms');
+});
+
+$('submit').addEventListener('click', async () => {
+  const miss = S.rendered.flatMap(r => r.validate());
+  if (miss.length) { $('formErr').textContent = 'Please add ' + [...new Set(miss)].join(', ') + '.'; return; }
+  $('formErr').textContent = ''; $('submit').disabled = true; $('submit').textContent = 'Booking…';
+  const answers = {}, signatures = {};
+  S.rendered.forEach(r => { answers[r.form.slug] = r.values(); const s = r.signature(); if (s) signatures[r.form.slug] = s; });
+  try {
+    const res = await api('/api/public/book', { method: 'POST', body: JSON.stringify({ service: S.svc.slug, start: S.slot, mode: S.mode, answers, signatures, website: $('website').value }) });
+    try { localStorage.setItem('ctg-last-booking', res.token); } catch {}
+    history.replaceState(null, '', '/manage/?t=' + encodeURIComponent(res.token) + '&new=1');
+    done(res, answers);
+  } catch (e) {
+    $('formErr').textContent = e.message;
+    if (e.status === 409) { await loadMonth(S.month); show('time'); $('topErr').textContent = e.message; }
+  } finally { $('submit').disabled = false; $('submit').textContent = 'Book my reading'; }
+});
+
+function done(res, answers) {
+  const intake = Object.values(answers).find(a => a.name) || {};
+  $('doneName').textContent = intake.name ? ', ' + intake.name.split(' ')[0] : '';
+  $('doneSummary').innerHTML = `<div><b>${esc(S.svc.name)}</b></div>
+    <div>${esc(fmt(S.slot, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }))}</div>
+    ${S.mode ? `<div>${esc(S.mode)}</div>` : ''}
+    ${/online/i.test(S.mode) && S.p.online_note ? `<div class="muted small">${esc(S.p.online_note)}</div>` : ''}`;
+  if (res.pay_url) { $('payCard').hidden = false; $('payBtn').href = res.pay_url; }
+  $('icsBtn').href = '/api/public/booking.ics?t=' + encodeURIComponent(res.token);
+  $('manageBtn').href = '/manage/?t=' + encodeURIComponent(res.token);
+  show('done');
+}
+start();
+</script>
+</body>
+</html>

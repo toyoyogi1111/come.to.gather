@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your booking · Come.to.Gather Toyogi</title>
+<meta name="theme-color" content="#4A2340">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ctg/ui.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="/"><img src="/img/shell.svg" alt=""><span><small>COME.TO.GATHER</small><b>Toyogi</b></span></a>
+  <div id="box"><p class="muted">Opening your booking…</p></div>
+  <p class="err" id="err" role="alert"></p>
+</main>
+<script type="module">
+import { esc, api } from '/ctg/forms.js';
+const q = new URLSearchParams(location.search), t = q.get('t') || '';
+const box = document.getElementById('box'), err = document.getElementById('err');
+async function load() {
+  try {
+    const b = await api('/api/public/booking?t=' + encodeURIComponent(t));
+    const cancelled = b.status === 'cancelled';
+    box.innerHTML = `
+      <div class="eyebrow">${cancelled ? 'Cancelled' : q.get('moved') ? 'Moved' : q.get('new') ? 'You\'re booked' : 'Your booking'}</div>
+      <h1 style="font-size:36px;margin:6px 0 14px">${esc(b.service)}</h1>
+      <div class="card summary">
+        <div><b>${esc(b.when)}</b></div>
+        <div>About ${b.minutes} minutes${b.mode ? ' · ' + esc(b.mode) : ''}</div>
+        ${/online/i.test(b.mode) && b.online_note ? `<div class="muted small">${esc(b.online_note)}</div>` : ''}
+        ${!/online/i.test(b.mode) && b.location ? `<div class="muted small">${esc(b.location)}. I'll send the address by email.</div>` : ''}
+        <div><span class="pill ${b.paid ? 'paid' : 'unpaid'}">${b.paid ? 'Paid' : 'Payment open'}</span> ${esc(b.price_label)}</div>
+      </div>
+      ${b.pay_url ? `<div class="card"><b>Finish checkout</b><p class="muted small" style="margin:6px 0 12px">Your time is held. Complete payment to finish booking.</p><a class="btn solid" style="width:100%" href="${esc(b.pay_url)}">Pay and finish</a></div>` : ''}
+      ${cancelled ? '' : `<div class="row"><a class="btn small" href="/api/public/booking.ics?t=${encodeURIComponent(t)}">Add to my calendar</a>
+        ${b.can_cancel ? `<a class="btn small" href="/book/?r=${encodeURIComponent(t)}">Move to another time</a><button class="btn small" id="cancel">Cancel this booking</button>` : ''}</div>`}
+      <p class="muted small" style="margin-top:18px">${cancelled ? 'Want a new time? <a href="/book/">Book again</a>.' :
+        b.can_cancel ? `You can move or cancel here until ${b.cancel_hours} hours before we meet.` :
+        'Need to change something? Email me at <a href="mailto:toyo.yogi.1@gmail.com">toyo.yogi.1@gmail.com</a>.'}</p>`;
+    document.getElementById('cancel')?.addEventListener('click', async e => {
+      if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to cancel'; return; }
+      try { await api('/api/public/cancel', { method: 'POST', body: JSON.stringify({ t }) }); load(); } catch (x) { err.textContent = x.message; }
+    });
+  } catch (e) { box.innerHTML = ''; err.textContent = e.message; }
+}
+load();
+</script>
+</body>
+</html>

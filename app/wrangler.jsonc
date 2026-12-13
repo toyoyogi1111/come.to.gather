@@ -1,0 +1,22 @@
+{
+  // come.to.gather practitioner app: toyo.cometogather.us (and later hayley.…)
+  // Lives in the toyoyogi Cloudflare account (Toyoyogi LLC).
+  "name": "come-to-gather-app",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ctg", "database_id": "544b7ef6-5cb7-401d-9338-3aeb56c4c65c", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "ctg-files" }
+  ],
+  "vars": { "DEFAULT_PID": "toyo" },
+  "observability": { "enabled": true }
+  // Secret (set in the dashboard, never in this file): STUDIO_PASSWORD
+}

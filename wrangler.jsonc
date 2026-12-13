@@ -1,7 +1,7 @@
 {
-  "name": "green-dew-ac47",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./public"
-  }
+  // Homepage (cometogather.us) — Cloudflare Pages project "come-to-gather".
+  // The app at toyo.cometogather.us lives in ./app with its own wrangler.jsonc.
+  "name": "come-to-gather",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-01"
 }
