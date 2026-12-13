@@ -113,6 +113,8 @@ button.go:active{transform:scale(.98)}
 .chartname{font-family:var(--display);font-size:1.3rem;text-align:center}
 
 /* Reading */
+#cityNote{margin-top:-8px}
+#cityNote:empty{display:none}
 #reading{display:grid;gap:20px;scroll-margin-top:16px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 @media (min-width:861px){.cards>.card:last-child:nth-child(odd){grid-column:1/-1}}
@@ -215,6 +217,7 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px s
           <span class="cityWrap"><input id="city" placeholder="Start typing, then tap your town" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg"><ul id="sugg" role="listbox" hidden></ul></span>
         </label>
         <p class="picked" id="picked" aria-live="polite"></p>
+        <p class="hint" id="cityNote" aria-live="polite"></p>
         <details id="manual">
           <summary>My town isn't on the list</summary>
           <p class="hint">Pick the nearest larger city above, or enter your birthplace details here.</p>
@@ -647,7 +650,12 @@ Yokosuka, Japan|35.28|139.67|Asia/Tokyo
 Osaka, Japan|34.69|135.50|Asia/Tokyo
 Kyoto, Japan|35.01|135.77|Asia/Tokyo
 Kobe, Japan|34.69|135.20|Asia/Tokyo
-Nagoya, Japan|35.18|136.91|Asia/Tokyo
+Nagoya, Aichi, Japan|35.18|136.91|Asia/Tokyo
+Toyohashi, Aichi, Japan|34.77|137.39|Asia/Tokyo
+Okazaki, Aichi, Japan|34.95|137.17|Asia/Tokyo
+Toyota, Aichi, Japan|35.08|137.16|Asia/Tokyo
+Hamamatsu, Shizuoka, Japan|34.71|137.73|Asia/Tokyo
+Shizuoka, Shizuoka, Japan|34.98|138.38|Asia/Tokyo
 Hiroshima, Japan|34.39|132.46|Asia/Tokyo
 Fukuoka, Japan|33.59|130.40|Asia/Tokyo
 Sendai, Japan|38.27|140.87|Asia/Tokyo
@@ -709,10 +717,13 @@ async function remote(q,id){
     if(!r.ok)return null;const j=await r.json();if(id!==reqId)return null;
     return (j.results||[]).filter(x=>x.timezone).map(x=>({n:[x.name,x.admin1,x.country].filter((v,k,a)=>v&&a.indexOf(v)===k).join(', '),lat:x.latitude,lon:x.longitude,tz:x.timezone}));
   }catch(e){return null;}}
-$('city').addEventListener('input',e=>{PLACE=null;$('picked').textContent='';const q=e.target.value.split(',')[0].trim();clearTimeout(timer);
+$('city').addEventListener('input',e=>{PLACE=null;$('picked').textContent='';$('cityNote').textContent='';const q=e.target.value.split(',')[0].trim();clearTimeout(timer);
   if(q.length<2){showSugg([]);return;}
   showSugg(localMatches(q));const id=++reqId;
-  timer=setTimeout(async()=>{const rm=await remote(q,id);if(rm&&rm.length&&id===reqId){const seen=new Set(rm.map(x=>fold(x.n)));showSugg([...rm,...localMatches(q).filter(x=>!seen.has(fold(x.n)))].slice(0,8));}},300);});
+  timer=setTimeout(async()=>{const rm=await remote(q,id);if(id!==reqId)return;
+    if(rm===null){$('cityNote').textContent='The worldwide town search can\'t connect right now. Pick the nearest city on the list, or open "My town isn\'t on the list" below.';return;}
+    if(!rm.length&&!localMatches(q).length){$('cityNote').textContent='No towns found with that spelling yet. Keep typing, try another spelling, or pick the nearest larger city.';return;}
+    if(rm.length){const seen=new Set(rm.map(x=>fold(x.n)));showSugg([...rm,...localMatches(q).filter(x=>!seen.has(fold(x.n)))].slice(0,8));}},300);});
 $('city').addEventListener('keydown',e=>{const n=suggItems.length;if(!n)return;
   if(e.key==='ArrowDown'){e.preventDefault();active=(active+1)%n;}else if(e.key==='ArrowUp'){e.preventDefault();active=(active-1+n)%n;}
   else if(e.key==='Enter'){e.preventDefault();pick(active<0?0:active);return;}else if(e.key==='Escape'){showSugg([]);return;}else return;
