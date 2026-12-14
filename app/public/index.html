@@ -371,36 +371,32 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 
 </div>
 <section class="view" id="offer" aria-label="Offerings">
-<div class="eyebrow">Offerings · toyogi</div>
-<h2 style="font-size:30px">Ways to gather and reflect</h2>
-<div class="hero">
-<img src="img/voice.jpg" alt="Voice Note Mirroring graphic" width="900" height="473">
-<div class="in"><h3>Voice Note Mirroring</h3>
-<p>Talk it out whenever it suits you, from the car, the walk or the kitchen. I listen, then reflect back what I see in you, woven with personalized insight from your chart.</p>
-<div style="display:grid;gap:10px;margin-top:12px">
-<div style="background:#5C3152;border-radius:16px;padding:14px">
-<div style="font-weight:700;font-size:16px">Mirror Weekly</div>
-<div style="font-size:14px;color:#E0C3CC">Send voice notes all week, and I listen and reflect a few times each week.</div>
-<div class="price" style="margin-top:6px"><b>$77</b><span>per week · Founding rate</span></div>
-<div class="found">Founding Mirror clients keep $77 a week for as long as they stay. The regular rate is $111 a week.</div>
-<button class="buy" data-buy data-k="weekly">Begin weekly</button>
-</div>
-<div style="background:#5C3152;border-radius:16px;padding:14px">
-<div style="font-weight:700;font-size:16px">Mirror Monthly</div>
-<div style="font-size:14px;color:#E0C3CC">A gentler rhythm: one reflection from me each week.</div>
-<div class="price" style="margin-top:6px"><b>$111</b><span>per month</span></div>
-<button class="buy" data-buy data-k="monthly">Begin monthly</button>
-</div>
-</div></div>
-</div>
-<div class="hero" style="background:linear-gradient(135deg,#5C3152,#4A2340)">
-<div class="in"><div class="eyebrow" style="color:#F0B8C4">Gift card</div><h3>Give someone a mirror</h3>
-<p>Give $100, and they receive $111 toward any Toyogi offering: a week of Voice Note Mirroring, a Unity Mirror reading, or a circle with friends. Tell me who it's for at checkout, and I'll email a gift card to you or straight to them.</p>
-<div class="price" style="margin-top:8px"><b>$100</b><span>gifts $111</span></div>
-<button class="buy" data-buy data-k="gift">Give a gift card</button>
-</div></div>
-<div class="offs" id="offs"></div>
-<p style="text-align:center;margin:14px 0 4px"><button type="button" id="shareOff" style="border:0;background:none;color:var(--rose);font-weight:700;font-size:15px">Share these offerings</button></p>
+<style>
+.ofh h2{font-size:32px}.ofh p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.phx{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:var(--plum);color:#F7E6DF;border-radius:22px;padding:16px;text-decoration:none;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.phx img{width:76px;height:76px}
+.phx small{font-size:12px;font-weight:700;color:var(--gold)}
+.phx b{display:block;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:23px;line-height:1.1;margin-top:2px}
+.phx span{display:block;font-size:14px;color:#F0D8DC;margin-top:4px}
+.og{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 16px}
+.og h3{font-size:13px;font-family:Karla,sans-serif;font-weight:700;color:var(--rose);padding:12px 0 2px;letter-spacing:.01em}
+.or{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+.og h3+.or{border-top:0}
+.or .nm{font-family:'Libre Caslon Display',serif;font-size:20px;line-height:1.15}
+.or .pr{font-family:'Libre Caslon Display',serif;font-size:20px;text-align:right;white-space:nowrap}
+.or .pr small{display:block;font-family:Karla,sans-serif;font-size:12px;color:var(--soft)}
+.or p{grid-column:1/-1;margin:2px 0 0;font-size:14px;color:var(--soft)}
+.or button{grid-column:1/-1;justify-self:start;margin-top:8px;border:1px solid var(--ink);background:none;color:var(--ink);font-weight:700;border-radius:999px;padding:8px 18px;min-height:40px;font-size:14px}
+.or.star button{background:var(--plum);border-color:var(--plum);color:#fff}
+#offs{display:grid;gap:14px}
+.soon{font-size:13px;color:var(--soft);text-align:center}
+.soon button{border:0;background:none;color:var(--rose);font-weight:700;font-size:13px;padding:6px 4px;min-height:32px}
+</style>
+<div class="ofh"><h2>Ways to gather and reflect</h2><p>Simple ways to work with me, from a free mirror to a full reading.</p></div>
+<a class="phx" href="/phoenix/"><img src="/phoenix/logo.svg" alt="" width="76" height="76"><div><small>Free · New for 2027</small><b>The Phoenix Mirror</b><span>See where the Sleeping Phoenix era meets your chart.</span></div></a>
+<div id="offs"></div>
+<p class="soon">Coming soon: <button type="button" data-buy data-k="wait-integration">The Integration Reading</button> · <button type="button" data-buy data-k="wait-circle">Reflection Circles</button></p>
+<p style="text-align:center;margin:4px 0"><button type="button" id="shareOff" style="border:0;background:none;color:var(--rose);font-weight:700;font-size:15px">Share these offerings</button></p>
 <div class="note">Payments are handled securely by Stripe. Questions? Write to <a href="mailto:toyo.yogi.1@gmail.com" style="color:var(--rose)">toyo.yogi.1@gmail.com</a> or find me on <a href="https://partyom.substack.com" style="color:var(--rose)">Party OM</a>.</div>
 </section>
 <nav class="tabs" role="tablist">
@@ -628,18 +624,20 @@ if(i===outs.length-1)e.target.textContent='Shape it again'},700*i+400))});
 
 
 const OFF=[
-['unity','In-depth reading','The Unity Mirror','A full reading of your chart, woven with personalized insight. Choose your time, share your birth details and sign our reading agreement all in one go.','$111','Book a reading','unity','unity'],
-['','For two','The Unity Mirror for Two','A Musubi reading for two that shows what you create together, for partners, friends or a mama and her grown child.','$222','Book for two','','unity2'],
-['','Our deepest reading','The Integration Reading','Every lens of your chart woven into one full picture: Western and Vedic astrology, your Lots, Human Design and Gene Keys, with one Essence line to carry with you.','Coming soon','Join the waitlist','','wait-integration'],
-['reflect','Gathering soon','Reflection Circles','Small circles of up to six seekers exploring purpose, Ikigai and your design together, in Kalamazoo and online. Let me know you are interested, and you will hear first when the next circle forms.','Coming soon','Count me in','','wait-circle'],
-['hdcircle','Host a gathering','Human Design Circle','Gather five to ten friends for live chart readings, about ninety minutes at your place or online. Choose how many are coming at checkout, and I\'ll reach out by email to find a date.','$33 per person','Plan a circle','','hdcircle'],
-['journal','28-day practice','Shinto Spiral Journal','A daily practice and journal prompt for each day of the Shinto Spiral Cycle, with the card pull included.','$7','Get the journal','','journal'],
-['','Ebook','Human Design for Real Life','Your design, explained for school drop-offs, dinner plans and everything in between.','$33','Get the ebook','','ebook'],
-['','Free','The Clarity Mirror guide','Enter your birth details and receive your Sun, Rising, Nodes, design basics and Gene Keys, gathered into one gentle guide.','Free','See my guide','free','guide']];
+['Readings',[
+ ['unity','The Unity Mirror','A one-hour reading of your chart, woven with personalized insight. Online or in person in Kalamazoo.','$111','','Book a reading','star'],
+ ['unity2','The Unity Mirror for Two','A Musubi reading for two that shows what you create together.','$222','','Book for two'],
+ ['phoenix11','The Phoenix Reading','Your personal map for the Phoenix year, delivered to your inbox.','$11','one time','Get my reading']]],
+['Ongoing',[
+ ['weekly','Voice Note Mirroring, Weekly','Send voice notes all week. I listen and reflect a few times each week.','$77','per week, founding rate','Begin weekly','star'],
+ ['monthly','Voice Note Mirroring, Monthly','A gentler rhythm, with one reflection from me each week.','$111','per month','Begin monthly'],
+ ['member7','Toyogi Membership','Your charts, card pulls, Musubi and the Phoenix Reading, all in this app.','$7','per month','Join']]],
+['Gather and give',[
+ ['hdcircle','Human Design Circle','Live chart readings for five to ten friends, about ninety minutes at your place or online.','$33','per person','Plan a circle'],
+ ['journal','Shinto Spiral Journal','A 28-day practice with a journal prompt for each day and the card pull included.','$7','','Get the journal'],
+ ['gift','Gift card','Give $100 and they receive $111 toward any offering.','$100','gifts $111','Give a gift card']]]];
 const offs=document.getElementById('offs');
-OFF.forEach(o=>{const d=document.createElement('article');d.className='off'+(o[6]==='free'?' free':'');if(o[6]==='unity')d.id='off-unity';
-d.innerHTML=(o[0]?`<img src="img/${o[0]}.jpg" alt="" width="900" height="473" loading="lazy">`:'')+'<div class="in"><small></small><h3></h3><p></p><div class="row2"><span class="pr"></span><button data-buy></button></div></div>';
-d.querySelector('small').textContent=o[1];d.querySelector('h3').textContent=o[2];d.querySelector('p').textContent=o[3];d.querySelector('.pr').textContent=o[4];d.querySelector('button').textContent=o[5];d.querySelector('button').dataset.k=o[7]||'';offs.append(d)});
+offs.innerHTML=OFF.map(([g,items])=>`<div class="og"><h3>${g}</h3>${items.map(o=>`<div class="or${o[6]?' '+o[6]:''}"${o[0]==='unity'?' id="off-unity"':''}><span class="nm">${o[1]}</span><span class="pr">${o[3]}${o[4]?`<small>${o[4]}</small>`:''}</span><p>${o[2]}</p><button type="button" data-buy data-k="${o[0]}">${o[5]}</button></div>`).join('')}</div>`).join('');
 
 {
 const bk=document.getElementById('bk'),fmtEl=document.getElementById('bkFmt'),daysEl=document.getElementById('bkDays'),timesEl=document.getElementById('bkTimes'),go=document.getElementById('bkGo'),done=document.getElementById('bkDone');
@@ -675,13 +673,13 @@ document.getElementById('extSave').addEventListener('click',()=>{buzz();const v=
 }
 const BOOK={'Book a reading':['The Unity Mirror','In-depth reading · about 60 minutes',['Online','In person in Kalamazoo']],'Plan a circle':['Human Design Circle','Group reading for 5 to 10 friends · about 90 minutes',['Online','At your place','In person in Kalamazoo']]};
 const LINKS={
-weekly:'https://buy.stripe.com/bJedR8ap4byL6bmajq4wM07', monthly:'https://buy.stripe.com/14AfZgap49qD9ny4Z64wM08', gift:'https://buy.stripe.com/7sYeVceFk0U72Za2QY4wM09', unity:'/book/?s=unity', unity2:'/book/?s=unity2', hdcircle:'https://buy.stripe.com/fZu14map446jfLW2QY4wM05', journal:'https://buy.stripe.com/eVq8wO0Ou9qDdDOgHO4wM04', ebook:'',
+weekly:'https://buy.stripe.com/bJedR8ap4byL6bmajq4wM07', monthly:'https://buy.stripe.com/14AfZgap49qD9ny4Z64wM08', gift:'https://buy.stripe.com/7sYeVceFk0U72Za2QY4wM09', unity:'/book/?s=unity', unity2:'/book/?s=unity2', hdcircle:'https://buy.stripe.com/fZu14map446jfLW2QY4wM05', journal:'https://buy.stripe.com/eVq8wO0Ou9qDdDOgHO4wM04', ebook:'', phoenix11:'', member7:'',
 guide:'https://claritymirror.netlify.app'};
 const ASK={'wait-circle':'Count me in for a Reflection Circle','wait-integration':'Waitlist: The Integration Reading','wait-ikigai':'Waitlist: Ikigai Club'};
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{buzz();const k=b.dataset.k||'';const u=LINKS[k];
 if(u){location.href=u;return}
 if(ASK[k]&&window.ctgInterest&&window.ctgInterest(k))return;
-const subj=ASK[k]||('I would love '+(b.closest('.in')?.querySelector('h3')?.textContent||'an offering'));
+const subj=ASK[k]||('I would love '+((b.closest('.or')?.querySelector('.nm')||b.closest('.in')?.querySelector('h3'))?.textContent||'an offering'));
 location.href='mailto:toyo.yogi.1@gmail.com?subject='+encodeURIComponent(subj)}));
 document.getElementById('shareOff').addEventListener('click',async e=>{buzz();const d={title:'Come.to.Gather Toyogi',text:'Pull a free daily card and see the ways to gather and reflect with toyogi.',url:'https://toyo.cometogather.us/#offerings'};
 try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);e.target.textContent='Link copied'}}catch(err){}setTimeout(()=>e.target.textContent='Share these offerings',1800)});
