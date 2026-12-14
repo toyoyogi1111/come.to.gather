@@ -24,6 +24,10 @@ Lives in the **toyoyogi** Cloudflare account (Toyoyogi LLC), separate from Juicy
 
 ## Deploying
 
+**Live today (static):** the worker `green-dew-ac47` serves toyo.cometogather.us. Cloudflare builds it from GitHub (`toyoyogi1111/come.to.gather`, branch `main`, root directory `app`) with the deploy command `npx wrangler deploy --config wrangler.site.jsonc`. Pages that need the database (`book`, `studio`, `manage`, `forms`, `ctg`) are left out by `public/.assetsignore` until the backend is set up.
+
+**Full app (later):**
+
 Cloudflare builds from GitHub (`toyoyogi1111/come.to.gather`), root directory `app`.
 
 - Build command: *(none)*

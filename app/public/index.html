@@ -288,16 +288,22 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 .ml{margin-top:10px;background:#6A3E5E;border-radius:12px;padding:10px 12px;font-style:italic;font-size:14px}
 .ml button{display:block;margin-top:8px;border:0;background:var(--sage);color:#4A2340;font-weight:700;font-style:normal;font-size:13px;border-radius:999px;padding:8px 14px;min-height:36px}
 .mic{align-self:center;width:84px;height:84px;border-radius:50%;border:0;background:var(--sage);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
-.mic.rec{transform:scale(1.12);box-shadow:0 0 0 12px rgba(156,195,220,.3)}
+.mic.rec{background:#B8336A;transform:scale(1.12);box-shadow:0 0 0 12px rgba(156,195,220,.3)}
 .timer{text-align:center;font-size:14px;color:var(--soft);min-height:22px}
 </style>
 <section class="view" id="voice" aria-label="Voice note">
-<div class="eyebrow">Voice Note Mirroring · demo</div>
-<h2 style="font-size:30px">Hold to talk it out</h2>
-<div class="thread" id="thread"></div>
-<div class="timer" id="timer">Press and hold the button, then let go</div>
-<button class="mic lk" id="mic" aria-label="Hold to record a voice note"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A2340" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-<div class="note">Recording is simulated in this demo. The words and reflection are samples.</div>
+<div class="eyebrow">Voice Note Mirroring</div>
+<h2 style="font-size:30px">Talk it out, right here</h2>
+<p style="margin:0;color:var(--soft)">No extra apps. Mirror clients get a private space on this site. You tap the mic and talk from the car, the walk or the kitchen. I listen, and my reflections come back to you in my own voice, woven with personalized insight from your chart.</p>
+<div class="prompt on" style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center">
+<div class="eyebrow">Try it</div>
+<div style="font-size:15px">Say a few words and hear how easy it feels. Nothing is sent or saved.</div>
+<button class="mic" id="tryMic" aria-label="Start a practice recording"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A2340" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<div class="timer" id="tryHint">Tap to start, tap again to stop</div>
+<audio id="tryPlay" controls style="width:100%;display:none"></audio>
+</div>
+<button class="btn solid" id="voiceBegin" style="flex:none">Begin Voice Note Mirroring</button>
+
 </section>
 
 <style>
@@ -370,6 +376,7 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 <div id="bkDone"></div>
 
 </div>
+<section class="view" id="chartsView" aria-label="Your charts"></section>
 <section class="view" id="offer" aria-label="Offerings">
 <style>
 .ofh h2{font-size:32px}.ofh p{margin:6px 0 0;color:var(--soft);font-size:15px}
@@ -381,7 +388,8 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 .og{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 16px}
 .og h3{font-size:13px;font-family:Karla,sans-serif;font-weight:700;color:var(--rose);padding:12px 0 2px;letter-spacing:.01em}
 .or{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
-.og h3+.or{border-top:0}
+.og h3+.or,.og .ogi+.or{border-top:0}
+.ogi{margin:4px 0 6px;font-size:14px;color:var(--soft);font-style:italic}
 .or .nm{font-family:'Libre Caslon Display',serif;font-size:20px;line-height:1.15}
 .or .pr{font-family:'Libre Caslon Display',serif;font-size:20px;text-align:right;white-space:nowrap}
 .or .pr small{display:block;font-family:Karla,sans-serif;font-size:12px;color:var(--soft)}
@@ -401,10 +409,13 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 </section>
 <nav class="tabs" role="tablist">
 <button role="tab" aria-selected="true" data-v="today"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2.5"/><circle cx="12" cy="12" r="3"/></svg>Card</button>
+<button role="tab" aria-selected="false" data-v="chartsView"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Charts</button>
+<button role="tab" aria-selected="false" data-v="voice"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/></svg>Voice note</button>
 <button role="tab" aria-selected="false" data-v="offer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>Offerings</button>
 </nav>
 </div>
 
+<script src="/rec.js"></script>
 <script>
 {
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
@@ -596,21 +607,12 @@ const skyb=document.getElementById('skyb');
 skyb.addEventListener('click',()=>{if(free()){buzz();showSheet('sheet','Today\'s sky for you','','','Watch how each day\'s transits move through your own chart.');document.getElementById('sheet').append(gateBox('Your daily sky is a client feature.'));return}const on=skyb.getAttribute('aria-pressed')!=='true';skyb.setAttribute('aria-pressed',on);buzz();svg.querySelectorAll('.sky').forEach(l=>l.classList.toggle('on',on));
 if(on){const sh=document.getElementById('sheet');sh.innerHTML='<h3>Today\'s sky for you</h3><p style="margin:6px 0 0;color:var(--soft)">Today\'s transits light up the line between your Throat and Spleen, and your G and Heart. Expect your words to come from a gut knowing today, and let yourself be seen for who you are.</p>'}});
 
-const th=document.getElementById('thread'),mic=document.getElementById('mic'),tm=document.getElementById('timer');
-const waveH='<div class="wave">'+Array.from({length:22},(_,i)=>`<span style="animation-delay:${(i%7)*0.08}s;height:${30+((i*37)%60)}%"></span>`).join('')+'</div>';
-let t0=0,ti=null,live=null;
-const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const typeOut=(el,txt,done)=>{let i=0;const iv=setInterval(()=>{el.textContent=txt.slice(0,i+=3);if(i>=txt.length){clearInterval(iv);el.textContent=txt;done&&done()}},28)};
-const start=e=>{e.preventDefault();if(live)return;if(free()){if(!th.querySelector('.gate')){th.append(gateBox('Voice Note Mirroring is where you send what is on your heart and I reflect it back, woven with personalized insight from your chart.'));buzz()}return}buzz();mic.classList.add('rec');t0=Date.now();live=document.createElement('div');live.className='bub me rec';live.innerHTML=waveH;th.append(live);tm.textContent='0:00 · let go to send';ti=setInterval(()=>tm.textContent=fmt(Math.round((Date.now()-t0)/1000))+' · let go to send',250)};
-const stop=()=>{if(!live)return;clearInterval(ti);mic.classList.remove('rec');buzz();const sec=Math.max(1,Math.round((Date.now()-t0)/1000));const b=live;live=null;b.classList.remove('rec');
-const meta=document.createElement('div');meta.className='tx';meta.textContent='You · '+fmt(sec)+' · transcribing...';b.append(meta);tm.textContent='Sent';
-setTimeout(()=>{const tx=document.createElement('div');tx.className='tx';tx.style.color='var(--ink)';meta.textContent='You · '+fmt(sec);b.append(tx);typeOut(tx,'"I keep saying yes to things and then feeling drained by Wednesday. I think I am scared people will stop asking me if I say no."',()=>{
-setTimeout(()=>{const h=document.createElement('div');h.className='bub her';h.innerHTML=waveH+'<div class="tx">Toyo · 3:12 · reflection</div><div class="tx" id="rtx"></div>';th.append(h);buzz();
-typeOut(h.querySelector('#rtx'),'Your Sacral is built to respond, so a true yes feels like a lift in your belly. When you feel the drain by Wednesday, that is your body telling you which yeses were never yours.',()=>{
-const m=document.createElement('div');m.className='ml';m.innerHTML='<span></span><button>Save to my mirror lines</button>';m.querySelector('span').textContent='"Your no is how your yes stays sweet."';h.append(m);
-m.querySelector('button').addEventListener('click',ev=>{buzz();ev.target.textContent='Saved to your mirror lines'});tm.textContent='Hold again to reply'})},900)})},900)};
-mic.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(x=>mic.addEventListener(x,stop));
-mic.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!live&&!e.repeat)start(e)});mic.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+{const tm=document.getElementById('tryMic'),th=document.getElementById('tryHint'),tp=document.getElementById('tryPlay');
+const R=window.CTGRecorder?CTGRecorder((blob,secs)=>{tm.classList.remove('rec');tp.src=URL.createObjectURL(blob);tp.style.display='block';th.textContent='That was '+CTGfmt(secs)+'. In your private space, this is where you tap Send.';try{tp.play()}catch(e){}},s=>{th.textContent='Recording '+CTGfmt(s)+' · tap to stop'}):null;
+if(!R||!R.supported){th.textContent='This browser cannot record audio. Try Safari or Chrome on your phone.'}
+tm.addEventListener('click',async()=>{buzz();if(!R||!R.supported)return;if(R.recording){R.stop();return}if(R&&R.recording)return;try{tp.style.display='none';await R.start();tm.classList.add('rec')}catch(e){th.textContent='Please allow the microphone to try it.'}});
+document.getElementById('voiceBegin').addEventListener('click',()=>{buzz();goTab('offer')});}
 
 const outs=[
 ['Substack post','Title: It took a party\n\nThe Sun Goddess hid in her cave, and the whole world went dark. What brought her back was a mirror, a crowd laughing, and someone dancing with total abandon. This week my circle reminded me that we come back to our own light the same way: together, a little silly, and seen.'],
@@ -635,9 +637,13 @@ const OFF=[
 ['Gather and give',[
  ['hdcircle','Human Design Circle','Live chart readings for five to ten friends, about ninety minutes at your place or online.','$33','per person','Plan a circle'],
  ['journal','Shinto Spiral Journal','A 28-day practice with a journal prompt for each day and the card pull included.','$7','','Get the journal'],
- ['gift','Gift card','Give $100 and they receive $111 toward any offering.','$100','gifts $111','Give a gift card']]]];
+ ['gift','Gift card','Give $100 and they receive $111 toward any offering.','$100','gifts $111','Give a gift card']]],
+['Mirror Web · websites by Toyogi',[
+ ['talk-web','Mirror Web Window','Your shop window online, decorated with your colors, your words and your people, and kept running for you.','$11','per month, founding rate','Let\'s talk','star'],
+ ['talk-web','Mirror Web Gathering','A site with members, classes or its own app, so your people have a home to come back to.','$33','per month, founding rate','Let\'s talk'],
+ ['talk-web','Mirror Web Builds','Made just for you: a page from $333, shop sites from $500, a Signature brand from $2,000. Klarna available.','$333+','one-time build','Let\'s talk first']],'Big ideas in small pockets. We can\'t all have dream storefronts downtown, but every one of us can have a dream home online. This app is one of mine, and so is the Juicy Leaf site.']];
 const offs=document.getElementById('offs');
-offs.innerHTML=OFF.map(([g,items])=>`<div class="og"><h3>${g}</h3>${items.map(o=>`<div class="or${o[6]?' '+o[6]:''}"${o[0]==='unity'?' id="off-unity"':''}><span class="nm">${o[1]}</span><span class="pr">${o[3]}${o[4]?`<small>${o[4]}</small>`:''}</span><p>${o[2]}</p><button type="button" data-buy data-k="${o[0]}">${o[5]}</button></div>`).join('')}</div>`).join('');
+offs.innerHTML=OFF.map(([g,items,intro])=>`<div class="og"><h3>${g}</h3>${intro?`<p class="ogi">${intro}</p>`:''}${items.map(o=>`<div class="or${o[6]?' '+o[6]:''}"${o[0]==='unity'?' id="off-unity"':''}><span class="nm">${o[1]}</span><span class="pr">${o[3]}${o[4]?`<small>${o[4]}</small>`:''}</span><p>${o[2]}</p><button type="button" data-buy data-k="${o[0]}">${o[5]}</button></div>`).join('')}</div>`).join('');
 
 {
 const bk=document.getElementById('bk'),fmtEl=document.getElementById('bkFmt'),daysEl=document.getElementById('bkDays'),timesEl=document.getElementById('bkTimes'),go=document.getElementById('bkGo'),done=document.getElementById('bkDone');
@@ -673,14 +679,18 @@ document.getElementById('extSave').addEventListener('click',()=>{buzz();const v=
 }
 const BOOK={'Book a reading':['The Unity Mirror','In-depth reading · about 60 minutes',['Online','In person in Kalamazoo']],'Plan a circle':['Human Design Circle','Group reading for 5 to 10 friends · about 90 minutes',['Online','At your place','In person in Kalamazoo']]};
 const LINKS={
-weekly:'https://buy.stripe.com/bJedR8ap4byL6bmajq4wM07', monthly:'https://buy.stripe.com/14AfZgap49qD9ny4Z64wM08', gift:'https://buy.stripe.com/7sYeVceFk0U72Za2QY4wM09', unity:'/book/?s=unity', unity2:'/book/?s=unity2', hdcircle:'https://buy.stripe.com/fZu14map446jfLW2QY4wM05', journal:'https://buy.stripe.com/eVq8wO0Ou9qDdDOgHO4wM04', ebook:'', phoenix11:'', member7:'',
+weekly:'https://buy.stripe.com/bJedR8ap4byL6bmajq4wM07', monthly:'https://buy.stripe.com/14AfZgap49qD9ny4Z64wM08', gift:'https://buy.stripe.com/7sYeVceFk0U72Za2QY4wM09', unity:'https://buy.stripe.com/fZu8wO0OueKX0R2cry4wM02', unity2:'https://buy.stripe.com/3cI8wOfJobyL7fq8bi4wM06', hdcircle:'https://buy.stripe.com/fZu14map446jfLW2QY4wM05', journal:'https://buy.stripe.com/eVq8wO0Ou9qDdDOgHO4wM04', ebook:'', phoenix11:'', member7:'',
 guide:'https://claritymirror.netlify.app'};
-const ASK={'wait-circle':'Count me in for a Reflection Circle','wait-integration':'Waitlist: The Integration Reading','wait-ikigai':'Waitlist: Ikigai Club'};
+const ASK={'talk-web':'Mirror Web: let\'s talk about my website','wait-circle':'Count me in for a Reflection Circle','wait-integration':'Waitlist: The Integration Reading','wait-ikigai':'Waitlist: Ikigai Club'};
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{buzz();const k=b.dataset.k||'';const u=LINKS[k];
-if(u){location.href=u;return}
-if(ASK[k]&&window.ctgInterest&&window.ctgInterest(k))return;
+if(k==='member7'){window.CTGMember&&CTGMember.join();return}if(u){location.href=u;return}
 const subj=ASK[k]||('I would love '+((b.closest('.or')?.querySelector('.nm')||b.closest('.in')?.querySelector('h3'))?.textContent||'an offering'));
-location.href='mailto:toyo.yogi.1@gmail.com?subject='+encodeURIComponent(subj)}));
+showMail(subj)}));
+window.showMail=showMail;function showMail(subj){let m=document.getElementById('mailSheet');if(!m){m=document.createElement('div');m.id='mailSheet';m.setAttribute('role','dialog');m.style.cssText='position:fixed;inset:0;z-index:50;background:rgba(42,20,36,.55);display:flex;align-items:flex-end;justify-content:center';
+m.innerHTML='<div style="background:#FFF8F5;color:#4A2340;max-width:420px;width:100%;border-radius:24px 24px 0 0;padding:22px 20px 28px;font-family:Karla,sans-serif"><div style="font-family:\'Libre Caslon Display\',serif;font-size:24px" id="mailT"></div><p style="margin:6px 0 14px;font-size:15px">Send me a note at <b>toyo.yogi.1@gmail.com</b> and tell me a little about what you have in mind.</p><a id="mailGo" class="buy" style="display:block;text-align:center;text-decoration:none;background:#4A2340;color:#F7E6DF;box-sizing:border-box">Open my email app</a><button type="button" id="mailCopy" class="buy" style="background:#F0D3D3">Copy the address</button><button type="button" id="mailX" style="margin-top:10px;width:100%;border:0;background:none;color:#4A2340;font-weight:700;min-height:40px">Close</button></div>';
+document.body.append(m);m.addEventListener('click',e=>{if(e.target===m)m.remove()});m.querySelector('#mailX').onclick=()=>m.remove();
+m.querySelector('#mailCopy').onclick=async e=>{try{await navigator.clipboard.writeText('toyo.yogi.1@gmail.com');e.target.textContent='Copied'}catch(err){e.target.textContent='toyo.yogi.1@gmail.com'}}}
+m.querySelector('#mailT').textContent=subj;m.querySelector('#mailGo').href='mailto:toyo.yogi.1@gmail.com?subject='+encodeURIComponent(subj)}
 document.getElementById('shareOff').addEventListener('click',async e=>{buzz();const d={title:'Come.to.Gather Toyogi',text:'Pull a free daily card and see the ways to gather and reflect with toyogi.',url:'https://toyo.cometogather.us/#offerings'};
 try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);e.target.textContent='Link copied'}}catch(err){}setTimeout(()=>e.target.textContent='Share these offerings',1800)});
 const goTab=v=>document.querySelector(`.tabs button[data-v="${v}"]`).click();
@@ -693,7 +703,7 @@ const open=n=>{ob.classList.add('on');step(n||1)};
 let saved=null;try{saved=JSON.parse(localStorage.getItem('ctg-me')||'null')}catch(e){}
 const meB=document.getElementById('me');
 const greet=()=>{if(saved&&saved.name){meB.textContent=saved.name[0].toUpperCase();const g=document.getElementById('greet');g.textContent=g.textContent.split(',')[0]+', '+saved.name}};
-const toOff=location.hash==='#offerings';if(saved){greet()}
+const toOff=location.hash==='#offerings';if(location.hash==='#charts'||/^#m=/.test(location.hash))setTimeout(()=>goTab('chartsView'),0);if(saved){greet()}
 if(toOff){const t=document.querySelector('.tabs button[data-v="offer"]');setTimeout(()=>t&&t.click(),0)}
 meB.addEventListener('click',()=>{open(saved?2:1);if(saved){obName.value=saved.name||'';obDate.value=saved.date||'';obTime.value=saved.time||'';obCity.value=saved.city||''}});
 const obName=document.getElementById('obName'),obDate=document.getElementById('obDate'),obTime=document.getElementById('obTime'),obCity=document.getElementById('obCity'),noT=document.getElementById('obNoTime');
@@ -723,38 +733,11 @@ set(pref||auto);
 b.addEventListener('click',()=>{const t=R.dataset.theme==='dark'?'light':'dark';set(t);try{localStorage.setItem('ctg-look',t)}catch(e){}});
 }
 </script>
+<script src="/vendor/astronomy.browser.min.js"></script>
+<script src="/charts.js"></script>
+<script src="/charts-ui.js"></script>
+<script src="/member.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 
-<dialog id="wl" aria-labelledby="wlT" style="border:0;border-radius:24px;padding:0;max-width:380px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 60px rgba(42,20,36,.35)">
-<form method="dialog" id="wlF" style="padding:22px;display:flex;flex-direction:column;gap:10px;font:16px/1.5 Karla,system-ui,sans-serif">
-<div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)">You'll hear first</div>
-<h3 id="wlT" style="font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:26px;margin:0;line-height:1.1"></h3>
-<p id="wlP" style="margin:0;color:var(--soft);font-size:15px"></p>
-<label style="font-weight:700;font-size:14px">Your name<input id="wlN" autocomplete="name" style="display:block;width:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;min-height:48px;box-sizing:border-box"></label>
-<label style="font-weight:700;font-size:14px">Email<input id="wlE" type="email" required autocomplete="email" style="display:block;width:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;min-height:48px;box-sizing:border-box"></label>
-<label style="font-weight:700;font-size:14px">Anything you'd love me to know? <span style="font-weight:400;color:var(--soft)">(optional)</span><textarea id="wlM" rows="2" style="display:block;width:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;box-sizing:border-box;resize:vertical"></textarea></label>
-<input id="wlW" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px">
-<p id="wlErr" role="alert" style="margin:0;color:var(--rose);font-weight:700;min-height:1em;font-size:14px"></p>
-<div style="display:flex;gap:10px"><button value="cancel" formnovalidate style="flex:1;border-radius:999px;min-height:48px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:700">Not now</button>
-<button id="wlGo" value="default" style="flex:1.4;border-radius:999px;min-height:48px;border:0;background:var(--plum);color:#F7E6DF;font:inherit;font-weight:700">Count me in</button></div>
-</form></dialog>
-<script>
-{
-const WL={'wait-integration':['The Integration Reading','Our deepest reading is gathering itself. Leave your details and you’ll be the first to know when it opens.'],
-'wait-circle':['Reflection Circles','Small circles of up to six, in Kalamazoo and online. Leave your details and you’ll hear when the next circle forms.'],
-'wait-ikigai':['Ikigai Club','A gathering for purpose and connection. Leave your details and you’ll hear when the first one is set.']};
-const d=document.getElementById('wl'),f=document.getElementById('wlF'),$=id=>document.getElementById(id);let topic='';
-window.ctgInterest=k=>{if(!d.showModal)return false;topic=k;const w=WL[k]||[k,''];$('wlT').textContent=w[0];$('wlP').textContent=w[1];$('wlErr').textContent='';$('wlGo').textContent='Count me in';$('wlGo').disabled=false;
-let me={};try{me=JSON.parse(localStorage.getItem('ctg-me')||'{}')}catch(e){}if(me.name&&!$('wlN').value)$('wlN').value=me.name;if(me.email&&!$('wlE').value)$('wlE').value=me.email;d.showModal();return true};
-f.addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value==='cancel')return;e.preventDefault();
-const email=$('wlE').value.trim();if(!/^\S+@\S+\.\S+$/.test(email)){$('wlErr').textContent='Please add your email.';return}
-$('wlGo').disabled=true;$('wlGo').textContent='Saving…';
-try{const r=await fetch('/api/public/interest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topic,topic_name:(WL[topic]||[topic])[0],name:$('wlN').value,email,note:$('wlM').value,website:$('wlW').value})});
-const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went sideways. Please try again.');
-$('wlGo').textContent='You’re on the list';$('wlM').value='';setTimeout(()=>d.close(),1100)}
-catch(x){$('wlErr').textContent=x.message;$('wlGo').disabled=false;$('wlGo').textContent='Count me in'}});
-d.addEventListener('click',e=>{if(e.target===d)d.close()});
-}
-</script>
 </body>
 </html>
