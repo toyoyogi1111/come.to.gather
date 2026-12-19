@@ -641,7 +641,7 @@ const OFF=[
 ['Mirror Web · websites by Toyogi',[
  ['talk-web','Mirror Web Window','Your shop window online, decorated with your colors, your words and your people, and kept running for you.','$11','per month, founding rate','Let\'s talk','star'],
  ['talk-web','Mirror Web Gathering','A site with members, classes or its own app, so your people have a home to come back to.','$33','per month, founding rate','Let\'s talk'],
- ['talk-web','Mirror Web Builds','Made just for you: a page from $333, shop sites from $500, a Signature brand from $2,000. Klarna available.','$333+','one-time build','Let\'s talk first']],'Big ideas in small pockets. We can\'t all have dream storefronts downtown, but every one of us can have a dream home online. This app is one of mine, and so is the Juicy Leaf site.']];
+ ['talk-web','Mirror Web Builds','Made just for you: a page from $333, a site with its own app from $555, a Signature brand at $777 founding (full price $2,000+). Klarna available.','$333+','one-time build','Let\'s talk first']],'Big ideas in small pockets. We can\'t all have dream storefronts downtown, but every one of us can have a dream home online. This app is one of mine, and so is the Juicy Leaf site.']];
 const offs=document.getElementById('offs');
 offs.innerHTML=OFF.map(([g,items,intro])=>`<div class="og"><h3>${g}</h3>${intro?`<p class="ogi">${intro}</p>`:''}${items.map(o=>`<div class="or${o[6]?' '+o[6]:''}"${o[0]==='unity'?' id="off-unity"':''}><span class="nm">${o[1]}</span><span class="pr">${o[3]}${o[4]?`<small>${o[4]}</small>`:''}</span><p>${o[2]}</p><button type="button" data-buy data-k="${o[0]}">${o[5]}</button></div>`).join('')}</div>`).join('');
 
