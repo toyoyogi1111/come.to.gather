@@ -62,7 +62,8 @@
   // ---- UI ----
   const host = $('#chartsView');
   if (!host) return;
-  const birth = () => store.get('ctg-birth');
+  let viewing = null; // a person from Your Circle, when a member taps their charts
+  const birth = () => viewing || store.get('ctg-birth');
   let tab = 'west';
 
   function renderForm(prefill) {
@@ -121,22 +122,24 @@
     catch (e) { host.innerHTML = '<p>Something went wrong drawing your chart.</p>'; return renderForm(b); }
     const hd = r.humanDesign, member = isMember();
     const first = b.name ? esc(b.name.split(' ')[0]) + "'s" : 'Your';
+    const topBtn = viewing ? '<button id="bBack" style="border:0;background:none;color:var(--rose);font-weight:700">Back to mine</button>' : '<button id="bEdit" style="border:0;background:none;color:var(--rose);font-weight:700">Edit</button>';
     let h = `<div class="eyebrow">${first} charts</div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="font-size:28px">${member ? 'Every chart, one place' : 'Your free taste'}</h2><button id="bEdit" style="border:0;background:none;color:var(--rose);font-weight:700">Edit</button></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="font-size:28px">${member ? 'Every chart, one place' : 'Your free taste'}</h2>${topBtn}</div>
 <div style="color:var(--soft);font-size:14px">${esc(b.date)}${b.noTime ? ', time unknown' : ' at ' + esc(b.time)} · ${esc(b.place.label)}</div>
 <div class="big3">${['sun', 'moon', 'rising'].map((k) => `<button type="button" data-k="${k}"><small>${BIG3[k][0]}</small><b>${r.bigThree[k] || '?'}</b></button>`).join('')}</div>
 <div class="sheet" id="b3sheet"><h3>${r.bigThree.sun} Sun</h3><p style="margin:6px 0 0;color:var(--soft)">${BIG3.sun[1]}: ${SIGN_LINE[r.bigThree.sun]}.</p></div>
 ${card('Human Design', `<div style="display:grid;gap:4px;margin-top:6px"><div><b>${hd.type}</b> · ${hd.profile} ${LINE_NAME[hd.profile[0]]}/${LINE_NAME[hd.profile[2]]}</div><div style="color:var(--soft)">${TYPE_LINE[hd.type]}</div><div><b>Strategy:</b> ${hd.strategy}</div><div><b>Authority:</b> ${hd.authority}. <span style="color:var(--soft)">${AUTH_LINE[hd.authority] || ''}</span></div></div>`)}`;
 
     if (!member) {
-      h += `<div class="gate" style="margin-top:0"><b>Unlock every chart</b>Your full bodygraph, birth chart with houses and Lots, Vedic chart with nakshatras and dashas, Gene Keys sequences and your numbers, with more on the way. $7 a month, and Mirror clients have it included.<br><button type="button" id="joinBtn">Become a member</button></div>`;
-      host.innerHTML = h; wire(r); return;
+      h += `<div class="gate" style="margin-top:0"><b>Unlock every chart</b>Your full bodygraph, birth chart with houses and Lots, Vedic chart with nakshatras and dashas, Gene Keys sequences and your numbers, plus Your Circle: save the charts of everyone you love, unlimited Phoenix readings and Musubi for any two of you. $7 a month, and Mirror clients have it included.<br><button type="button" id="joinBtn">Become a member</button> <button type="button" id="haveLink" style="background:none;color:#F7E6DF;text-decoration:underline">I already have a member link</button></div>`;
+      host.innerHTML = h; wire(r); mountCircle(); return;
     }
 
     const tabs = [['west', 'Western'], ['vedic', 'Vedic'], ['hd', 'Human Design'], ['gk', 'Gene Keys'], ['num', 'Numbers']];
     h += `<div class="seg" role="group" aria-label="Choose a chart" style="grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px">${tabs.map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join('')}</div><div id="tabBody" style="display:flex;flex-direction:column;gap:12px"></div>`;
-    host.innerHTML = h; wire(r); showTab(r);
+    host.innerHTML = h; wire(r); showTab(r); mountCircle();
   }
+  const mountCircle = () => { if (window.CTGCircle) window.CTGCircle.mount(host, viewing); };
 
   function showTab(r) {
     const box = $('#tabBody'); if (!box) return;
@@ -168,7 +171,8 @@ ${card('Human Design', `<div style="display:grid;gap:4px;margin-top:6px"><div><b
   }
 
   function wire(r) {
-    $('#bEdit').addEventListener('click', () => renderForm(birth()));
+    const be = $('#bEdit'); if (be) be.addEventListener('click', () => renderForm(birth()));
+    const bb = $('#bBack'); if (bb) bb.addEventListener('click', () => { viewing = null; render(); host.scrollIntoView({ behavior: 'smooth' }); });
     host.querySelectorAll('.big3 button').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.k, s = r.bigThree[k];
       $('#b3sheet').innerHTML = s ? `<h3>${s} ${BIG3[k][0]}</h3><p style="margin:6px 0 0;color:var(--soft)">${BIG3[k][1]}: ${SIGN_LINE[s]}.</p>` : '<h3>Rising</h3><p style="margin:6px 0 0;color:var(--soft)">Add your birth time to see your Rising sign.</p>';
@@ -178,6 +182,8 @@ ${card('Human Design', `<div style="display:grid;gap:4px;margin-top:6px"><div><b
     const hl = $('#haveLink'); if (hl) hl.addEventListener('click', () => window.CTGMember && window.CTGMember.restore());
   }
 
-  window.CTGChartsUI = { render };
+  // Show someone from Your Circle in the full chart view
+  const view = (b) => { viewing = b; tab = 'west'; render(); host.scrollIntoView({ behavior: 'smooth' }); };
+  window.CTGChartsUI = { render, view };
   render();
 })();

@@ -53,6 +53,7 @@ details.resp summary{cursor:pointer;font-weight:700}
       <button role="tab" data-t="hours">Hours</button>
       <button role="tab" data-t="offerings">Offerings</button>
       <button role="tab" data-t="forms">Forms</button>
+      <button role="tab" data-t="members">Members</button>
       <button role="tab" data-t="waitlists">Waitlists</button>
       <button role="tab" data-t="settings">Settings</button>
     </nav>
@@ -91,7 +92,7 @@ function go(t) {
   const [tab, arg] = t.split(':');
   document.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
   history.replaceState(null, '', '#' + t);
-  ({ bookings, clients, client, hours, offerings, forms, waitlists, settings }[tab] || bookings)(arg).catch(e => { view.innerHTML = `<p class="err">${esc(e.message)}</p>`; if (e.status === 401) location.reload(); });
+  ({ bookings, clients, client, hours, offerings, forms, members, waitlists, settings }[tab] || bookings)(arg).catch(e => { view.innerHTML = `<p class="err">${esc(e.message)}</p>`; if (e.status === 401) location.reload(); });
 }
 
 // ── Bookings
@@ -335,6 +336,40 @@ async function waitlists() {
     : '<div class="card muted">No sign-ups yet. They\'ll gather here.</div>');
   view.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => { await navigator.clipboard.writeText(groups[b.dataset.copy].rows.map(x => x.email).join(', ')); toast('Emails copied'); }));
   view.querySelectorAll('[data-rmi]').forEach(b => b.addEventListener('click', async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure?'; return; } await api('/api/studio/interest/' + b.dataset.rmi, { method: 'DELETE' }); waitlists(); }));
+}
+
+// ── Members ($7 a month, plus memberships you give)
+async function members() {
+  const [{ members: M }, me] = await Promise.all([api('/api/studio/members'), api('/api/studio/me')]);
+  const s = me.settings, on = M.filter(x => x.status === 'active');
+  view.innerHTML = `<div class="two"><div class="card">
+    <h3 style="font-size:24px">Members <span class="muted small">· ${on.length} active</span></h3>
+    ${M.length ? M.map(x => `<div class="row" style="border-top:1.5px solid var(--line);padding:8px 0;margin-top:8px"><div class="grow"><b>${esc(x.name || x.email || 'Member')}</b>
+      <span class="muted small">${esc(x.email)} · ${x.kind === 'gift' ? 'gifted' : 'paid'} · ${x.people} in their Circle · ${esc(x.status)}</span>${x.note ? `<div class="small">${esc(x.note)}</div>` : ''}</div>
+      <button class="btn small" data-link="${esc(x.link)}">Copy link</button>${x.kind === 'gift' ? ` <button class="btn small" data-st="${x.id}" data-v="${x.status === 'active' ? 'ended' : 'active'}">${x.status === 'active' ? 'End' : 'Turn on'}</button>` : ''}</div>`).join('')
+      : '<p class="muted">No members yet. They\'ll gather here.</p>'}
+    </div><div class="card">
+    <h3 style="font-size:24px">Give a membership</h3>
+    <p class="muted small">For Mirror clients, trades and friends. They get everything a paying member gets. Send them the link it makes.</p>
+    <label class="f">Name</label><input type="text" id="gm_name">
+    <label class="f">Email (optional)</label><input type="email" id="gm_email">
+    <label class="f">Note to yourself (optional)</label><input type="text" id="gm_note" placeholder="Voice Note Mirroring client">
+    <button class="btn solid" id="gm_go" style="margin-top:12px">Make their member link</button>
+    <h3 style="font-size:24px;margin-top:22px">Stripe links</h3>
+    <label class="f">$7 membership payment link</label><input type="url" id="sl_member" value="${esc(s.member_link || '')}" placeholder="https://buy.stripe.com/…">
+    <label class="f">Customer portal link (where members manage or cancel)</label><input type="url" id="sl_portal" value="${esc(s.member_portal || '')}" placeholder="https://billing.stripe.com/p/login/…">
+    <button class="btn small" id="sl_save" style="margin-top:10px">Save links</button>
+    </div></div>`;
+  view.querySelectorAll('[data-link]').forEach(b => b.addEventListener('click', async () => { await navigator.clipboard.writeText(b.dataset.link); toast('Link copied'); }));
+  view.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', async () => { await api('/api/studio/members/' + b.dataset.st, { method: 'PATCH', body: JSON.stringify({ status: b.dataset.v }) }); members(); }));
+  $('gm_go').addEventListener('click', async () => {
+    try { const r = await api('/api/studio/members', { method: 'POST', body: JSON.stringify({ name: $('gm_name').value, email: $('gm_email').value, note: $('gm_note').value }) });
+      await navigator.clipboard.writeText(r.link).catch(() => {}); toast('Member link copied'); members(); } catch (e) { toast(e.message); }
+  });
+  $('sl_save').addEventListener('click', async () => {
+    try { await api('/api/studio/settings', { method: 'PUT', body: JSON.stringify({ member_link: $('sl_member').value.trim(), member_portal: $('sl_portal').value.trim() }) }); toast('Saved'); }
+    catch (e) { toast(e.message); }
+  });
 }
 
 // ── Settings

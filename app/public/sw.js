@@ -1,5 +1,5 @@
-const C = 'ctg-launch-4';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'rec.js', 'voice.css', 'charts.js', 'charts-ui.js', 'member.js', 'vendor/astronomy.browser.min.js', 'img/shell.svg', 'img/voice.jpg', 'img/unity.jpg', 'img/reflect.jpg', 'img/hdcircle.jpg', 'img/journal.jpg', 'icons/icon-192.png'];
+const C = 'ctg-launch-5';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'rec.js', 'voice.css', 'charts.js', 'charts-ui.js', 'member.js', 'circle.js', 'musubi-library.js', 'vendor/astronomy.browser.min.js', 'img/shell.svg', 'img/voice.jpg', 'img/unity.jpg', 'img/reflect.jpg', 'img/hdcircle.jpg', 'img/journal.jpg', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(C).then((c) => c.addAll(FILES))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== C).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

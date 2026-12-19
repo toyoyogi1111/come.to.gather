@@ -823,6 +823,14 @@ $('sd').addEventListener('change',()=>{$('L3').checked=true;if(state)render();})
 $('nm').value='';$('bm').value='8';$('bd').value='22';$('by').value='1987';$('bh').value='9';$('bmi').value='15';PLACE=CITY_DATA[0];$('city').value=PLACE.n;
 if(A){run(true);for(const id of ['bm','bd','by','bh','bmi'])$(id).value='';PLACE=null;$('city').value='';$('picked').textContent='';}
 else $('err').textContent='The chart calculator could not load. Check your connection and refresh.';
+// A reading opened from Your Circle, or sent as a gift: /phoenix/#p=<details>
+(function(){const h=location.hash.match(/^#p=([A-Za-z0-9_-]{10,2000})$/);if(!h||!A)return;
+try{let s=h[1].replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const o=JSON.parse(decodeURIComponent(escape(atob(s))));
+if(!validTZ(o.tz))return;$('nm').value=String(o.n||'').slice(0,60);$('bm').value=String(o.m);$('by').value=String(o.y);$('bd').value=String(o.d);
+if(o.unk){$('nt').checked=true;$('bh').disabled=$('bmi').disabled=true;}else{$('bh').value=String(o.h);$('bmi').value=String(o.mi);}
+PLACE={n:String(o.city||''),lat:+o.lat,lon:+o.lon,tz:o.tz};$('city').value=PLACE.n;$('picked').textContent='✓ '+PLACE.n;
+if(o.gift){const g=document.createElement('p');g.className='hint';g.style.cssText='font-weight:700;color:var(--era)';g.textContent='A gift from '+String(o.gift).split(' ')[0].slice(0,40)+'. Your reading is ready below.';$('f').insertAdjacentElement('beforebegin',g);}
+history.replaceState(null,'',location.pathname);run(false);}catch(e){console.error(e);}})();
 })();
 </script>
 
