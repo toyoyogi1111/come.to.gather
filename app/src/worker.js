@@ -89,6 +89,7 @@ async function api(req, env, url, ctx) {
   }
 
   if (path.startsWith('/api/public/')) return publicApi(req, env, url, p, path.slice(11), m, ip);
+  if (path.startsWith('/api/member')) return memberApi(req, env, url, p, path.slice(11), m, ip);
 
   if (path.startsWith('/api/studio/')) {
     const sub = path.slice(11);
@@ -641,11 +642,30 @@ async function studioApi(req, env, url, p, sub, m) {
     return json({ ok: true });
   }
 
+  // ── members (paid and gifted)
+  if (sub === '/members' && m === 'GET') {
+    const rows = (await DB.prepare(`SELECT m.id, m.token, m.name, m.email, m.status, m.kind, m.note, m.created_at,
+      (SELECT COUNT(*) FROM circle c WHERE c.member_id=m.id) people FROM members m WHERE m.pid=? AND m.status<>'pending' ORDER BY m.created_at DESC`).bind(pid).all()).results;
+    return json({ members: rows.map(r => ({ ...r, link: `${url.origin}/#m=${r.token}` })) });
+  }
+  if (sub === '/members' && m === 'POST') {
+    const id = uid('mb'), token = randId(24);
+    await DB.prepare("INSERT INTO members (id, pid, token, name, email, status, kind, note) VALUES (?,?,?,?,?,'active','gift',?)")
+      .bind(id, pid, token, clip(body.name, 80), clip(body.email, 200).toLowerCase(), clip(body.note, 300)).run();
+    return json({ id, link: `${url.origin}/#m=${token}` });
+  }
+  if ((r = sub.match(/^\/members\/(mb_[\w-]+)$/)) && m === 'PATCH') {
+    const st = body.status === 'active' ? 'active' : 'ended';
+    await DB.prepare("UPDATE members SET status=?, updated_at=datetime('now') WHERE id=? AND pid=?").bind(st, r[1], pid).run();
+    return json({ ok: true });
+  }
+
   // ── settings + calendar feed
   if (sub === '/settings' && m === 'PUT') {
     const s = { ...p.settings };
     for (const k of ['notice_hours', 'horizon_days', 'slot_step', 'cancel_hours']) if (body[k] !== undefined) s[k] = Math.max(0, Math.min(400, body[k] | 0));
     for (const k of ['location', 'online_note']) if (typeof body[k] === 'string') s[k] = clip(body[k], 300);
+    for (const k of ['member_link', 'member_portal', 'phoenix_link']) if (typeof body[k] === 'string') s[k] = /^https:\/\//.test(body[k].trim()) ? clip(body[k], 300) : '';
     const tz = typeof body.timezone === 'string' && body.timezone ? body.timezone : p.timezone;
     try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); } catch { return bad('Unknown timezone'); }
     await DB.prepare('UPDATE practitioners SET settings=?, timezone=?, name=?, email=? WHERE pid=?').bind(JSON.stringify(s), tz, clip(body.name || p.name, 100), clip(body.email ?? p.email, 200), pid).run();
@@ -688,6 +708,104 @@ async function calendarFeed(env, p) {
   return new Response(ics(p, rows), { headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
+// ───────────────────────── members + Your Circle ─────────────────────────
+// A member is one private token (the link /#m=<token>). Paying through the $7
+// Stripe Payment Link turns it on; cancelling in Stripe turns it off.
+const TOKEN = /^[A-Za-z0-9_-]{16,64}$/;
+const CIRCLE_MAX = 60;
+
+function cleanBirth(b) {
+  if (!b || typeof b !== 'object') return null;
+  const date = String(b.date || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const noTime = !!b.noTime;
+  const time = noTime ? '' : String(b.time || '');
+  if (!noTime && !/^\d{2}:\d{2}$/.test(time)) return null;
+  const pl = b.place || {};
+  const lat = Number(pl.lat), lon = Number(pl.lon), tz = String(pl.tz || '');
+  if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); } catch { return null; }
+  return { name: clip(b.name, 80), date, time, noTime, place: { label: clip(pl.label, 160), lat, lon, tz } };
+}
+
+const memberView = (mb) => ({
+  active: mb.status === 'active', status: mb.status, kind: mb.kind, name: mb.name,
+  email: mb.email ? mb.email.replace(/^(.).*?(@.*)$/, '$1•••$2') : '',
+  birth: J(mb.birth, null),
+});
+const circleView = (r) => ({ id: r.id, name: r.name, relation: r.relation, birth: J(r.birth, null) });
+
+async function memberApi(req, env, url, p, sub, m, ip) {
+  const body = m === 'GET' || m === 'DELETE' ? {} : await req.json().catch(() => ({}));
+
+  // Start joining: make a pending member and hand back the Stripe link with our reference on it.
+  if (sub === '/start' && m === 'POST') {
+    const link = p.settings.member_link || env.MEMBER_LINK || '';
+    if (!link) return bad('Membership opens soon. Please check back.', 503);
+    await env.DB.prepare("DELETE FROM members WHERE pid=? AND status='pending' AND created_at < datetime('now','-3 days')").bind(p.pid).run();
+    const id = uid('mb'), token = randId(24);
+    const birth = cleanBirth(body.birth);
+    await env.DB.prepare('INSERT INTO members (id, pid, token, name, birth) VALUES (?,?,?,?,?)')
+      .bind(id, p.pid, token, clip(body.name || birth?.name, 80), birth ? JSON.stringify(birth) : '').run();
+    const u = new URL(link);
+    u.searchParams.set('client_reference_id', id);
+    const email = clip(body.email, 200).toLowerCase();
+    if (EMAIL.test(email)) u.searchParams.set('prefilled_email', email);
+    return json({ token, pay_url: u.toString() });
+  }
+
+  const tm = sub.match(/^\/([A-Za-z0-9_-]{16,64})(\/.*)?$/);
+  if (!tm || !TOKEN.test(tm[1])) return bad('Not found', 404);
+  const mb = await env.DB.prepare('SELECT * FROM members WHERE pid=? AND token=?').bind(p.pid, tm[1]).first();
+  if (!mb) return json({ active: false, status: 'unknown' });
+  const rest = tm[2] || '';
+
+  if (rest === '' && m === 'GET') return json({ ...memberView(mb), portal: p.settings.member_portal || '' });
+  if (rest === '/birth' && m === 'PUT') {
+    const b = cleanBirth(body);
+    if (!b) return bad('Those birth details did not look complete.');
+    await env.DB.prepare("UPDATE members SET birth=?, name=CASE WHEN name='' THEN ? ELSE name END, updated_at=datetime('now') WHERE id=?").bind(JSON.stringify(b), b.name, mb.id).run();
+    return json({ ok: true });
+  }
+  if (rest === '/name' && m === 'PUT') {
+    await env.DB.prepare("UPDATE members SET name=?, updated_at=datetime('now') WHERE id=?").bind(clip(body.name, 80), mb.id).run();
+    return json({ ok: true });
+  }
+
+  // Everything below is Your Circle, for active members only.
+  if (!rest.startsWith('/circle')) return bad('Not found', 404);
+  if (mb.status !== 'active') return bad('Your Circle is part of the membership.', 402);
+  if (rest === '/circle' && m === 'GET') {
+    const rows = (await env.DB.prepare('SELECT * FROM circle WHERE member_id=? ORDER BY sort, created_at').bind(mb.id).all()).results;
+    return json({ people: rows.map(circleView) });
+  }
+  if (rest === '/circle' && m === 'POST') {
+    const n = await env.DB.prepare('SELECT COUNT(*) n FROM circle WHERE member_id=?').bind(mb.id).first();
+    if (n.n >= CIRCLE_MAX) return bad(`Your Circle holds up to ${CIRCLE_MAX} people.`);
+    const b = cleanBirth(body.birth), name = clip(body.name, 80);
+    if (!name) return bad('Please add their name.');
+    if (!b) return bad('Please add their birth date, city, and a time (or check that you don\'t know it).');
+    const id = uid('cp');
+    await env.DB.prepare('INSERT INTO circle (id, pid, member_id, name, relation, birth, sort) VALUES (?,?,?,?,?,?,?)')
+      .bind(id, p.pid, mb.id, name, clip(body.relation, 40), JSON.stringify(b), n.n).run();
+    return json({ person: { id, name, relation: clip(body.relation, 40), birth: b } });
+  }
+  const cm = rest.match(/^\/circle\/(cp_[\w-]+)$/);
+  if (cm) {
+    const row = await env.DB.prepare('SELECT * FROM circle WHERE id=? AND member_id=?').bind(cm[1], mb.id).first();
+    if (!row) return bad('Not found', 404);
+    if (m === 'DELETE') { await env.DB.prepare('DELETE FROM circle WHERE id=?').bind(row.id).run(); return json({ ok: true }); }
+    if (m === 'PUT') {
+      const b = body.birth ? cleanBirth(body.birth) : J(row.birth, null);
+      if (!b) return bad('Those birth details did not look complete.');
+      await env.DB.prepare('UPDATE circle SET name=?, relation=?, birth=? WHERE id=?')
+        .bind(clip(body.name ?? row.name, 80) || row.name, clip(body.relation ?? row.relation, 40), JSON.stringify(b), row.id).run();
+      return json({ ok: true });
+    }
+  }
+  return bad('Not found', 404);
+}
+
 // ───────────────────────── Stripe ─────────────────────────
 // In Stripe: Developers › Webhooks › add endpoint https://<app>/api/stripe/webhook,
 // event checkout.session.completed (and async_payment_succeeded). Save its signing
@@ -710,6 +828,23 @@ async function stripeWebhook(req, env) {
   const ref = String(obj.client_reference_id || '');
   if (okEvent && /^bk_[\w-]+$/.test(ref)) {
     await env.DB.prepare('UPDATE bookings SET paid=1, paid_ref=? WHERE id=?').bind(String(obj.id || '').slice(0, 100), ref).run();
+  }
+  // $7 membership: the Payment Link carries client_reference_id=mb_…
+  if (evt.type === 'checkout.session.completed' && /^mb_[\w-]+$/.test(ref) && (obj.payment_status === 'paid' || obj.payment_status === 'no_payment_required')) {
+    const d = obj.customer_details || {};
+    await env.DB.prepare(`UPDATE members SET status='active', email=CASE WHEN ?<>'' THEN ? ELSE email END,
+      name=CASE WHEN name='' THEN ? ELSE name END, stripe_customer=?, stripe_subscription=?, updated_at=datetime('now') WHERE id=?`)
+      .bind(clip(d.email, 200).toLowerCase(), clip(d.email, 200).toLowerCase(), clip(d.name, 80), String(obj.customer || ''), String(obj.subscription || ''), ref).run();
+  }
+  // Cancelled, unpaid or back on: follow the subscription.
+  if (evt.type === 'customer.subscription.deleted' || evt.type === 'customer.subscription.updated') {
+    const st = evt.type === 'customer.subscription.deleted' ? 'canceled' : String(obj.status || '');
+    const on = ['active', 'trialing', 'past_due'].includes(st);
+    const off = ['canceled', 'unpaid', 'incomplete_expired'].includes(st);
+    if ((on || off) && obj.id) {
+      await env.DB.prepare(`UPDATE members SET status=?, updated_at=datetime('now') WHERE stripe_subscription=? AND kind='member' AND status<>'pending'`)
+        .bind(on ? 'active' : 'ended', String(obj.id)).run();
+    }
   }
   return json({ received: true });
 }
