@@ -1,7 +1,7 @@
 {
   // come.to.gather practitioner app: toyo.cometogather.us (and later hayley.…)
   // Lives in the toyoyogi Cloudflare account (Toyoyogi LLC).
-  "name": "come-to-gather-app",
+  "name": "green-dew-ac47", // same Worker as the live site, so the domain and secrets carry over
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,

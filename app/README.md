@@ -17,7 +17,7 @@ Lives in the **toyoyogi** Cloudflare account (Toyoyogi LLC), separate from Juicy
 
 ## Cloudflare pieces
 
-- Worker: `come-to-gather-app` (`src/worker.js`, static files in `public/`)
+- Worker: `green-dew-ac47` (the full app deploys over the live static site) (`src/worker.js`, static files in `public/`)
 - D1 database `ctg` (binding `DB`): practitioners, services, hours, clients, bookings, forms, signed responses, notes
 - R2 bucket `ctg-files` (binding `FILES`): drawn signatures and client files. Private, never public.
 - Secret `STUDIO_PASSWORD`: the studio password. Set it in the dashboard (Worker › Settings › Variables and Secrets), never in code.
