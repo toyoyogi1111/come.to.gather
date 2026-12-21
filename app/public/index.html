@@ -640,8 +640,7 @@ const OFF=[
  ['gift','Gift card','Give $100 and they receive $111 toward any offering.','$100','gifts $111','Give a gift card']]],
 ['Mirror Web · websites by Toyogi',[
  ['talk-web','Mirror Web Window','Your shop window online: one beautiful page for your offerings, in your colors and your words. I design it for free, then keep it running for you, with one small update a month included. Twelve month minimum.','$19','per month, design included','Let\'s talk','star'],
- ['talk-web','Mirror Web Gathering','Your own app, with members and classes, so your people have a home to come back to.','$33','per month, founding rate','Let\'s talk'],
- ['talk-web','Mirror Web Builds','Made just for you: a site with its own app from $555, or a Signature brand at $777 founding (full price $2,000+). Klarna available.','$555+','one-time build','Let\'s talk first']],'Big ideas in small pockets. We can\'t all have dream storefronts downtown, but every one of us can have a dream home online. This app is one of mine, and so is the Juicy Leaf site.']];
+ ['talk-web','Mirror Web Custom','A super custom site made just for you, with room for members, classes or your own app. Klarna available.','$333+','one-time build','Let\'s talk first']]],'Big ideas in small pockets. We can\'t all have dream storefronts downtown, but every one of us can have a dream home online. This app is one of mine, and so is the Juicy Leaf site.']];
 const offs=document.getElementById('offs');
 offs.innerHTML=OFF.map(([g,items,intro])=>`<div class="og"><h3>${g}</h3>${intro?`<p class="ogi">${intro}</p>`:''}${items.map(o=>`<div class="or${o[6]?' '+o[6]:''}"${o[0]==='unity'?' id="off-unity"':''}><span class="nm">${o[1]}</span><span class="pr">${o[3]}${o[4]?`<small>${o[4]}</small>`:''}</span><p>${o[2]}</p><button type="button" data-buy data-k="${o[0]}">${o[5]}</button></div>`).join('')}</div>`).join('');
 
