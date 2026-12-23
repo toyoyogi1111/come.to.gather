@@ -70,7 +70,7 @@
     host.innerHTML = `
 <div class="eyebrow">Your charts</div>
 <h2 style="font-size:30px">Every chart, one place</h2>
-<p style="margin:0;color:var(--soft)">Western astrology, Vedic, Human Design, Gene Keys and your numbers, all from one set of birth details. They stay saved on this device.</p>
+<p style="margin:0;color:var(--soft)">Astrology, Human Design and your numbers, all from one set of birth details. They stay saved on this device.</p>
 <div class="prompt on" style="display:flex;flex-direction:column;gap:12px">
 <label class="fld">First name<input id="bName" autocomplete="given-name"></label>
 <label class="fld">Birth date<input type="date" id="bDate"></label>
@@ -131,11 +131,11 @@
 ${card('Human Design', `<div style="display:grid;gap:4px;margin-top:6px"><div><b>${hd.type}</b> · ${hd.profile} ${LINE_NAME[hd.profile[0]]}/${LINE_NAME[hd.profile[2]]}</div><div style="color:var(--soft)">${TYPE_LINE[hd.type]}</div><div><b>Strategy:</b> ${hd.strategy}</div><div><b>Authority:</b> ${hd.authority}. <span style="color:var(--soft)">${AUTH_LINE[hd.authority] || ''}</span></div></div>`)}`;
 
     if (!member) {
-      h += `<div class="gate" style="margin-top:0"><b>Unlock every chart</b>Your full bodygraph, birth chart with houses and Lots, Vedic chart with nakshatras and dashas, Gene Keys sequences and your numbers, plus Your Circle: save the charts of everyone you love, unlimited Phoenix readings and Musubi for any two of you. $7 a month, and Mirror clients have it included.<br><button type="button" id="joinBtn">Become a member</button> <button type="button" id="haveLink" style="background:none;color:#F7E6DF;text-decoration:underline">I already have a member link</button></div>`;
+      h += `<div class="gate" style="margin-top:0"><b>Unlock every chart</b>Your full bodygraph, your birth chart with houses and Lots, and your numbers, plus Your Circle: save the charts of everyone you love, unlimited Phoenix readings and Musubi for any two of you. $7 a month, and Mirror clients have it included.<br><button type="button" id="joinBtn">Become a member</button> <button type="button" id="haveLink" style="background:none;color:#F7E6DF;text-decoration:underline">I already have a member link</button></div>`;
       host.innerHTML = h; wire(r); mountCircle(); return;
     }
 
-    const tabs = [['west', 'Western'], ['vedic', 'Vedic'], ['hd', 'Human Design'], ['gk', 'Gene Keys'], ['num', 'Numbers']];
+    const tabs = [['west', 'Astrology'], ['hd', 'Human Design'], ['num', 'Numbers']]; // Vedic and Gene Keys are resting for a later release
     h += `<div class="seg" role="group" aria-label="Choose a chart" style="grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px">${tabs.map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join('')}</div><div id="tabBody" style="display:flex;flex-direction:column;gap:12px"></div>`;
     host.innerHTML = h; wire(r); showTab(r); mountCircle();
   }
