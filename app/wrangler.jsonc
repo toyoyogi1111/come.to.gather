@@ -14,7 +14,11 @@
     { "binding": "DB", "database_name": "ctg", "database_id": "e141cc88-ba95-48c5-8f9d-7d8c8e375275", "migrations_dir": "migrations" }
   ],
   // R2 file storage (binding FILES, bucket ctg-files) comes back when booking forms go live.
-  "vars": { "DEFAULT_PID": "toyo" },
+  "vars": {
+    "DEFAULT_PID": "toyo",
+    "MEMBER_LINK": "https://buy.stripe.com/9B6cN40OueKX9ny8bi4wM0a",
+    "MEMBER_PORTAL": "https://billing.stripe.com/p/login/14AdR8gNsgT52Zabnu4wM00"
+  },
   "observability": { "enabled": true }
   // Secret (set in the dashboard, never in this file): STUDIO_PASSWORD
 }

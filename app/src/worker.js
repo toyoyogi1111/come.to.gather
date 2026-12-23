@@ -760,7 +760,7 @@ async function memberApi(req, env, url, p, sub, m, ip) {
   if (!mb) return json({ active: false, status: 'unknown' });
   const rest = tm[2] || '';
 
-  if (rest === '' && m === 'GET') return json({ ...memberView(mb), portal: p.settings.member_portal || '' });
+  if (rest === '' && m === 'GET') return json({ ...memberView(mb), portal: p.settings.member_portal || env.MEMBER_PORTAL || '' });
   if (rest === '/birth' && m === 'PUT') {
     const b = cleanBirth(body);
     if (!b) return bad('Those birth details did not look complete.');
@@ -840,7 +840,7 @@ async function stripeWebhook(req, env) {
   if (evt.type === 'customer.subscription.deleted' || evt.type === 'customer.subscription.updated') {
     const st = evt.type === 'customer.subscription.deleted' ? 'canceled' : String(obj.status || '');
     const on = ['active', 'trialing', 'past_due'].includes(st);
-    const off = ['canceled', 'unpaid', 'incomplete_expired'].includes(st);
+    const off = ['canceled', 'unpaid', 'incomplete_expired', 'paused'].includes(st);
     if ((on || off) && obj.id) {
       await env.DB.prepare(`UPDATE members SET status=?, updated_at=datetime('now') WHERE stripe_subscription=? AND kind='member' AND status<>'pending'`)
         .bind(on ? 'active' : 'ended', String(obj.id)).run();
