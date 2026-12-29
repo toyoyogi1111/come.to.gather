@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 .view{flex:1;padding:8px 22px 18px;display:none;flex-direction:column;gap:14px}
 .view.on{display:flex}
 .eyebrow{font-size:12px;font-weight:700;color:var(--rose)}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card)}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line);background:var(--card)}
 .tabs button{border:0;background:none;color:var(--soft);padding:12px 0 18px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:60px}
 .tabs button[aria-selected=true]{color:var(--rose)}
 .note{font-size:13px;color:var(--soft);text-align:center}
@@ -400,7 +400,7 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 .soon{font-size:13px;color:var(--soft);text-align:center}
 .soon button{border:0;background:none;color:var(--rose);font-weight:700;font-size:13px;padding:6px 4px;min-height:32px}
 </style>
-<div class="ofh"><h2>Ways to gather and reflect</h2><p>Simple ways to work with me, from a free mirror to a full reading.</p></div>
+<div class="ofh"><h2>Ways to gather and reflect</h2><p>Simple ways to reflect with me, from a free mirror to a full reading.</p></div>
 <a class="phx" href="/phoenix/"><img src="/phoenix/logo.svg" alt="" width="76" height="76"><div><small>Free · New for 2027</small><b>The Phoenix Mirror</b><span>See where the Sleeping Phoenix era meets your chart.</span></div></a>
 <div id="offs"></div>
 <p class="soon">Coming soon: <button type="button" data-buy data-k="wait-integration">The Integration Reading</button> · <button type="button" data-buy data-k="wait-circle">Reflection Circles</button></p>
