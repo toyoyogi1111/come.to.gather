@@ -40,14 +40,14 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 <style>
 .intro{color:#FBE8D8;text-align:center;max-width:430px;margin-bottom:18px}
 .intro p{margin:6px 0 0;color:#F3D6C4;font-size:15px}
-.app{position:relative;width:100%;max-width:410px;background:var(--bg);border-radius:34px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;min-height:760px}
+.app{position:relative;width:100%;max-width:410px;background:var(--bg);border-radius:34px;overflow:hidden;overflow:clip;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;min-height:760px}
 .top{display:flex;align-items:center;gap:10px;padding:20px 22px 6px}
 .top b{font-weight:400;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:20px}
 .hello{padding:0 22px 2px 58px;font-size:14px;color:var(--soft)}
 .view{flex:1;padding:8px 22px 18px;display:none;flex-direction:column;gap:14px}
 .view.on{display:flex}
 .eyebrow{font-size:12px;font-weight:700;color:var(--rose)}
-.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line);background:var(--card)}
+.tabs{position:sticky;bottom:0;z-index:4;padding-bottom:env(safe-area-inset-bottom);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line);background:var(--card)}
 .tabs button{border:0;background:none;color:var(--soft);padding:12px 0 18px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:60px}
 .tabs button[aria-selected=true]{color:var(--rose)}
 .note{font-size:13px;color:var(--soft);text-align:center}
@@ -720,7 +720,8 @@ document.getElementById('s3h').textContent='Drawing your charts';document.getEle
 setTimeout(()=>{document.getElementById('s3h').textContent='Your charts are ready, '+saved.name;document.getElementById('s3p').textContent='Your design, your sky and your daily card are waiting.';document.getElementById('obDone').style.display='block';buzz()},2400)});
 document.getElementById('obDone').addEventListener('click',()=>{ob.classList.remove('on');greet();goTab('today')});
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{buzz();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));if(false){if(document.getElementById('pSky').classList.contains('on'))drawWheel();else draw();drawn=true}}));
+const HASH={today:'card',chartsView:'charts',voice:'voice',offer:'offerings'};const fromHash=()=>{const k=Object.keys(HASH).find(x=>'#'+HASH[x]===location.hash);if(k)goTab(k)};addEventListener('hashchange',fromHash);if(location.hash==='#voice')setTimeout(fromHash,0);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',ev=>{buzz();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));if(!/^#m=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search+'#'+HASH[b.dataset.v])}catch(err){}}if(ev.isTrusted){const a=document.querySelector('.app').getBoundingClientRect().top;if(a<0)scrollBy({top:a-8,behavior:'instant'})}if(false){if(document.getElementById('pSky').classList.contains('on'))drawWheel();else draw();drawn=true}}));
 }
 </script>
 <script>

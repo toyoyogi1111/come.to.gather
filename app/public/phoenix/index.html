@@ -192,10 +192,14 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px s
   #reading.show>*:nth-child(2){animation-delay:.08s}#reading.show>*:nth-child(3){animation-delay:.16s}
   @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
+.home{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:20;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(35,28,30,.16);font-weight:700;font-size:.95rem;text-decoration:none;margin-bottom:-14px}
+.home:focus-visible{outline:3px solid var(--era);outline-offset:3px}
+@media print{.home{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="home" href="/#offerings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to the Toyogi app</a>
   <header class="hero">
     <div>
       <h1>The Phoenix Mirror</h1>
