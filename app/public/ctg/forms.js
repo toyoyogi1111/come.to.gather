@@ -85,7 +85,7 @@ function signaturePad(box) {
     if (!r.width) return;
     const keep = strokes ? c.toDataURL() : null;
     c.width = r.width * d; c.height = r.height * d; ctx.scale(d, d);
-    ctx.lineWidth = 2.4; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#2A1424';
+    ctx.lineWidth = 2.4; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#341824';
     if (keep) { const i = new Image(); i.onload = () => ctx.drawImage(i, 0, 0, r.width, r.height); i.src = keep; }
   };
   new ResizeObserver(size).observe(c);

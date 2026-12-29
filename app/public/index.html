@@ -10,7 +10,7 @@
 <meta property="og:title" content="Come.to.Gather Toyogi">
 <meta property="og:description" content="A home for your offerings and your people. Pull a free daily card, then gather and reflect with toyogi.">
 <meta property="og:image" content="https://toyo.cometogather.us/img/reflect.jpg">
-<meta name="theme-color" content="#4A2340">
+<meta name="theme-color" content="#3D1B35">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://toyo.cometogather.us/#toyo", "name": "toyo.yogi", "jobTitle": "Host and Mirror Guide", "url": "https://toyo.cometogather.us/", "sameAs": ["https://partyom.substack.com"], "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Kalamazoo", "addressRegion": "MI", "addressCountry": "US"}}}, {"@type": "ProfessionalService", "name": "Come.to.Gather Toyogi", "url": "https://toyo.cometogather.us/", "image": "https://toyo.cometogather.us/img/reflect.jpg", "founder": {"@id": "https://toyo.cometogather.us/#toyo"}, "address": {"@type": "PostalAddress", "addressLocality": "Kalamazoo", "addressRegion": "MI", "addressCountry": "US"}, "areaServed": "Worldwide", "parentOrganization": {"@id": "https://cometogather.us/#org", "name": "Come.to.Gather"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Offerings", "itemListElement": [{"@type": "Offer", "price": "111", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "The Unity Mirror", "description": "A 60 minute reading of your chart, woven with personalized insight. Online or in person in Kalamazoo."}}, {"@type": "Offer", "price": "222", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "The Unity Mirror for Two", "description": "A 90 minute Musubi reading for two that shows what you create together."}}, {"@type": "Offer", "price": "77", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Voice Note Mirroring, Mirror Weekly", "description": "Send voice notes all week; toyo.yogi listens and reflects a few times each week. Founding rate."}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "77", "priceCurrency": "USD", "unitText": "week"}}, {"@type": "Offer", "price": "111", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Voice Note Mirroring, Mirror Monthly", "description": "One voice note from you and one longer reflection from toyo.yogi each month."}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "111", "priceCurrency": "USD", "unitText": "month"}}, {"@type": "Offer", "price": "100", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Gift card", "description": "Give $100 and they receive $111 toward any Toyogi offering."}}]}}]}
 </script>
@@ -26,10 +26,10 @@
    PICTURE: a flipping spiral card; a bodygraph that draws itself
    COLOUR and TYPE: aubergine and blush from the offering graphics, Libre Caslon Display over Karla
    LAYOUT: one phone-sized app, two tabs, centered on a plum field */
-:root{color-scheme:light dark;--field:light-dark(#4A2340,#1F0E1A);--bg:light-dark(#F7E6DF,#2A1424);--card:light-dark(#FFF8F5,#38202F);--ink:light-dark(#4A2340,#F7E6DF);--soft:light-dark(#6A3E5E,#E0C3CC);--line:light-dark(#F0D3D3,#4E2D45);--rose:light-dark(#B8336A,#F0B8C4);--sage:#9CC3DC;--plum:light-dark(#4A2340,#5C3152);--lav:light-dark(#33698A,#9CC3DC);--gold:#D9A441}
+:root{color-scheme:light dark;--field:light-dark(#5A2A3F,#28131C);--bg:light-dark(#FBE8D8,#341824);--card:light-dark(#FFF9F2,#46222F);--ink:light-dark(#5A2A3F,#FBE8D8);--soft:light-dark(#7E4F5C,#E9C8BB);--line:light-dark(#F3D6C4,#5F3444);--rose:light-dark(#B94A3E,#F3B79E);--sage:#F0B49C;--plum:light-dark(#5A2A3F,#74384E);--lav:light-dark(#8C4A6E,#F0B49C);--gold:#EBA466}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--field);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 12px}
+body{margin:0;background:linear-gradient(light-dark(#3D1B35,#1C0C16) 0,light-dark(#8E3560,#4A1C35) 130px,light-dark(#B4506A,#6B2E42) 230px,light-dark(#E08A7E,#4A2230) 480px,light-dark(#F3B98C,#28131C) 900px) no-repeat light-dark(#F3B98C,#28131C);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 12px}
 h1,h2,h3{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -38,8 +38,8 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 <body data-tier="client">
 
 <style>
-.intro{color:#F7E6DF;text-align:center;max-width:430px;margin-bottom:18px}
-.intro p{margin:6px 0 0;color:#F0D3D3;font-size:15px}
+.intro{color:#FBE8D8;text-align:center;max-width:430px;margin-bottom:18px}
+.intro p{margin:6px 0 0;color:#F3D6C4;font-size:15px}
 .app{position:relative;width:100%;max-width:410px;background:var(--bg);border-radius:34px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;min-height:760px}
 .top{display:flex;align-items:center;gap:10px;padding:20px 22px 6px}
 .top b{font-weight:400;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:20px}
@@ -52,17 +52,17 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 .tabs button[aria-selected=true]{color:var(--rose)}
 .note{font-size:13px;color:var(--soft);text-align:center}
 .demo{display:inline-flex;gap:4px;margin-top:14px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
-.demo button{border:0;background:none;color:#F0D8DC;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;min-height:38px}
-.demo button[aria-pressed=true]{background:#F7E6DF;color:#4A2340}
-.tierchip{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--sage);color:#4A2340}
+.demo button{border:0;background:none;color:#F3D6C4;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;min-height:38px}
+.demo button[aria-pressed=true]{background:#FBE8D8;color:#5A2A3F}
+.tierchip{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--sage);color:#5A2A3F}
 body[data-tier=free] .tierchip{background:var(--line);color:var(--soft)}
 body[data-tier=free] .lk{position:relative}
 body[data-tier=free] .lk::after{content:"";position:absolute;top:8px;right:9px;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333698A' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
 body[data-tier=free] .plist .lk .wh{margin-right:18px}
 body[data-tier=free] .mic.lk::after{top:6px;right:6px;width:18px;height:18px}
-.gate{margin-top:12px;background:var(--plum);color:#F7E6DF;border-radius:14px;padding:12px 14px;font-size:14px;animation:rise .4s ease both}
+.gate{margin-top:12px;background:var(--plum);color:#FBE8D8;border-radius:14px;padding:12px 14px;font-size:14px;animation:rise .4s ease both}
 .gate b{display:block;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:18px;margin-bottom:2px}
-.gate button{margin-top:10px;border:0;background:var(--sage);color:#4A2340;font-weight:700;border-radius:999px;padding:8px 14px;min-height:36px;font-size:13px}
+.gate button{margin-top:10px;border:0;background:var(--sage);color:#5A2A3F;font-weight:700;border-radius:999px;padding:8px 14px;min-height:36px;font-size:13px}
 </style>
 <div class="intro">
 <h1 style="font-size:32px">Come. To. Gather.</h1>
@@ -82,7 +82,7 @@ body[data-tier=free] .mic.lk::after{top:6px;right:6px;width:18px;height:18px}
 .deck{width:230px;height:340px;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);border:0;background:none;padding:0}
 .deck.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 30px rgba(74,35,64,.25)}
-.back{background:#2A1424;border:6px solid #5C3152}
+.back{background:#341824;border:6px solid #74384E}
 .back img{width:200px;height:200px;animation:spin 60s linear infinite}
 .back svg{animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -90,7 +90,7 @@ body[data-tier=free] .mic.lk::after{top:6px;right:6px;width:18px;height:18px}
 .front .wk{font-size:12px;font-weight:700;color:var(--rose)}
 .front h2{font-size:28px}
 .front p{margin:0;font-size:15px;color:var(--soft)}
-.front .sun{display:flex;align-items:center;justify-content:center;font-family:'Libre Caslon Display',serif;font-size:18px;color:#4A2340;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F2C66B,var(--gold));box-shadow:0 0 0 8px rgba(217,164,65,.15)}
+.front .sun{display:flex;align-items:center;justify-content:center;font-family:'Libre Caslon Display',serif;font-size:18px;color:#5A2A3F;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#EBA466,var(--gold));box-shadow:0 0 0 8px rgba(217,164,65,.15)}
 .hint{font-size:14px;color:var(--soft);text-align:center;min-height:22px}
 .row{display:flex;gap:10px}
 .btn{flex:1;border-radius:999px;padding:13px 16px;font-weight:700;min-height:48px;border:1.5px solid var(--ink);background:none;color:var(--ink)}
@@ -193,12 +193,12 @@ body[data-tier=free] .mic.lk::after{top:6px;right:6px;width:18px;height:18px}
 .chl button{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);text-align:left;min-height:52px}
 .chl .num{font-weight:700;font-size:13px;background:var(--rose);color:#fff;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.big3 button{background:var(--plum);color:#F7E6DF;border:0;border-radius:16px;padding:10px 6px;text-align:center;min-height:74px}
-.big3 small{display:block;font-size:11px;font-weight:700;color:#F0B8C4}
+.big3 button{background:var(--plum);color:#FBE8D8;border:0;border-radius:16px;padding:10px 6px;text-align:center;min-height:74px}
+.big3 small{display:block;font-size:11px;font-weight:700;color:#F3B79E}
 .big3 b{display:block;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:19px;margin-top:2px}
 .ask{display:flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px}
 .ask input{flex:1;border:0;background:none;font:inherit;color:var(--ink);font-size:16px;min-height:36px;outline:none}
-.ask button{border:0;background:var(--sage);color:#4A2340;font-weight:700;border-radius:999px;padding:8px 14px;min-height:36px}
+.ask button{border:0;background:var(--sage);color:#5A2A3F;font-weight:700;border-radius:999px;padding:8px 14px;min-height:36px}
 .quick{display:flex;flex-wrap:wrap;gap:6px}
 .quick button{border:1px solid var(--line);background:none;color:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:34px}
 .wheel{width:100%;aspect-ratio:1}
@@ -216,14 +216,14 @@ body[data-tier=free] .mic.lk::after{top:6px;right:6px;width:18px;height:18px}
 .av{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Libre Caslon Display',serif;font-size:30px;transition:all .5s}
 .av.you{background:var(--rose);color:#fff}
 .av.fr{border:2px dashed var(--lav);color:var(--lav);background:none}
-.av.fr.in{border:2px solid #33698A;background:#33698A;color:#fff;animation:pop .6s ease both}
+.av.fr.in{border:2px solid #8C4A6E;background:#8C4A6E;color:#fff;animation:pop .6s ease both}
 .knot{width:70px;height:40px}
 .knot path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200}
 .knot.tied path{animation:dr2 1.2s ease forwards}@keyframes dr2{to{stroke-dashoffset:0}}
 .names{display:flex;justify-content:center;gap:92px;font-size:13px;font-weight:700;color:var(--soft);margin-top:-4px}
 .mures{display:none;flex-direction:column;gap:10px}.mures.on{display:flex}
-.ess{background:var(--plum);color:#F7E6DF;border-radius:18px;padding:16px;text-align:center;animation:rise .5s ease both}
-.ess small{display:block;font-size:11px;font-weight:700;color:#F0B8C4;letter-spacing:.04em}
+.ess{background:var(--plum);color:#FBE8D8;border-radius:18px;padding:16px;text-align:center;animation:rise .5s ease both}
+.ess small{display:block;font-size:11px;font-weight:700;color:#F3B79E;letter-spacing:.04em}
 .ess b{display:block;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:22px;line-height:1.2;margin-top:4px}
 .mufig{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;animation:rise .5s .15s ease both}
 .leg{display:grid;gap:4px;font-size:12px;color:var(--soft)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -235,7 +235,7 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 <section class="view" id="chart" aria-label="Your charts">
 <div class="eyebrow">Your charts · sample seeker</div>
 <div class="seg" role="group" aria-label="Choose a chart"><button id="mHD" aria-pressed="true">Human Design</button><button id="mSky" aria-pressed="false">Astrology</button><button id="mMu" aria-pressed="false">Musubi</button></div>
-<div class="gate" style="margin-top:0"><b>The Phoenix Mirror</b>See where the 2027 Sleeping Phoenix era meets your own chart.<br><a href="/phoenix/" style="display:inline-block;margin-top:10px;background:var(--sage);color:#4A2340;font-weight:700;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none">Open the Phoenix Mirror</a></div>
+<div class="gate" style="margin-top:0"><b>The Phoenix Mirror</b>See where the 2027 Sleeping Phoenix era meets your own chart.<br><a href="/phoenix/" style="display:inline-block;margin-top:10px;background:var(--sage);color:#5A2A3F;font-weight:700;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none">Open the Phoenix Mirror</a></div>
 
 <div class="pane on" id="pHD">
 <h2 style="font-size:28px">Generator, 2/4. Here's your design at a glance.</h2>
@@ -263,8 +263,8 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 <div><div class="pair"><div class="av you">T</div><svg class="knot" id="knot" viewBox="0 0 70 40" aria-hidden="true"><path d="M2 20c12 0 16-14 26-14s10 28 14 28 8-28 16-28 8 14 10 14"/></svg><div class="av fr" id="frav">+</div></div><div class="names"><span>Toyo</span><span id="frname">Friend</span></div></div>
 <button class="btn solid" id="invite" style="flex:none">Invite a friend</button>
 <div class="mures" id="mures">
-<div class="ess"><small>ESSENCE</small><b>Two fire hearts building a home that feeds everyone who walks in</b><span style="display:block;margin-top:8px;font-size:13px;color:#F0D8DC">Your Musubi: Sagittarius Sun · Gemini Moon · Cancer Rising</span></div>
-<div class="mufig"><svg id="mubg" viewBox="40 10 220 440" role="img" aria-label="Your two bodygraphs layered together"></svg><div><b style="font-size:15px">Together you light up 8 of 9 centers</b><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">Your Solar Plexus lights up only when you are together. Only the Head stays open, so inspiration can drift in from anywhere.</p><div class="leg"><span><i style="background:var(--rose)"></i>Toyo</span><span><i style="background:#33698A"></i>Josiah</span><span><i style="background:var(--gold)"></i>Both of you</span><span><i style="background:var(--sage)"></i>Only together</span></div></div></div>
+<div class="ess"><small>ESSENCE</small><b>Two fire hearts building a home that feeds everyone who walks in</b><span style="display:block;margin-top:8px;font-size:13px;color:#F3D6C4">Your Musubi: Sagittarius Sun · Gemini Moon · Cancer Rising</span></div>
+<div class="mufig"><svg id="mubg" viewBox="40 10 220 440" role="img" aria-label="Your two bodygraphs layered together"></svg><div><b style="font-size:15px">Together you light up 8 of 9 centers</b><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">Your Solar Plexus lights up only when you are together. Only the Head stays open, so inspiration can drift in from anywhere.</p><div class="leg"><span><i style="background:var(--rose)"></i>Toyo</span><span><i style="background:#8C4A6E"></i>Josiah</span><span><i style="background:var(--gold)"></i>Both of you</span><span><i style="background:var(--sage)"></i>Only together</span></div></div></div>
 <div id="ins" style="display:grid;gap:10px"></div>
 <div class="gate" style="margin-top:0"><b>Go deeper together</b>The Unity Mirror for Two is a full Musubi reading of your bond, written for the two of you.<br><button type="button" id="u42">See the reading</button></div>
 <button class="btn" id="sharemu" style="flex:none">Send Josiah your Musubi</button>
@@ -278,17 +278,17 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 .thread{display:flex;flex-direction:column;gap:12px;min-height:250px}
 .bub{max-width:88%;border-radius:18px;padding:12px 14px;animation:rise .4s ease both}
 .me{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-right-radius:5px}
-.her{align-self:flex-start;background:var(--plum);color:#F7E6DF;border-bottom-left-radius:5px}
+.her{align-self:flex-start;background:var(--plum);color:#FBE8D8;border-bottom-left-radius:5px}
 .wave{display:flex;align-items:center;gap:3px;height:28px}
 .wave span{width:4px;border-radius:2px;background:currentColor;opacity:.6;height:30%}
 .rec .wave span{animation:bar .6s ease-in-out infinite alternate}
 @keyframes bar{to{height:100%}}
 .tx{font-size:14px;margin-top:8px;color:var(--soft)}
-.her .tx{color:#F0D8DC}
-.ml{margin-top:10px;background:#6A3E5E;border-radius:12px;padding:10px 12px;font-style:italic;font-size:14px}
-.ml button{display:block;margin-top:8px;border:0;background:var(--sage);color:#4A2340;font-weight:700;font-style:normal;font-size:13px;border-radius:999px;padding:8px 14px;min-height:36px}
+.her .tx{color:#F3D6C4}
+.ml{margin-top:10px;background:#7E4F5C;border-radius:12px;padding:10px 12px;font-style:italic;font-size:14px}
+.ml button{display:block;margin-top:8px;border:0;background:var(--sage);color:#5A2A3F;font-weight:700;font-style:normal;font-size:13px;border-radius:999px;padding:8px 14px;min-height:36px}
 .mic{align-self:center;width:84px;height:84px;border-radius:50%;border:0;background:var(--sage);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
-.mic.rec{background:#B8336A;transform:scale(1.12);box-shadow:0 0 0 12px rgba(156,195,220,.3)}
+.mic.rec{background:#B94A3E;transform:scale(1.12);box-shadow:0 0 0 12px rgba(156,195,220,.3)}
 .timer{text-align:center;font-size:14px;color:var(--soft);min-height:22px}
 </style>
 <section class="view" id="voice" aria-label="Voice note">
@@ -298,7 +298,7 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 <div class="prompt on" style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center">
 <div class="eyebrow">Try it</div>
 <div style="font-size:15px">Say a few words and hear how easy it feels. Nothing is sent or saved.</div>
-<button class="mic" id="tryMic" aria-label="Start a practice recording"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A2340" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<button class="mic" id="tryMic" aria-label="Start a practice recording"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5A2A3F" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
 <div class="timer" id="tryHint">Tap to start, tap again to stop</div>
 <audio id="tryPlay" controls style="width:100%;display:none"></audio>
 </div>
@@ -334,13 +334,13 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 </section>
 
 <style>
-.hero{border-radius:20px;overflow:hidden;background:var(--plum);color:#F7E6DF}
+.hero{border-radius:20px;overflow:hidden;background:var(--plum);color:#FBE8D8}
 .hero img{display:block;width:100%;height:auto}
 .hero .in{padding:16px}
-.hero h3{font-size:26px}.hero p{margin:6px 0 0;font-size:15px;color:#F0D8DC}
-.price{display:flex;align-items:baseline;gap:6px;margin-top:10px}.price b{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:30px}.price span{font-size:14px;color:#F0D8DC}
-.found{margin-top:8px;font-size:13px;background:#6A3E5E;border-radius:10px;padding:8px 10px;color:#F0B8C4}
-.buy{margin-top:12px;width:100%;border:0;background:var(--sage);color:#4A2340;font-weight:700;border-radius:999px;padding:12px;min-height:46px}
+.hero h3{font-size:26px}.hero p{margin:6px 0 0;font-size:15px;color:#F3D6C4}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:10px}.price b{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:30px}.price span{font-size:14px;color:#F3D6C4}
+.found{margin-top:8px;font-size:13px;background:#7E4F5C;border-radius:10px;padding:8px 10px;color:#F3B79E}
+.buy{margin-top:12px;width:100%;border:0;background:var(--sage);color:#5A2A3F;font-weight:700;border-radius:999px;padding:12px;min-height:46px}
 .offs{display:grid;gap:12px}
 .off{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .off img{display:block;width:100%;height:auto}
@@ -350,7 +350,7 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 .off .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .off .pr{font-weight:700;white-space:nowrap}
 .off .row2 button{border:0;background:var(--plum);color:#fff;font-weight:700;border-radius:999px;padding:9px 16px;min-height:40px;font-size:14px}
-.off.free{background:var(--plum);border-color:var(--plum);color:#F7E6DF}.off.free small{color:#F0B8C4}.off.free p{color:#F0D8DC}.off.free .row2 button{background:var(--sage);color:#4A2340}
+.off.free{background:var(--plum);border-color:var(--plum);color:#FBE8D8}.off.free small{color:#F3B79E}.off.free p{color:#F3D6C4}.off.free .row2 button{background:var(--sage);color:#5A2A3F}
 </style>
 <style>
 .bk{position:absolute;inset:0;z-index:6;background:var(--bg);display:none;flex-direction:column;padding:20px 22px 24px;gap:14px;overflow-y:auto}
@@ -380,11 +380,11 @@ body[data-tier=free] .ins.lk p{filter:blur(4px);user-select:none}
 <section class="view" id="offer" aria-label="Offerings">
 <style>
 .ofh h2{font-size:32px}.ofh p{margin:6px 0 0;color:var(--soft);font-size:15px}
-.phx{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:var(--plum);color:#F7E6DF;border-radius:22px;padding:16px;text-decoration:none;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.phx{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:var(--plum);color:#FBE8D8;border-radius:22px;padding:16px;text-decoration:none;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
 .phx img{width:76px;height:76px}
 .phx small{font-size:12px;font-weight:700;color:var(--gold)}
 .phx b{display:block;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:23px;line-height:1.1;margin-top:2px}
-.phx span{display:block;font-size:14px;color:#F0D8DC;margin-top:4px}
+.phx span{display:block;font-size:14px;color:#F3D6C4;margin-top:4px}
 .og{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 16px}
 .og h3{font-size:13px;font-family:Karla,sans-serif;font-weight:700;color:var(--rose);padding:12px 0 2px;letter-spacing:.01em}
 .or{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
@@ -477,7 +477,7 @@ const omikuji=[
 const MOON=[[0.0339,'New Moon','Plant a quiet intention and rest in the dark, rich soil.','What seed do you want to plant this cycle?'],[0.216,'Waxing Crescent','Tend your little sprout with small, steady actions.','What one small step feeds your intention?'],[0.284,'First Quarter','A choice point. Take action and move through any resistance.','What decision is ready to be made?'],[0.466,'Waxing Gibbous','Refine and adjust. You\'re almost at the bloom.','What needs a little polishing?'],[0.534,'Full Moon','Everything is lit up. Celebrate, and release what\'s ready to go.','What has come to light for you?'],[0.716,'Waning Gibbous','Share what you\'ve learned and let gratitude flow.','Who could use what you\'ve learned?'],[0.784,'Last Quarter','Let go of what\'s finished. Clear the shelves.','What are you ready to release?'],[0.966,'Waning Crescent','Rest and surrender before the new cycle begins.','How can you rest more deeply this week?'],[1.01,'New Moon','Plant a quiet intention and rest in the dark, rich soil.','What seed do you want to plant this cycle?']];
 const moonToday=()=>{const p=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1+1)%1;const m=MOON.find(x=>p<x[0]);const lit=Math.round((1-Math.cos(2*Math.PI*p))/2*100);
 const r=20,c=22,k=Math.cos(2*Math.PI*p),rx=Math.abs(k)*r;const d=p<0.5?`M${c},${c-r} A${r},${r} 0 0 1 ${c},${c+r} A${rx},${r} 0 0 ${k>0?0:1} ${c},${c-r}`:`M${c},${c-r} A${r},${r} 0 0 0 ${c},${c+r} A${rx},${r} 0 0 ${k>0?1:0} ${c},${c-r}`;
-return ['Moon · '+lit+'% lit',m[1],m[2],m[3],`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#4A2340"/><path d="${d}" fill="#FBEFEA"/></svg>`]};
+return ['Moon · '+lit+'% lit',m[1],m[2],m[3],`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#5A2A3F"/><path d="${d}" fill="#FFF9F2"/></svg>`]};
 const SIGNS=[['Aries','♈︎','Feelings move fast today. Let your spark lead, then pause before you push.','What are you excited to start?'],['Taurus','♉︎','Slow down and savor. Comfort, good food and steady hands restore you.','What would feel truly nourishing today?'],['Gemini','♊︎','Curiosity is high. Talk it out, write it down and follow the interesting thread.','What question keeps tugging at you?'],['Cancer','♋︎','Tender and homey. Tend your nest and the people inside it.','Who or what needs your care today?'],['Leo','♌︎','Your heart wants to shine. Create, play and let yourself be seen.','Where can you let more joy show?'],['Virgo','♍︎','A lovely day to tidy, tend and refine. Small care makes a big difference.','What one small thing would make life smoother?'],['Libra','♎︎','Seek beauty and balance. Connection feels sweet today.','Where would a little more harmony help?'],['Scorpio','♏︎','Feelings run deep. Honor what is true, even the quiet parts.','What is ready to be felt fully?'],['Sagittarius','♐︎','Restless in a good way. Wander, learn and laugh.','What adventure is calling, big or small?'],['Capricorn','♑︎','Steady and grounded. Build something that lasts.','What would your future self thank you for?'],['Aquarius','♒︎','Fresh ideas and friendly connection. Do it your own way.','Where can you be a little more you?'],['Pisces','♓︎','Dreamy and intuitive. Rest, create and trust what you sense.','What is your intuition whispering?']];
 const skyToday=()=>{const d=(Date.now()/864e5+2440587.5)-2451545,r=x=>x*Math.PI/180,n=x=>((x%360)+360)%360;const L=218.316+13.176396*d,M=134.963+13.064993*d,D=297.85+12.190749*d,Ms=357.529+0.98560028*d;
 const moon=n(L+6.289*Math.sin(r(M))+1.274*Math.sin(r(2*D-M))+0.658*Math.sin(r(2*D))-0.186*Math.sin(r(Ms))-0.059*Math.sin(r(2*D-2*M))-0.057*Math.sin(r(2*D-Ms-M))+0.053*Math.sin(r(2*D+M)));
@@ -501,15 +501,15 @@ if(free()&&pulls>=1){hint.textContent='Today\'s card is yours to sit with. A fre
 document.getElementById('save').addEventListener('click',async e=>{buzz();const t=document.getElementById('cname').textContent+': '+document.getElementById('ptext').textContent+'\n(pulled at toyo.cometogather.us)';try{await navigator.clipboard.writeText(t);e.target.textContent='Copied for your journal'}catch(err){e.target.textContent='Select the prompt to copy'}setTimeout(()=>e.target.textContent='Copy my prompt',1800)});
 
 const C={
-head:{n:'Head',p:'150,20 122,64 178,64',d:false,c:'#F0D8DC',gt:null,t:'Completely open, with no gates at all. Your mind is a wide open sky. Inspiration pours in from the people and places around you, and it never settles into one fixed way of wondering. That makes you wonderfully curious, and it also means a lot of pressure to figure things out comes from outside you. Ask yourself, is this question mine? When it is not, you can enjoy it and let it pass. Your gift is knowing which questions are truly worth your time.'},
-ajna:{n:'Ajna',p:'122,80 178,80 150,122',d:false,c:'#F0D8DC',gt:{n:47,name:'Realization'},t:'Open, with one gate lit: Gate 47, Realization. Your thinking is flexible, and you can see many sides and change your mind. Through Gate 47, your mind quietly sorts through past experiences until a sudden "aha" arrives and everything makes sense. You cannot force it. Give the confusion time, and the realization comes on its own.'},
-throat:{n:'Throat',p:'126,142 174,142 174,186 126,186',d:true,c:'#33698A',t:'Your voice and how you make things happen. Defined here, you have a steady way of speaking that people come to know you by.'},
-g:{n:'G',p:'150,204 180,234 150,264 120,234',d:true,c:'#D9A441',t:'Identity, love and direction. Defined here, you carry a steady sense of who you are, and others find their way around you.'},
-heart:{n:'Heart',p:'194,244 226,256 200,276',d:false,c:'#F0D8DC',gt:null,t:'Completely open, with no gates at all. There is nothing here for you to prove, promise or earn. You feel other people\'s willpower strongly, so you may get swept into making big promises or trying to show your worth. Notice when you are pushing to prove yourself, and let it rest. Your gift is seeing clearly who is truly strong and who is only pushing. Your worth was never up for negotiation.'},
-sacral:{n:'Sacral',p:'126,302 174,302 174,346 126,346',d:true,c:'#B8336A',t:'Life force and response. Defined here, you have renewable energy for what lights you up, and your gut knows yes and no.'},
-spleen:{n:'Spleen',p:'50,300 50,358 98,329',d:false,c:'#F0D8DC',gt:{n:57,name:'Intuitive Clarity'},t:'Open, with one gate lit: Gate 57, Intuitive Clarity. You feel how others are doing, and you can take on their moods and worries. Through Gate 57, there is one steady thread of intuition that is always yours: a quiet inner voice, often heard as a sound or a sense of rightness in the moment. When you hear it, trust it. Everything else, notice and let go.'},
-sp:{n:'Solar Plexus',p:'250,300 250,358 202,329',d:true,c:'#9CC3DC',t:'Emotions that move in waves. Defined here, clarity comes with time. Sleep on the big decisions.'},
-root:{n:'Root',p:'126,394 174,394 174,438 126,438',d:true,c:'#33698A',t:'Pressure and drive. Defined here, you have a steady fuel for getting things moving, in your own rhythm.'}};
+head:{n:'Head',p:'150,20 122,64 178,64',d:false,c:'#F3D6C4',gt:null,t:'Completely open, with no gates at all. Your mind is a wide open sky. Inspiration pours in from the people and places around you, and it never settles into one fixed way of wondering. That makes you wonderfully curious, and it also means a lot of pressure to figure things out comes from outside you. Ask yourself, is this question mine? When it is not, you can enjoy it and let it pass. Your gift is knowing which questions are truly worth your time.'},
+ajna:{n:'Ajna',p:'122,80 178,80 150,122',d:false,c:'#F3D6C4',gt:{n:47,name:'Realization'},t:'Open, with one gate lit: Gate 47, Realization. Your thinking is flexible, and you can see many sides and change your mind. Through Gate 47, your mind quietly sorts through past experiences until a sudden "aha" arrives and everything makes sense. You cannot force it. Give the confusion time, and the realization comes on its own.'},
+throat:{n:'Throat',p:'126,142 174,142 174,186 126,186',d:true,c:'#8C4A6E',t:'Your voice and how you make things happen. Defined here, you have a steady way of speaking that people come to know you by.'},
+g:{n:'G',p:'150,204 180,234 150,264 120,234',d:true,c:'#EBA466',t:'Identity, love and direction. Defined here, you carry a steady sense of who you are, and others find their way around you.'},
+heart:{n:'Heart',p:'194,244 226,256 200,276',d:false,c:'#F3D6C4',gt:null,t:'Completely open, with no gates at all. There is nothing here for you to prove, promise or earn. You feel other people\'s willpower strongly, so you may get swept into making big promises or trying to show your worth. Notice when you are pushing to prove yourself, and let it rest. Your gift is seeing clearly who is truly strong and who is only pushing. Your worth was never up for negotiation.'},
+sacral:{n:'Sacral',p:'126,302 174,302 174,346 126,346',d:true,c:'#B94A3E',t:'Life force and response. Defined here, you have renewable energy for what lights you up, and your gut knows yes and no.'},
+spleen:{n:'Spleen',p:'50,300 50,358 98,329',d:false,c:'#F3D6C4',gt:{n:57,name:'Intuitive Clarity'},t:'Open, with one gate lit: Gate 57, Intuitive Clarity. You feel how others are doing, and you can take on their moods and worries. Through Gate 57, there is one steady thread of intuition that is always yours: a quiet inner voice, often heard as a sound or a sense of rightness in the moment. When you hear it, trust it. Everything else, notice and let go.'},
+sp:{n:'Solar Plexus',p:'250,300 250,358 202,329',d:true,c:'#F0B49C',t:'Emotions that move in waves. Defined here, clarity comes with time. Sleep on the big decisions.'},
+root:{n:'Root',p:'126,394 174,394 174,438 126,438',d:true,c:'#8C4A6E',t:'Pressure and drive. Defined here, you have a steady fuel for getting things moving, in your own rhythm.'}};
 const chs=[[150,64,150,80,0],[150,122,150,142,0],[150,186,150,204,1],[150,264,150,302,0],[150,346,150,394,1],[132,182,82,312,0],[168,182,220,312,0],[98,329,126,324,0],[202,329,174,324,0],[74,350,132,400,0],[226,350,168,400,1],[176,238,196,252,0],[198,248,170,178,0],[214,270,226,308,0],[96,316,126,248,0]];
 const sky=[[132,182,82,312],[176,238,196,252]];
 const svg=document.getElementById('bg');let drawn=false;
@@ -521,10 +521,10 @@ HANG.forEach((c,i)=>{s+=`<line class="ch" stroke-dasharray="4 4" x1="${c[0]}" y1
 sky.forEach(c=>{s+=`<line class="sky" x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}"/>`});
 Object.entries(C).forEach(([k,v],i)=>{s+=`<polygon class="ctr" tabindex="0" role="button" aria-label="${v.n} center" data-k="${k}" points="${v.p}" fill="${v.d?v.c:'var(--bg)'}" stroke="${v.d?v.c:'var(--soft)'}" style="opacity:0;animation:pop .5s ${0.8+0.09*i}s ease forwards"/>`});
 svg.innerHTML='<style>@keyframes dr{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}.ctr{transform-box:fill-box;transform-origin:center}</style>'+s;
-svg.querySelectorAll('.ctr').forEach(el=>{const go=()=>{const v=C[el.dataset.k];buzz();const sh=document.getElementById('sheet');sh.innerHTML='';const t=document.createElement('h3');t.textContent=v.n;const g=document.createElement('span');g.className='tag';g.textContent=v.d?'Defined':(v.gt?'Open · Gate '+v.gt.n+' '+v.gt.name:'Completely open');g.style.background=v.d?v.c:'var(--line)';g.style.color=v.d&&v.c!=='#9CC3DC'&&v.c!=='#D9A441'?'#fff':'#4A2340';const p=document.createElement('p');p.style.margin='4px 0 0';p.style.color='var(--soft)';p.textContent=v.t;sh.append(t,g,p)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+svg.querySelectorAll('.ctr').forEach(el=>{const go=()=>{const v=C[el.dataset.k];buzz();const sh=document.getElementById('sheet');sh.innerHTML='';const t=document.createElement('h3');t.textContent=v.n;const g=document.createElement('span');g.className='tag';g.textContent=v.d?'Defined':(v.gt?'Open · Gate '+v.gt.n+' '+v.gt.name:'Completely open');g.style.background=v.d?v.c:'var(--line)';g.style.color=v.d&&v.c!=='#F0B49C'&&v.c!=='#EBA466'?'#fff':'#5A2A3F';const p=document.createElement('p');p.style.margin='4px 0 0';p.style.color='var(--soft)';p.textContent=v.t;sh.append(t,g,p)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 };
 
-const showSheet=(id,title,tag,tagbg,body)=>{const sh=document.getElementById(id);sh.innerHTML='';const t=document.createElement('h3');t.textContent=title;sh.append(t);if(tag){const g=document.createElement('span');g.className='tag';g.textContent=tag;g.style.background=tagbg;g.style.color='#4A2340';sh.append(g)}const p=document.createElement('p');p.style.margin='6px 0 0';p.style.color='var(--soft)';p.textContent=body;sh.append(p);sh.animate&&sh.animate([{opacity:.3},{opacity:1}],{duration:300})};
+const showSheet=(id,title,tag,tagbg,body)=>{const sh=document.getElementById(id);sh.innerHTML='';const t=document.createElement('h3');t.textContent=title;sh.append(t);if(tag){const g=document.createElement('span');g.className='tag';g.textContent=tag;g.style.background=tagbg;g.style.color='#5A2A3F';sh.append(g)}const p=document.createElement('p');p.style.margin='6px 0 0';p.style.color='var(--soft)';p.textContent=body;sh.append(p);sh.animate&&sh.animate([{opacity:.3},{opacity:1}],{duration:300})};
 const tiles=[
 ['Type','Generator','You are a builder of life force. When you spend your days on what lights you up, your energy renews itself overnight.'],
 ['Strategy','Wait to respond','Let life bring something to you first, then listen for your gut. An "uh-huh" is a yes. An "uhn-uh" is a no. Your body knows before your mind does.'],
@@ -540,7 +540,7 @@ const chans=[['1-8','Inspiration','Throat to G','Your way of being is the exampl
 ['19-49','Synthesis','Root to Solar Plexus','You feel what people need, especially around home, food and belonging. Your care holds a group together.']];
 const cl=document.getElementById('chl');
 chans.forEach(x=>{const b=document.createElement('button');b.className='lk';b.innerHTML='<span class="num"></span><span><b style="display:block"></b><small style="color:var(--soft)"></small></span>';b.querySelector('.num').textContent=x[0];b.querySelector('b').textContent='Channel of '+x[1];b.querySelector('small').textContent=x[2];
-b.addEventListener('click',()=>{buzz();if(free()){showSheet('sheet','Channel of '+x[1],x[0],'#F0B8C4','Connects your '+x[2].replace(' to ',' and ')+'.');document.getElementById('sheet').append(gateBox('Every channel in your chart comes with its meaning when you are a client.'))}else showSheet('sheet','Channel of '+x[1],x[0],'#F0B8C4',x[3]);document.getElementById('sheet').scrollIntoView({behavior:'smooth',block:'center'})});cl.append(b)});
+b.addEventListener('click',()=>{buzz();if(free()){showSheet('sheet','Channel of '+x[1],x[0],'#F3B79E','Connects your '+x[2].replace(' to ',' and ')+'.');document.getElementById('sheet').append(gateBox('Every channel in your chart comes with its meaning when you are a client.'))}else showSheet('sheet','Channel of '+x[1],x[0],'#F3B79E',x[3]);document.getElementById('sheet').scrollIntoView({behavior:'smooth',block:'center'})});cl.append(b)});
 
 const SG=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const SGL=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g=>g+'︎');
@@ -574,7 +574,7 @@ w+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--lav)" stroke-wid
 w+=`<text x="160" y="154" text-anchor="middle" font-family="'Libre Caslon Display',serif" font-size="15" fill="var(--ink)">Leo</text><text x="160" y="172" text-anchor="middle" font-size="10" fill="var(--soft)">rising</text>`;
 wh.innerHTML=w;wh.querySelectorAll('.pl').forEach(el=>{const go=()=>pick2(el.dataset.k);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})};
 const pick2=k=>{const p=P.find(x=>x[0]===k);if(!p)return;buzz();wh.querySelectorAll('.pl').forEach(e=>e.classList.toggle('hi',e.dataset.k===k));pl.querySelectorAll('button').forEach(e=>e.classList.toggle('hi',e.dataset.k===k));
-const ttl='Your '+p[1]+(k==='asc'||k==='mc'?'':' is in '+SG[Math.floor(p[3]/30)]),tg=fmtP(p)+' · '+ord(p[4])+' house';if(free()&&!BIG.includes(k)){showSheet('ssheet',ttl,tg,'#F0B8C4',p[5]);document.getElementById('ssheet').append(gateBox('The full rundown for every placement opens when you are a client. Your Sun, Moon and Rising are always free.'))}else showSheet('ssheet',ttl,tg,'#F0B8C4',p[5]+' '+p[6])};const BIG=['sun','moon','asc'];
+const ttl='Your '+p[1]+(k==='asc'||k==='mc'?'':' is in '+SG[Math.floor(p[3]/30)]),tg=fmtP(p)+' · '+ord(p[4])+' house';if(free()&&!BIG.includes(k)){showSheet('ssheet',ttl,tg,'#F3B79E',p[5]);document.getElementById('ssheet').append(gateBox('The full rundown for every placement opens when you are a client. Your Sun, Moon and Rising are always free.'))}else showSheet('ssheet',ttl,tg,'#F3B79E',p[5]+' '+p[6])};const BIG=['sun','moon','asc'];
 P.forEach(p=>{const b=document.createElement('button');b.dataset.k=p[0];if(!['sun','moon','asc'].includes(p[0]))b.className='lk';b.innerHTML='<span class="gl"></span><span></span><span class="wh"></span>';b.querySelector('.gl').textContent=p[2].length>1?p[2]:p[2]+'︎';b.children[1].textContent=p[1]+' in '+SG[Math.floor(p[3]/30)];b.querySelector('.wh').textContent=Math.floor(p[3]%30)+'° · '+ord(p[4])+' house';b.addEventListener('click',()=>{pick2(p[0]);document.getElementById('ssheet').scrollIntoView({behavior:'smooth',block:'center'})});pl.append(b)});
 const b3=document.getElementById('big3');[['sun','Sun'],['moon','Moon'],['asc','Rising']].forEach(([k,l])=>{const p=P.find(x=>x[0]===k);const b=document.createElement('button');b.innerHTML='<small></small><b></b>';b.querySelector('small').textContent=l;b.querySelector('b').textContent=SG[Math.floor(p[3]/30)];b.addEventListener('click',()=>pick2(k));b3.append(b)});
 const qk=document.getElementById('quick');['Mars','Venus','Moon','Saturn','North Node'].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent='My '+n;b.addEventListener('click',()=>pick2(P.find(x=>x[1]===n)[0]));qk.append(b)});
@@ -586,7 +586,7 @@ let wheelDrawn=false;
 
 const MU={me:['throat','g','sacral','heart','spleen','root'],fr:['ajna','g','throat','spleen','root'],tog:['sp']};
 const drawMu=()=>{let s2='';chs.forEach(c=>{s2+=`<line x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>`});
-Object.entries(C).forEach(([k,v],i)=>{const a=MU.me.includes(k),b=MU.fr.includes(k);const t=MU.tog.includes(k);const f=a&&b?'var(--gold)':a?'var(--rose)':b?'#33698A':t?'var(--sage)':'var(--bg)';s2+=`<polygon points="${v.p}" fill="${f}" stroke="${a||b||t?f:'var(--soft)'}" stroke-width="2.5" style="transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s ${.1*i}s ease forwards"/>`});
+Object.entries(C).forEach(([k,v],i)=>{const a=MU.me.includes(k),b=MU.fr.includes(k);const t=MU.tog.includes(k);const f=a&&b?'var(--gold)':a?'var(--rose)':b?'#8C4A6E':t?'var(--sage)':'var(--bg)';s2+=`<polygon points="${v.p}" fill="${f}" stroke="${a||b||t?f:'var(--soft)'}" stroke-width="2.5" style="transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s ${.1*i}s ease forwards"/>`});
 document.getElementById('mubg').innerHTML=s2};
 const INS=[
 ['Your fire Moons','Your Moon is in Aries and his is in Leo, and his Leo Moon also trines your Aries Rising. You both feel things warm and fast. He feels at home with the way you light up a room.',0],
@@ -661,7 +661,7 @@ b.setAttribute('aria-label',d.toLocaleDateString('en-US',{weekday:'long',month:'
 b.addEventListener('click',()=>{buzz();daysEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick.day=d;pick.time=null;chip(timesEl,OPEN[d.getDay()],'time');ready()});daysEl.append(b)}
 ready();bk.classList.add('on');bk.scrollTop=0};
 go.addEventListener('click',()=>{buzz();const when=pick.day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});go.style.display='none';
-done.innerHTML='<div class="bksum"><div style="font-size:12px;font-weight:700;color:#F2B5C6">REQUEST SENT</div><div style="font-family:\'Libre Caslon Display\',serif;font-size:22px;margin-top:4px"></div><div style="font-size:14px;color:#E4DCEC;margin-top:4px"></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button type="button" class="buy" style="margin-top:0;flex:1">Google</button><button type="button" class="buy" style="margin-top:0;flex:1">Apple</button><button type="button" class="buy" style="margin-top:0;flex:1">Outlook</button></div></div>';
+done.innerHTML='<div class="bksum"><div style="font-size:12px;font-weight:700;color:#F3B79E">REQUEST SENT</div><div style="font-family:\'Libre Caslon Display\',serif;font-size:22px;margin-top:4px"></div><div style="font-size:14px;color:#E4DCEC;margin-top:4px"></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button type="button" class="buy" style="margin-top:0;flex:1">Google</button><button type="button" class="buy" style="margin-top:0;flex:1">Apple</button><button type="button" class="buy" style="margin-top:0;flex:1">Outlook</button></div></div>';
 const sm=done.querySelector('.bksum');sm.children[1].textContent=pick.name+', '+when+' at '+pick.time;sm.children[2].textContent=pick.fmt==='In person in Kalamazoo'?'Toyo will confirm and send the meeting spot by email.':'Toyo will confirm, and your video link arrives by email with the calendar invite.';
 sm.querySelectorAll('button').forEach(x=>x.addEventListener('click',e=>{buzz();e.target.textContent='Added'}))});
 document.getElementById('bkClose').addEventListener('click',()=>{buzz();bk.classList.remove('on')});
@@ -672,7 +672,7 @@ window.__openBk=openBk;
 const cals=[['Google Calendar',true],['Apple iCloud Calendar',false],['Outlook Calendar',false]];
 const cl=document.getElementById('calList');
 cals.forEach(c=>{const b=document.createElement('button');b.type='button';b.style.justifyContent='space-between';b.innerHTML='<span><b style="display:block"></b><small style="color:var(--soft)"></small></span><span class="num"></span>';
-const set=on=>{b.querySelector('b').textContent=c[0];b.querySelector('small').textContent=on?'Busy times sync both ways':'Not connected';const n=b.querySelector('.num');n.textContent=on?'Connected':'Connect';n.style.background=on?'var(--sage)':'var(--plum)';n.style.color=on?'#4A2340':'#fff'};
+const set=on=>{b.querySelector('b').textContent=c[0];b.querySelector('small').textContent=on?'Busy times sync both ways':'Not connected';const n=b.querySelector('.num');n.textContent=on?'Connected':'Connect';n.style.background=on?'var(--sage)':'var(--plum)';n.style.color=on?'#5A2A3F':'#fff'};
 set(c[1]);b.addEventListener('click',()=>{buzz();c[1]=!c[1];set(c[1])});cl.append(b)});
 const ext=['None, use Come.to.Gather','Calendly','Acuity','Cal.com','TidyCal','Square Appointments','Jane App','Google booking page'];
 const el=document.getElementById('extList'),box=document.getElementById('extBox');
@@ -689,7 +689,7 @@ if(k==='member7'){window.CTGMember&&CTGMember.join();return}if(u){location.href=
 const subj=ASK[k]||('I would love '+((b.closest('.or')?.querySelector('.nm')||b.closest('.in')?.querySelector('h3'))?.textContent||'an offering'));
 showMail(subj)}));
 window.showMail=showMail;function showMail(subj){let m=document.getElementById('mailSheet');if(!m){m=document.createElement('div');m.id='mailSheet';m.setAttribute('role','dialog');m.style.cssText='position:fixed;inset:0;z-index:50;background:rgba(42,20,36,.55);display:flex;align-items:flex-end;justify-content:center';
-m.innerHTML='<div style="background:#FFF8F5;color:#4A2340;max-width:420px;width:100%;border-radius:24px 24px 0 0;padding:22px 20px 28px;font-family:Karla,sans-serif"><div style="font-family:\'Libre Caslon Display\',serif;font-size:24px" id="mailT"></div><p style="margin:6px 0 14px;font-size:15px">Send me a note at <b>toyo.yogi.1@gmail.com</b> and tell me a little about what you have in mind.</p><a id="mailGo" class="buy" style="display:block;text-align:center;text-decoration:none;background:#4A2340;color:#F7E6DF;box-sizing:border-box">Open my email app</a><button type="button" id="mailCopy" class="buy" style="background:#F0D3D3">Copy the address</button><button type="button" id="mailX" style="margin-top:10px;width:100%;border:0;background:none;color:#4A2340;font-weight:700;min-height:40px">Close</button></div>';
+m.innerHTML='<div style="background:#FFF9F2;color:#5A2A3F;max-width:420px;width:100%;border-radius:24px 24px 0 0;padding:22px 20px 28px;font-family:Karla,sans-serif"><div style="font-family:\'Libre Caslon Display\',serif;font-size:24px" id="mailT"></div><p style="margin:6px 0 14px;font-size:15px">Send me a note at <b>toyo.yogi.1@gmail.com</b> and tell me a little about what you have in mind.</p><a id="mailGo" class="buy" style="display:block;text-align:center;text-decoration:none;background:#5A2A3F;color:#FBE8D8;box-sizing:border-box">Open my email app</a><button type="button" id="mailCopy" class="buy" style="background:#F3D6C4">Copy the address</button><button type="button" id="mailX" style="margin-top:10px;width:100%;border:0;background:none;color:#5A2A3F;font-weight:700;min-height:40px">Close</button></div>';
 document.body.append(m);m.addEventListener('click',e=>{if(e.target===m)m.remove()});m.querySelector('#mailX').onclick=()=>m.remove();
 m.querySelector('#mailCopy').onclick=async e=>{try{await navigator.clipboard.writeText('toyo.yogi.1@gmail.com');e.target.textContent='Copied'}catch(err){e.target.textContent='toyo.yogi.1@gmail.com'}}}
 m.querySelector('#mailT').textContent=subj;m.querySelector('#mailGo').href='mailto:toyo.yogi.1@gmail.com?subject='+encodeURIComponent(subj)}
@@ -730,7 +730,7 @@ const SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 const MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 let pref=null;try{pref=localStorage.getItem('ctg-look')}catch(e){}
 const hr=new Date().getHours();const auto=(hr>=19||hr<7)?'dark':'light';
-const set=t=>{R.dataset.theme=t;b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Switch to day look':'Switch to night look');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1F0E1A':'#4A2340'};
+const set=t=>{R.dataset.theme=t;b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Switch to day look':'Switch to night look');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1C0C16':'#3D1B35'};
 set(pref||auto);
 b.addEventListener('click',()=>{const t=R.dataset.theme==='dark'?'light':'dark';set(t);try{localStorage.setItem('ctg-look',t)}catch(e){}});
 }

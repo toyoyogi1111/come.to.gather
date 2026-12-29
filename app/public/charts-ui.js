@@ -47,14 +47,14 @@
     Head: '150,20 122,64 178,64', Ajna: '122,80 178,80 150,122', Throat: '126,142 174,142 174,186 126,186', G: '150,204 180,234 150,264 120,234',
     Heart: '194,244 226,256 200,276', Sacral: '126,302 174,302 174,346 126,346', Spleen: '50,300 50,358 98,329', 'Solar Plexus': '250,300 250,358 202,329', Root: '126,394 174,394 174,438 126,438',
   };
-  const FILL = { Head: '#D9A441', Ajna: '#9CC3DC', Throat: '#33698A', G: '#D9A441', Heart: '#B8336A', Sacral: '#B8336A', Spleen: '#33698A', 'Solar Plexus': '#9CC3DC', Root: '#33698A' };
+  const FILL = { Head: '#EBA466', Ajna: '#F0B49C', Throat: '#8C4A6E', G: '#EBA466', Heart: '#B94A3E', Sacral: '#B94A3E', Spleen: '#8C4A6E', 'Solar Plexus': '#F0B49C', Root: '#8C4A6E' };
   const mid = (pts) => { const p = pts.split(' ').map((x) => x.split(',').map(Number)); return [p.reduce((a, v) => a + v[0], 0) / p.length, p.reduce((a, v) => a + v[1], 0) / p.length]; };
   function bodygraph(hd) {
     let s = '<svg viewBox="40 10 220 440" role="img" aria-label="Your bodygraph" style="width:100%;max-width:260px;display:block;margin:0 auto">';
     const pairs = new Set();
     C.CHANNELS.forEach(([a, b]) => pairs.add([C.GATE_CENTER[a], C.GATE_CENTER[b]].sort().join('|')));
     const def = new Set(hd.channels.map((c) => { const [a, b] = c.split('-').map(Number); return [C.GATE_CENTER[a], C.GATE_CENTER[b]].sort().join('|'); }));
-    pairs.forEach((k) => { const [a, b] = k.split('|'); const [x1, y1] = mid(SHAPES[a]); const [x2, y2] = mid(SHAPES[b]); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${def.has(k) ? '#B8336A' : 'var(--line)'}" stroke-width="${def.has(k) ? 5 : 3}" stroke-linecap="round"/>`; });
+    pairs.forEach((k) => { const [a, b] = k.split('|'); const [x1, y1] = mid(SHAPES[a]); const [x2, y2] = mid(SHAPES[b]); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${def.has(k) ? '#B94A3E' : 'var(--line)'}" stroke-width="${def.has(k) ? 5 : 3}" stroke-linecap="round"/>`; });
     Object.entries(SHAPES).forEach(([c, p]) => { const on = hd.definedCenters.includes(c); s += `<polygon points="${p}" fill="${on ? FILL[c] : 'var(--card)'}" stroke="var(--ink)" stroke-width="1.5"><title>${c}: ${on ? 'defined' : 'open'}</title></polygon>`; });
     return s + '</svg>';
   }
@@ -131,7 +131,7 @@
 ${card('Human Design', `<div style="display:grid;gap:4px;margin-top:6px"><div><b>${hd.type}</b> · ${hd.profile} ${LINE_NAME[hd.profile[0]]}/${LINE_NAME[hd.profile[2]]}</div><div style="color:var(--soft)">${TYPE_LINE[hd.type]}</div><div><b>Strategy:</b> ${hd.strategy}</div><div><b>Authority:</b> ${hd.authority}. <span style="color:var(--soft)">${AUTH_LINE[hd.authority] || ''}</span></div></div>`)}`;
 
     if (!member) {
-      h += `<div class="gate" style="margin-top:0"><b>Unlock every chart</b>Your full bodygraph, your birth chart with houses and Lots, and your numbers, plus Your Circle: save the charts of everyone you love, unlimited Phoenix readings and Musubi for any two of you. $7 a month, and Mirror clients have it included.<br><button type="button" id="joinBtn">Become a member</button> <button type="button" id="haveLink" style="background:none;color:#F7E6DF;text-decoration:underline">I already have a member link</button></div>`;
+      h += `<div class="gate" style="margin-top:0"><b>Unlock every chart</b>Your full bodygraph, your birth chart with houses and Lots, and your numbers, plus Your Circle: save the charts of everyone you love, unlimited Phoenix readings and Musubi for any two of you. $7 a month, and Mirror clients have it included.<br><button type="button" id="joinBtn">Become a member</button> <button type="button" id="haveLink" style="background:none;color:#FBE8D8;text-decoration:underline">I already have a member link</button></div>`;
       host.innerHTML = h; wire(r); mountCircle(); return;
     }
 

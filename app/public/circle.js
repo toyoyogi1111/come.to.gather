@@ -124,9 +124,9 @@
 <div style="font-size:14px">${list.map((x) => `Channel of ${esc(x.name)} (${x.key})${x.who ? ', carried by ' + (x.who === 'a' ? na : nb) : ''}`).join('<br>')}</div></div>`;
     };
     return `
-<div style="background:var(--plum);color:#F7E6DF;border-radius:18px;padding:16px"><small style="font-size:11px;font-weight:700;letter-spacing:.08em">ESSENCE</small>
+<div style="background:var(--plum);color:#FBE8D8;border-radius:18px;padding:16px"><small style="font-size:11px;font-weight:700;letter-spacing:.08em">ESSENCE</small>
 <b style="display:block;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:22px;line-height:1.2;margin-top:4px">${esc(r.essence)}</b>
-<span style="display:block;margin-top:8px;font-size:13px;color:#F0D8DC">${na} and ${nb} · Musubi ${r.sun} Sun · ${r.moon} Moon${r.rising ? ' · ' + r.rising + ' Rising' : ''}</span></div>
+<span style="display:block;margin-top:8px;font-size:13px;color:#F3D6C4">${na} and ${nb} · Musubi ${r.sun} Sun · ${r.moon} Moon${r.rising ? ' · ' + r.rising + ' Rising' : ''}</span></div>
 <p style="margin:0;color:var(--soft);font-size:14px">${L.intro}</p>
 <div class="sheet"><h3>What you build together</h3><p style="margin:6px 0 0;color:var(--soft)">${L.sun[r.sun]}</p></div>
 <div class="sheet"><h3>What nourishes your bond</h3><p style="margin:6px 0 0;color:var(--soft)">${L.moon[r.moon]}</p></div>
