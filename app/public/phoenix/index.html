@@ -8,40 +8,38 @@
 <meta name="description" content="Lay the 2027 Sleeping Phoenix era over your own birth chart. A free reflection tool by toyo.yogi for Party OM.">
 <meta property="og:title" content="The Phoenix Mirror">
 <meta property="og:description" content="See where the 2027 Sleeping Phoenix era meets your own chart. Free, private, and made with love by toyo.yogi.">
-<meta name="theme-color" content="#ECE2CF">
+<meta name="theme-color" content="#3D1B35">
 <link rel="canonical" href="https://toyo.cometogather.us/phoenix/">
 <link rel="icon" type="image/svg+xml" href="/phoenix/logo.svg">
 <link rel="apple-touch-icon" href="/phoenix/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<script>{let t=null;try{t=localStorage.getItem('ctg-look')}catch(e){}const h=new Date().getHours();document.documentElement.dataset.theme=t||(h>=19||h<7?'dark':'light')}</script>
 <style>
 /* The Phoenix Mirror. A dawn reading table in the Phoenix fire palette: cream, ember, rose ash, ash plum. */
 :root{
-  --bg:#ECE2CF; --surface:#F6EFE2; --ink:#231C1E; --muted:#5E5048; --line:#D6C7AE;
-  --personality:#231C1E; --design:#7E2E3A; --era:#C9452F; --era-ink:#A3321F; --era-soft:#F2D6C8;
-  --sky:#4F6E8C; --sky-ink:#3B5872; --sky-soft:#DDE3E4; --rose:#B98A7A; --rose-soft:#E9D9CC;
-  --center-def:#3B2F33; --center-def-ink:#F6EFE2; --base:#E0D2BA;
-  --display:"Marcellus", Georgia, serif;
+  --bg:#FBE8D8; --surface:#FFF9F2; --ink:#5A2A3F; --muted:#7E4F5C; --line:#F3D6C4;
+  --personality:#3D1B35; --design:#8C4A6E; --era:#CF4A32; --era-ink:#A3321F; --era-soft:#F9D8C8;
+  --sky:#4F6E8C; --sky-ink:#3B5872; --sky-soft:#E3E5EA; --rose:#C98478; --rose-soft:#F6DDD2;
+  --center-def:#5A2A3F; --center-def-ink:#FFF9F2; --base:#EFD3C4;
+  --page:linear-gradient(#3D1B35 0,#8E3560 160px,#B4506A 300px,#E08A7E 620px,#F3B98C 1080px) no-repeat #F3B98C;
+  --display:"Libre Caslon Display", Georgia, serif;
   --body:"Karla", "Segoe UI", system-ui, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme=light]){
-  --bg:#16120F; --surface:#201A16; --ink:#EFE6D6; --muted:#BBAA94; --line:#3A3029;
-  --personality:#EFE6D6; --design:#D07A86; --era:#E2614A; --era-ink:#F08A72; --era-soft:#3E1E17;
-  --sky:#8FB0CC; --sky-ink:#A9C3DA; --sky-soft:#1C2A35; --rose:#C99F8F; --rose-soft:#33241F;
-  --center-def:#CBBBA2; --center-def-ink:#16120F; --base:#2E2620; color-scheme:dark}}
 :root[data-theme=dark]{
-  --bg:#16120F; --surface:#201A16; --ink:#EFE6D6; --muted:#BBAA94; --line:#3A3029;
-  --personality:#EFE6D6; --design:#D07A86; --era:#E2614A; --era-ink:#F08A72; --era-soft:#3E1E17;
-  --sky:#8FB0CC; --sky-ink:#A9C3DA; --sky-soft:#1C2A35; --rose:#C99F8F; --rose-soft:#33241F;
-  --center-def:#CBBBA2; --center-def-ink:#16120F; --base:#2E2620; color-scheme:dark}
+  --bg:#341824; --surface:#46222F; --ink:#FBE8D8; --muted:#E9C8BB; --line:#5F3444;
+  --personality:#FBE8D8; --design:#DDA0C2; --era:#F0714F; --era-ink:#F6B79E; --era-soft:#6A2E33;
+  --sky:#9DBAD6; --sky-ink:#B9CFE4; --sky-soft:#3A3A50; --rose:#D9A091; --rose-soft:#5A3040;
+  --center-def:#E8C9B8; --center-def-ink:#341824; --base:#5F3444;
+  --page:linear-gradient(#1C0C16 0,#4A1C35 160px,#6B2E42 300px,#4A2230 620px,#28131C 1080px) no-repeat #28131C; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
   padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
 ::selection{background:var(--era-soft);color:var(--ink)}
 .wrap{max-width:1100px;margin:0 auto;display:grid;gap:32px}
@@ -53,7 +51,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--era)}
 a:hover{color:var(--era-ink)}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:clamp(28px,5vw,56px);
+.hero{position:relative;overflow:hidden;border-radius:34px;padding:clamp(28px,5vw,56px);
   background:radial-gradient(70% 90% at 88% 40%,var(--era-soft) 0%,transparent 60%),var(--surface);
   border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:end}
 .hero .mark{display:block;width:clamp(64px,9vw,88px);height:auto;margin:0 0 14px}
@@ -185,21 +183,24 @@ details.more summary{font-family:var(--display);font-size:1.2rem;color:var(--ink
 .btn2{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:700}
 .btn2.solid{background:var(--ink);color:var(--bg)}
 .btn2:hover{background:var(--center-def);border-color:var(--center-def);color:var(--center-def-ink)}
-footer{color:var(--muted);font-size:.88rem;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:20px}
+footer{color:var(--ink);font-size:.88rem;display:grid;gap:8px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-top:20px}
 @media (prefers-reduced-motion:no-preference){
   svg .lit{transition:opacity .4s var(--ease)}
   #reading.show .card,#reading.show .next,#reading.show .more{animation:up .7s var(--ease) both}
   #reading.show>*:nth-child(2){animation-delay:.08s}#reading.show>*:nth-child(3){animation-delay:.16s}
   @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
-.home{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:20;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(35,28,30,.16);font-weight:700;font-size:.95rem;text-decoration:none;margin-bottom:-14px}
+.home{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(35,28,30,.16);font-weight:700;font-size:.95rem;text-decoration:none;margin-bottom:-14px}
+.bar{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:20;display:flex;justify-content:space-between;align-items:center;margin-bottom:-14px}
+.bar .home{position:static;margin:0}
+#dn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(35,28,30,.16)}
 .home:focus-visible{outline:3px solid var(--era);outline-offset:3px}
-@media print{.home{display:none}}
+@media print{.bar{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="home" href="/#offerings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to the Toyogi app</a>
+  <div class="bar"><a class="home" href="/#offerings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to the Toyogi app</a><button type="button" id="dn" aria-label="Switch to night look"></button></div>
   <header class="hero">
     <div>
       <h1>The Phoenix Mirror</h1>
@@ -838,4 +839,10 @@ history.replaceState(null,'',location.pathname);run(false);}catch(e){console.err
 })();
 </script>
 
+<script>
+{const R=document.documentElement,b=document.getElementById('dn'),w='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">';
+const SUN=w+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON=w+'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const icon=()=>{const d=R.dataset.theme==='dark';b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Switch to day look':'Switch to night look');document.querySelector('meta[name=theme-color]').content=d?'#1C0C16':'#3D1B35'};icon();
+b.addEventListener('click',()=>{const t=R.dataset.theme==='dark'?'light':'dark';R.dataset.theme=t;try{localStorage.setItem('ctg-look',t)}catch(e){}icon()});}
+</script>
 </body></html>
