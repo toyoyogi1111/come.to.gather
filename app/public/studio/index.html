@@ -329,7 +329,7 @@ async function waitlists() {
   const groups = {};
   I.forEach(x => (groups[x.topic] ||= { name: x.topic_name || x.topic, rows: [] }).rows.push(x));
   const keys = Object.keys(groups);
-  view.innerHTML = `<p class="muted small" style="margin-top:0">People who tapped "Count me in" or "Join the waitlist" in your app.</p>` + (keys.length ? keys.map(k => `
+  view.innerHTML = `<p class="muted small" style="margin-top:0">People who tapped "Count me in" or "Join the waitlist" in your app, and everyone who signs up on cometogather.us.</p>` + (keys.length ? keys.map(k => `
     <div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:24px">${esc(groups[k].name)} <span class="muted small">· ${groups[k].rows.length}</span></h3>
       <button class="btn small" data-copy="${esc(k)}">Copy emails</button></div>
       ${groups[k].rows.map(x => `<div class="row" style="border-top:1.5px solid var(--line);padding:8px 0;margin-top:8px"><div class="grow"><b>${esc(x.name || x.email)}</b> <span class="muted small">${esc(x.email)} · ${esc(fmtT(x.created_at.replace(' ', 'T') + 'Z', { month: 'short', day: 'numeric' }))}</span>${x.note ? `<div class="small">“${esc(x.note)}”</div>` : ''}</div><button class="x" style="font-size:14px" data-rmi="${x.id}">Remove</button></div>`).join('')}</div>`).join('')

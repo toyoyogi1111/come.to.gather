@@ -16,6 +16,7 @@ const randId = (n = 18) => b64url(crypto.getRandomValues(new Uint8Array(n)));
 const uid = p => `${p}_${randId(12)}`;
 const J = (s, d) => { try { return JSON.parse(s); } catch { return d; } };
 const clip = (v, n = 4000) => String(v ?? '').slice(0, n).trim();
+const HOME_ORIGINS = ['https://cometogather.us', 'https://www.cometogather.us', 'https://come-to-gather.pages.dev'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default {
@@ -88,6 +89,17 @@ async function api(req, env, url, ctx) {
     return calendarFeed(env, p);
   }
 
+  // Sign-ups from the cometogather.us homepage arrive from another address, so allow just those pages.
+  if (path === '/api/public/interest' && HOME_ORIGINS.includes(req.headers.get('origin'))) {
+    const cors = { 'access-control-allow-origin': req.headers.get('origin'), 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', vary: 'Origin' };
+    if (m === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    let res;
+    try { res = await publicApi(req, env, url, p, '/interest', m, ip); }
+    catch (e) { console.error(e && e.stack || e); res = bad('Something went sideways on our end. Please try again.', 500); }
+    const out = new Response(res.body, res);
+    for (const k in cors) out.headers.set(k, cors[k]);
+    return out;
+  }
   if (path.startsWith('/api/public/')) return publicApi(req, env, url, p, path.slice(11), m, ip);
   if (path.startsWith('/api/member')) return memberApi(req, env, url, p, path.slice(11), m, ip);
 
@@ -172,7 +184,10 @@ async function publicApi(req, env, url, p, sub, m, ip) {
     const topic = clip(body.topic, 60).replace(/[^\w-]/g, '');
     if (!topic) return bad('Missing topic');
     await env.DB.prepare(`INSERT INTO interest (id, pid, topic, topic_name, name, email, note) VALUES (?,?,?,?,?,?,?)
-      ON CONFLICT (pid, topic, email) DO UPDATE SET name=CASE WHEN excluded.name<>'' THEN excluded.name ELSE interest.name END, note=CASE WHEN excluded.note<>'' THEN excluded.note ELSE interest.note END`)
+      ON CONFLICT (pid, topic, email) DO UPDATE SET name=CASE WHEN excluded.name<>'' THEN excluded.name ELSE interest.name END, note=CASE
+        WHEN excluded.note='' OR instr(interest.note, excluded.note)>0 THEN interest.note
+        WHEN interest.note='' THEN excluded.note
+        ELSE substr(interest.note || ' / ' || excluded.note, 1, 4000) END`)
       .bind(uid('in'), p.pid, topic, clip(body.topic_name, 120), clip(body.name, 120), email, clip(body.note, 1000)).run();
     return json({ ok: true });
   }

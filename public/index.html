@@ -107,7 +107,7 @@ textarea{min-height:90px;resize:vertical}
 .ask h3{font-size:26px;margin-bottom:6px}
 .ask p{color:var(--soft);margin:0 0 16px}
 .ask form{display:grid;gap:12px}
-@media(min-width:760px){.ask form{grid-template-columns:1.4fr 1fr auto;align-items:center}}
+@media(min-width:760px){.ask form{grid-template-columns:1fr 1fr;align-items:center}}
 .ask input{background:var(--blush);color:var(--ink);border-color:var(--line)}
 .ask input::placeholder{color:#5E5A7C}
 .ask-thanks{display:none}
@@ -134,7 +134,7 @@ textarea{min-height:90px;resize:vertical}
 #counter .tool{background:var(--card)}
 footer{padding:44px 0 56px;text-align:center;color:var(--soft);font-size:15px}
 footer .tag{font-family:'Libre Caslon Display',serif;font-size:22px;color:var(--ink);margin-bottom:8px}
-.soon{display:inline-block;margin-left:0;padding:2px 8px;border-radius:999px;font-size:11px;font-style:normal;font-weight:700;letter-spacing:.02em;vertical-align:middle;background:#E6D8DC;color:#34315C}.who .later{opacity:.75}.sky{background:linear-gradient(180deg,#1D1B38 0%,#34315C 40%,#6C4A78 74%,#B8697C 100%)}.sky nav,.sky .hero h1,.sky .hero .sub{color:#FFF3EA}.sky .hero h1 span{color:#F7B795}.sky .hero p{color:#F0DFE2}.sky .hero p[style]{color:#FFF3EA!important}.sky .btn{background:#FBE3D3;color:#1D1B38}.sky .btn.ghost{background:transparent;color:#FBF4E4;border-color:#FBF4E4}.sky .pill{background:#ffffff1f;border-color:#ffffff40;color:#FBF4E4}.more{display:none}@media(max-width:639px){.tools{gap:0}.tool,#counter .tool{background:none;border-radius:0;padding:12px 0;gap:12px;border-top:1px solid #34315c22}.tool .ic{width:34px;height:34px;border-radius:10px}.tool b{font-size:16px;line-height:1.35}.tool span{display:block;font-size:14.5px;line-height:1.45}.tools:not(.open) .extra{display:none}.more{display:block;width:100%;margin-top:14px}}</style>
+.soon{display:inline-block;margin-left:0;padding:2px 8px;border-radius:999px;font-size:11px;font-style:normal;font-weight:700;letter-spacing:.02em;vertical-align:middle;background:#E6D8DC;color:#34315C}.who .later{opacity:.75}.sky{background:linear-gradient(180deg,#1D1B38 0%,#34315C 40%,#6C4A78 74%,#B8697C 100%)}.sky nav,.sky .hero h1,.sky .hero .sub{color:#FFF3EA}.sky .hero h1 span{color:#F7B795}.sky .hero p{color:#F0DFE2}.sky .hero p[style]{color:#FFF3EA!important}.sky .btn{background:#FBE3D3;color:#1D1B38}.sky .btn.ghost{background:transparent;color:#FBF4E4;border-color:#FBF4E4}.sky .pill{background:#ffffff1f;border-color:#ffffff40;color:#FBF4E4}.form-err{margin:0!important;color:inherit!important;font-weight:700;grid-column:1/-1}.form-err a{color:inherit}.more{display:none}@media(max-width:639px){.tools{gap:0}.tool,#counter .tool{background:none;border-radius:0;padding:12px 0;gap:12px;border-top:1px solid #34315c22}.tool .ic{width:34px;height:34px;border-radius:10px}.tool b{font-size:16px;line-height:1.35}.tool span{display:block;font-size:14.5px;line-height:1.45}.tools:not(.open) .extra{display:none}.more{display:block;width:100%;margin-top:14px}}</style>
 </head>
 <body>
 <div class="sky"><div class="wrap">
@@ -217,9 +217,12 @@ footer .tag{font-family:'Libre Caslon Display',serif;font-size:22px;color:var(--
 <form id="askForm">
 <input name="tool" required placeholder="Scheduling, courses, email..." aria-label="Something you're paying for">
 <input name="cost" placeholder="About how much a month? (optional)" aria-label="About how much a month">
+<input name="email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email">
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <button class="btn" type="submit">Send it our way</button>
+<p class="form-err" role="alert" hidden>That didn't go through. Please try again, or <a href="#">email it to me</a>.</p>
 </form>
-<p class="ask-thanks" id="askThanks">Thank you ♡ Your email app should open with your note. Press send and it comes straight to us.</p>
+<p class="ask-thanks" id="askThanks">Thank you ♡ Your note came straight to me.</p>
 </div>
 </div>
 </section>
@@ -314,9 +317,11 @@ footer .tag{font-family:'Libre Caslon Display',serif;font-size:22px;color:var(--
 <label>What do you offer?<input name="craft" placeholder="Massage, readings, coaching, candles..."></label>
 <label>Your town<input name="town" placeholder="Kalamazoo, MI"></label>
 <label>Anything you'd love help with?<textarea name="note"></textarea></label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <button class="btn light" type="submit">Join the Founding list</button>
+<p class="form-err" role="alert" hidden>That didn't go through. Please try again, or <a href="#">email it to me</a>.</p>
 </form>
-<div class="thanks" id="thanks"><b style="font-family:'Libre Caslon Display',serif;font-size:24px;font-weight:400">Thank you ♡</b><p style="margin-top:6px">Your email app should open with your details. Press send, and you're on the list.</p></div>
+<div class="thanks" id="thanks"><b style="font-family:'Libre Caslon Display',serif;font-size:24px;font-weight:400">Thank you ♡</b><p style="margin-top:6px">You're on the Founding list, and I have your details.</p></div>
 </div>
 </div>
 </div>
@@ -340,21 +345,39 @@ document.querySelectorAll('.more').forEach(b => {
     b.textContent = open ? 'Show less' : label;
   });
 });
+async function signUp(form, thanks, data, subject) {
+  const btn = form.querySelector('button'), label = btn.textContent, err = form.querySelector('.form-err');
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Sending...';
+  try {
+    const r = await fetch('https://toyo.cometogather.us/api/public/interest', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data)
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error();
+    form.style.display = 'none';
+    thanks.style.display = 'block';
+  } catch (e) {
+    err.querySelector('a').href = 'mailto:' + FOUNDING_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(['Name: ' + (data.name || ''), 'Email: ' + data.email, data.note].join('\n'));
+    err.hidden = false;
+  }
+  btn.disabled = false; btn.textContent = label;
+}
+const said = (f, k, label) => (f.get(k) || '').trim() ? label + (f.get(k) || '').trim() : '';
 document.getElementById('joinForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
-  const body = ['Name: ' + f.get('name'), 'Email: ' + f.get('email'), 'Offers: ' + f.get('craft'), 'Town: ' + f.get('town'), '', f.get('note')].join('\n');
-  window.location.href = 'mailto:' + FOUNDING_EMAIL + '?subject=' + encodeURIComponent('Founding list: ' + f.get('name')) + '&body=' + encodeURIComponent(body);
-  e.target.style.display = 'none';
-  document.getElementById('thanks').style.display = 'block';
+  signUp(e.target, document.getElementById('thanks'), {
+    topic: 'ctg-founding', topic_name: 'Come.to.Gather Founding list', name: f.get('name'), email: f.get('email').trim(), website: f.get('website'),
+    note: [said(f, 'craft', 'Offers: '), said(f, 'town', 'Town: '), said(f, 'note', 'Help with: ')].filter(Boolean).join(' · ')
+  }, 'Founding list: ' + f.get('name'));
 });
 document.getElementById('askForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
-  const body = ['I pay for: ' + f.get('tool'), 'About: ' + (f.get('cost') || 'not sure')].join('\n');
-  window.location.href = 'mailto:' + FOUNDING_EMAIL + '?subject=' + encodeURIComponent('Build this in: ' + f.get('tool')) + '&body=' + encodeURIComponent(body);
-  e.target.style.display = 'none';
-  document.getElementById('askThanks').style.display = 'block';
+  signUp(e.target, document.getElementById('askThanks'), {
+    topic: 'ctg-build', topic_name: 'Tools people want built', email: f.get('email').trim(), website: f.get('website'),
+    note: [said(f, 'tool', 'Pays for: '), said(f, 'cost', 'About: ')].filter(Boolean).join(' · ')
+  }, 'Build this in: ' + f.get('tool'));
 });
 </script>
 </body>
